@@ -1,0 +1,89 @@
+Operation Neptune Advance · Educational and narrative fidelity · 2026-12-27
+
+ROM SHA-256  a91014649d36b4812560356257551323768385fc367b88d85fc7f15aafe91eb7
+33,516,252 bytes. The 32 MiB cartridge has 38,180 bytes free.
+
+Handheld screens
+
+  learning.png shows mGBA captures from a canister, a toxicity graph and
+  a ballast problem. Each row shows the first hint, the retry and the
+  worked solution. A retries, R reviews the hint and L rereads the
+  original message. B toggles a diagram when View is offered.
+
+  story.png shows the first-dive choice, Settings, a Pilot Guide page,
+  three contextual tips, the missing-cargo warning, a station dispatch
+  and the first Voyager closing message. Both sheets show 240 x 160
+  frames enlarged to 2x with nearest-neighbor sampling.
+
+Math
+
+  The archive contains 1,218 non-station questions. The DOS selector
+  reaches 1,208. All 1,218 have text, including the ten stored rows
+  outside the selector. The 58 paired locks have 116 individual stages.
+  The selection test matched the observed 111 prompts and 30 lock pairs.
+
+  tests/sync/explanation_check.py read the linked tables back from the
+  cartridge. It compared the text with resolved templates and checked
+  the final values against the question decoder, Assisted panel data
+  and dial labels. The checks covered 1,218 DOS questions, 61 Assisted
+  codes, 39 travel and sonar rows, 168 other Assisted questions, 116 DOS
+  lock stages and 60 Assisted lock stages. The nine Assisted speed rows
+  reuse bank 49. All 2,036 distinct hint and solution layouts fit.
+
+  The renderer matched the expected text pixels on 31 captured hints,
+  solutions and rereads. tests/sync/mistakes.py passed all 12 cases.
+  Oxygen penalties agreed on nine screens from five DOS recordings.
+  A wrong DOS lock stop still goes straight to the ship. A rescue still
+  takes priority when an incorrect answer costs the last oxygen bar.
+  tests/check_rom.py also checks a two-error Assisted lock in Dragon
+  Reef 3. Rereading the hint preserved the selected number and used
+  no additional oxygen.
+
+  GBA changes include horizontal fraction bars, a common denominator
+  for Assisted codes, the positive difference for decreasing coordinates
+  and the extra 360-degree step when a heading crosses north. Diagrams
+  and signed, decimal or fractional entries retain their own controls.
+
+Story and help
+
+  tests/sync/guidance_check.py verified both first-dive choices, a power
+  cycle, migration from an old Voyager checkpoint, every Pilot Guide page,
+  the seven contextual tips and return to the interrupted screen. Settings
+  use SRAM byte 35 for the choice and byte 36 for acknowledged messages.
+  Title, audio, steering and both campaign slots keep their existing bytes.
+
+  tests/sync/story_check.py checked 45 story pages against the DOS source.
+  They carry six radar alerts, three briefings split across six pages, 30
+  station dispatches and three Voyager closing messages. All 30 dispatch
+  bodies and the incomplete-delivery warning matched their rendered pixels.
+
+  tests/sync/transmission_check.py matched all 111 recorded DOS prompts.
+  The GBA text pixels matched for 111 prompts, 81 replies and 30 station
+  alerts. All 30 flight logs matched the archive and the rendered pages.
+  The GBA guide adapts keyboard and calculator instructions to the handheld.
+  The automatic messages use the DOS story and teaching material. Other
+  Pilot Guide pages cover the GBA controls and units.
+
+Regression coverage
+
+  mGBA finished both campaigns in both steering modes. Both endings, saves,
+  recovery and replay passed. Timed comparison runs start with tips off.
+  The onboarding test starts with erased SRAM and tests each trigger.
+
+  The longer station panel shifted the Assisted launch by one video frame
+  on two recorded paths. One more frame of the first direction in Voyager
+  sectors 9 and 10 restored all 67 pre-delivery captures from those routes.
+  The expected saves and movement rules are unchanged.
+
+  DOSBox comparisons found zero playfield or state differences across
+  28,592 long-replay frames and 579,119 patrol samples. The 44 short
+  replays matched on 4,373 playfields and 87,549 patrol states. Together
+  they cover all 376 rooms. The HUD check matched 28,101 swimming frames,
+  312 math screens and menu returns in 360 regular rooms.
+
+  The introductory movie and both endings matched the existing reference
+  samples. The timed mixer checks covered 524 crossings and live muting.
+  Settings replays now navigate past the fourth row to reach Sound effects.
+
+  The tests used isolated emulator saves. The existing dragon_reef.sav
+  retained its original SHA-256. Physical GBA validation remains open.

@@ -1,0 +1,18 @@
+# Original game archives and the independent Windows reference checkout.
+*.zip
+/operationneptune/
+
+# Local configuration and credentials.
+/.aws/
+/.codex/
+/.agents/
+.env
+.env.*
+
+# Cartridge and save files copied to the workspace root.
+/*.gba
+/*.elf
+/*.sav
+/*.sav.*
+/*.srm
+/*.ss[0-9]*

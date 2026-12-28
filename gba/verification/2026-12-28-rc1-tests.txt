@@ -1,0 +1,102 @@
+Operation Neptune Advance · RC1 software verification · 28 December 2026
+
+Cartridge  dragon_reef.gba
+SHA-256    4fc771fc72b217a661282a40b7742aeceb5f59803336b86f63697fae55a9d531
+Bytes      33,136,488 of 33,554,432
+ELF SHA    241da54907c830b6406d936e238cfb46643f2019fb880eb9d9ef53dee2b8d5da
+
+Recompiled the ten game translation units with make -j6 and relinked against
+the existing local engine and generated assets. The ROM and ELF each match
+the milestone 6 build byte for byte. Tests used disposable SRAM. The player's
+save was unchanged. This record covers the host and mGBA. Physical GBA
+validation and final release approval are open.
+
+Presentation and navigation
+
+  At 240 × 160, reviewed both title choices, saved and fresh labels, Settings,
+  Pause, cargo, HUD, first-dive tips, guide, messages, math, hints, solutions,
+  calculator, dial, dispatch, opening and results. The review sheets in the project handoff preserve
+  native pixels. Check them at 100% zoom. The review found no clipped control
+  legends or obscured answer digits in these samples. Check the smallest
+  fractions, focus colors and low-resource indicators on the actual display.
+
+  The DOS comparison used the supplied English archive and the local DOSBox
+  recordings. Replayed the GBA side. The 256 palette entries and 14 sampled
+  304 × 144 DOS backgrounds matched. The ship introduction matched for 2,252
+  display intervals, Voyager for 621 and Expert for 1,122, allowing one blank
+  transfer at the start of each sequence. The comparison covers the upper
+  240 × 117 of the introduction and both 240 × 144 ending viewports.
+
+  tests/sync/scene_controls.py exercised 11 controller sequences, including
+  Start on radar, ship, briefing, both movies and Voyager's closing messages.
+  A advanced all six radar alerts, six briefing pages and three closing pages.
+  Destination pixels and both primary campaign records agreed. During the
+  last five observed frames, the title had only its normal opening track
+  and the two completion screens had no active sound. This tests mixer state.
+  Listen for transient artifacts on the physical speaker.
+
+Text and learning
+
+  The 45 story pages account for 6 radar messages, 3 briefings split into
+  6 pages, 30 automatic station dispatches and 3 Voyager closing messages.
+  The dispatches and incomplete-cargo warning passed rendered pixel checks.
+  Matched all 111 recorded DOS prompts and checked their GBA text, 81 replies,
+  30 station briefings and 30 flight logs. Both first-dive choices, all seven
+  tips, 21 guide pages, legacy progress and persistent preferences passed.
+
+  Verified 1,218 question rows, including 1,208 selectable rows. Bank 82 has
+  ten rows with no selector signal. All 116 DOS lock stages were reachable.
+  The first-voyage and station tables matched the saved DOS evidence. Four
+  repeat-voyage samples passed. The supplied captures cover selected draws,
+  not every possible continuous DOS session.
+
+  All 2,036 distinct hint or solution layouts fit. Checked 31 rendered help
+  screens down to the glyph pixels and nine paired penalty screens. Twelve
+  mistake scenarios passed. The isolated monitor sweep exercised retries and
+  solutions on all 1,218 stored rows and checked the entry and solution art
+  and side text for the 1,139 numeric rows. Ballast has interactive controls.
+
+  The calculator matched 342 keys across 29 calculations including three
+  alerts. Five permitted and five rejected transfers, ballast, memory on
+  retry and memory on the next question passed.
+
+Campaigns and recovery
+
+  Both Voyager and Expert passed with DOS and Assisted steering. The campaign
+  checks cover 376 rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries,
+  60 lock stops, both endings, saves and replay. The direct DOS comparisons
+  use DOS steering. The 44 short replays matched on 4,373 swimming frames.
+  The 30 full dives and the rescue matched on 28,592 more. These comparisons
+  cover the visible playfield, with separate checks for HUD and menus.
+  Oxygen and ink matched on 28,101 swimming frames. Oxygen also matched on
+  312 math screens. Cargo, Pause and Settings passed in all 360 regular
+  rooms. Resuming preserved the playfield and actors.
+
+  Host recovery passed 2,159 initial interruptions, 77,507 second interruptions
+  and 576 corruption cases. In mGBA all 303 byte boundaries, 24 damaged images,
+  both tip checks and six alternating saves passed. The failure reproduced
+  with the historical single-copy model is a control case. It does not
+  describe the RC1 writer. Real power and flashcart behavior are untested.
+
+Storage and audio
+
+  All 376 room images and 393 PCM samples passed the storage check. The live
+  mixer tests covered 152 room mixes, 186 transition mixes, 48 effects, three
+  opening and four ending arrangements and independent muting. The 520
+  ordinary crossings held their phrase key. Alternate pause timings also
+  exercised the fallback and correct resumption. The bridge usage table
+  matched byte for byte. See RELEASE.md for known differences.
+
+Timing
+
+  The timing observer reproduced the same 75 baseline runs. Both room and
+  action CSVs matched milestone 6 byte for byte. Across 190,383 updates there
+  were no missed frames in 162,283 swimming updates. Other screens held for
+  up to three extra frames at a time. Of 575 transfers checked, 485 ran past
+  VBlank. The first and next playfields were complete in mGBA.
+
+  Sixteen rapid reversals and the two-shot Sea Forest stress test passed.
+  Fifty calculator and fifty diagram round trips preserved state. The single
+  176,986-frame session lasted 49 minutes 23 seconds of game time, finished
+  both campaigns, entered both second voyages and checked 100 alternating
+  reloads and a final reset. See HARDWARE.md for priority physical checks.

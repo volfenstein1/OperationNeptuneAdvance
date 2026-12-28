@@ -1,0 +1,43 @@
+Operation Neptune Advance · Handheld UI · 2026-12-27
+ROM SHA-256  a6f072c1870e841e8507f95f515b039bf7a7b53534afb651a94d3fde4f8d1963
+33,316,528 bytes, with 237,904 bytes free on a 32 MiB cartridge.
+
+The tests used in-memory SRAM in mGBA. The player's save had the same SHA-256
+before and after the runs. Physical GBA validation is still pending.
+
+Navigation and play
+  tests/check_rom.py passed Voyager and Expert in DOS and Assisted steering.
+  Coverage included 376 rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries,
+  60 locks, both endings, calculator entry, saves and repeat play.
+  The D-pad menu wraps, saves all three options and restores them after reset.
+  Pressing the former shortcuts on the title left the settings unchanged.
+  tests/sync/settings.py opened Settings from Pause in all 360 regular rooms.
+  Each return matched the previous pause screen. The resumed playfields and
+  actor records matched the uninterrupted replays byte for byte.
+
+Questions and artwork
+  tests/check_education.py checked 1,218 questions and reached 1,208 selectable
+  rows and 116 lock stages. All 111 replay answers and 30 station pairs passed.
+  The screen checks covered 100 full instrument images, 11 interactive ballast
+  panels and the title, pointer and inner ring at both stops on all 30 dives.
+  All 12 mistake and assistance cases passed, including fractions, signed
+  entry, ballast, calculator copying, both lock stages and a lock timeout.
+  Nine feedback screens were compared with five DOS recordings.
+  The opening and both endings matched the recorded intervals in all 2,252,
+  621 and 1,122 frame checks respectively.
+
+Replay and audio
+  The 30 regular dives and a rescue matched DOS on 28,592 swimming frames.
+  All 4,373 frames in the 44 shorter replays matched. Together these cover
+  all 376 rooms. The comparison excludes the handheld HUD and modal screens.
+  All 23 sound timing checks passed. The first station retained the previous
+  handheld counts of 14 and 22 playable clicks. DOS recorded 16 and 24.
+  The 524 crossings comprised 157 room mixes, 118 transition mixes, 245
+  early key changes and four reserve launches. These differences are tracked
+  in the audio checklist in HANDOFF.md.
+  Muting and resuming through Settings passed in a paused dive, the opening
+  and both endings. The independent effects check also passed.
+
+The screenshots in screens.png and preview.png are 2× nearest-neighbor
+captures from this ROM. The earlier title.png and math.png show the proposed
+alternatives. The final implementation uses a separate Settings screen.

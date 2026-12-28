@@ -1,0 +1,90 @@
+Operation Neptune Advance · RC3 software verification · 28 December 2026
+
+Cartridge  dragon_reef.gba
+SHA-256    0821fd2deb8b2ba30a5576d3180a1948d9bb58fd94f8f4b37504842bb9fbd96e
+Bytes      33,146,108 of 33,554,432
+ELF SHA    92f899a9f106954ad4ae1941fd1efee2d0b4df6a0139028e3f5b1e896f944bc4
+
+Two local builds produced identical ROMs. All save tests used disposable
+SRAM. The player's save and the previous release packages kept their hashes.
+The host and mGBA checks below cover the listed ROM. Physical display,
+audio and flashcart validation remain open.
+
+Title and file selection
+
+  The title uses the original ocean artwork, a new gold Advance wordmark
+  and a white 74 × 7 PRESS START prompt. Confirmed the position and size
+  in a 240 × 160 capture. The title matched after leaving Files, returning
+  from a dive and cold booting with a saved checkpoint.
+
+  Holding Start opened Files exactly once. Holding A also stopped on
+  Files. A separate press launched the highlighted file. A further Start
+  press skipped the opening. The file list shows one campaign at a time.
+  Left and Right switched campaigns. Up from File 1 and Down from File 3
+  reached the same pair of buttons.
+
+  Replay intro and Settings opened with the D-pad and A. Both returned
+  to the highlighted button. Select on the lower row did nothing. B left
+  a browsed campaign without changing the stored selection. The title,
+  campaign header, file rows and buttons matched the selected artwork
+  and menu layouts pixel for pixel.
+
+Saves and erase
+
+  Created, saved, cold-booted, resumed, erased and reused three Voyager
+  files and three Expert files. Each campaign retained its own selection.
+  Verified an older Room 7 checkpoint with a damaged primary and a good
+  backup. Switching between an active dive and a station preserved both
+  checkpoints. An empty file played the opening and saved at Room 1.
+
+  Checked the default Cancel action, B after choosing Erase, confirmation
+  with Right then A, clearing both copies, selecting the next occupied
+  file and erasing the only remaining file in a campaign. Compared the
+  full used SRAM region after each operation. The other files, settings
+  and seen tips stayed intact.
+
+  Host checks covered 2,333 initial write interruptions, 83,729 further
+  interruptions and 576 corruption cases. Each file passed 28 interrupted
+  erase scenarios. The mGBA recovery test checked 361 write boundaries,
+  24 damaged images, both tip cases and six alternating saves. The earlier
+  single-copy save model remains a control case for lost progress.
+
+Opening, endings and hints
+
+  Compared automatic play with Replay intro. Both reached the ship movie
+  and all six briefing pages. The new-game path led to tips or a dive.
+  Replay returned to Files without creating a save. A on the last alert
+  entered the movie. Eleven scene-control runs checked play, advance,
+  skip, destination, checkpoint and final mixer state.
+
+  Against the supplied DOS references, the ship intro matched over 2,252
+  display intervals, Voyager over 621 and Expert over 1,122. Each sequence
+  had one blank transfer on entry. The comparisons cover the upper 240 × 117
+  of the intro and the 240 × 144 ending viewports.
+
+  Verified the two first-dive choices, legacy progress, persistence, seven
+  tutorial triggers and 21 guide pages. Checked 1,218 stored question rows,
+  1,208 selectable rows, 116 lock stages, 111 answers and 30 station pairs.
+
+Campaign and audio regression
+
+  Completed both campaigns in DOS and Assisted steering using controller
+  input. Combined host and emulator coverage included 376 rooms, 718 exits,
+  640 actors, 275 pickups, 30 deliveries, 60 locks, rescues, endings and
+  second voyages. Ran the controller, file and recovery suites separately.
+
+  The 44 short DOS comparisons reproduced 4,373 swimming playfields and
+  87,549 patrol states. The probe waits for the first visible room after
+  Files and checks that the simulation is still on tick zero. The full
+  controller tests start from empty progress and navigate the menus.
+
+  Verified all 376 room images and 393 PCM clips. The audio check covered
+  152 room mixes, 186 transition mixes, 48 effects, three intro and four
+  ending arrangements, independent muting and resuming.
+
+Scope
+
+  This candidate focuses on title artwork and menu navigation. The earlier
+  full DOS timing, extended session and exhaustive instrument reports remain
+  attached to their original builds. See RELEASE.md for known differences
+  and HARDWARE.md for the physical checks.

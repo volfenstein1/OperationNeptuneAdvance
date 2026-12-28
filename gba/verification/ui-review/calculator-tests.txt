@@ -1,0 +1,96 @@
+Operation Neptune Advance · Calculator fidelity · 2026-12-27
+
+ROM SHA-256  2e20bfa15a7ce805746b3422902e230630207f013f18e1287c5256c5c711cd48
+33,430,296 bytes. The 32 MiB cartridge has 124,136 bytes free.
+The build adds 7,896 bytes to 6577934a. The save format is unchanged.
+
+What to look for
+
+  calculator.png follows an Expert Sea Forest 2 question from the full
+  transmission to the accepted answer. The speedometer reads 4 MPH.
+  Increasing speed by 3 3/4 times the starting speed gives 4 + 15 = 19.
+  Select opens the calculator. Start copies 19. A submits the answer.
+
+  calculator-dos.png pairs original DOS and mGBA captures of stored
+  memory, mixed-number addition and the division-by-zero warning.
+  Screens are enlarged to twice their native size.
+
+Recorded comparisons
+
+  tests/sync/calculator_check.py replayed 342 calculator keys across 29
+  calculations on Expert Sea Forest 2. For each step it decoded the DOS
+  display and checked the GBA digit, operator, fraction and memory pixels
+  or the warning text. The recordings cover all three DOS calculator
+  warnings from NEP002 record 5 and recovery after each one.
+
+  calculator.csv lists the keys, displayed result, stored value and final
+  frame for each example. F is Frac, N is Neg, B is the Del key on the
+  calculator, C is Clear, S is Store and R is Recall. The x key multiplies.
+  The / key starts the denominator during fraction entry and divides
+  otherwise. The ! mark acknowledges a warning. Two Clear presses separate
+  examples, so the stored value can carry over between rows.
+
+  Reopening the GBA calculator after checking the instrument and rereading
+  the message reproduced the screen exactly. Both games cleared memory
+  on the following question. A separate Voyager Dragon Reef 2 replay
+  stored and submitted 400. Oxygen fell from three bars to two. After the
+  hint, both games showed zero with empty memory before and after Recall.
+  The retry accepted 500.
+
+  These comparisons cover the recorded sequences. They do not establish
+  identical behavior for every possible sequence of calculator inputs.
+
+Answer transfers
+
+  In mGBA, five separate questions accepted the following copied answers.
+
+  Route   Keys       Answer
+  e00     15/100       0.15
+  e04     65.92       65.92
+  v04     N10           -10
+  v07     23F1/5     23 1/5
+  v14     .75           3/4    accepted as equivalent to 6/8
+
+  Each question first rejected an attempt to copy .333333333. The
+  calculator kept the result. The edited answer, oxygen and mistake
+  count stayed unchanged. Start left the ballast switches and cursor
+  alone. Opening the calculator paused the station dial.
+
+  The Assisted Voyager 5 + 5 test showed the result by frame three
+  and the updated answer field by frame four after pressing Start.
+  The display matched after reopening the message.
+
+  Native tests passed with bounds and undefined behavior checks enabled.
+  A separate stress run exercised 500,000 randomized keypad and copy
+  actions. The host lesson test entered and copied a correct answer for
+  each of the 1,139 numeric records and checked all 79 ballast solutions.
+  Ten of the numeric records belong to the unused DOS bank 82.
+
+Regression checks
+
+  An isolated mGBA sweep loaded all 1,218 questions in room 80. It opened
+  the calculator, returned to the problem, retried after a wrong answer
+  and opened the solution. The 1,139 diagrams and side text matched the
+  expected pixels on entry and review. The remaining 79 records use the
+  interactive ballast panel.
+
+  Both campaigns passed with DOS and Assisted steering. The campaign checks
+  covered 376 rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries,
+  60 locks, both endings, music, effects, saves and replay. All seven
+  tutorials and 21 Pilot Guide pages passed. Existing saves skipped the
+  first-dive question. Four second-voyage questions passed at the four
+  difficulty levels.
+
+  Full dives and rescue matched 28,592 swimming frames and 579,119 patrol
+  states. Another 44 short replays matched 4,373 frames and 87,549 patrol
+  states. These totals exclude menus. The separate text checks covered
+  45 story pages, 111 prompts, 81 replies, 30 station briefings and 30
+  flight logs. All 2,036 hint and solution layouts fit. The 31 recorded
+  examples matched the expected glyphs.
+
+  Oxygen and ink matched on 28,101 HUD frames. Oxygen also matched on
+  312 math screens. Cargo, Pause and Settings passed in 360 rooms.
+  The player's save file had the same SHA-256 before and after testing.
+
+  Physical GBA testing remains pending. See HANDOFF.md for the hardware
+  checklist, the existing audio differences and the replay commands.

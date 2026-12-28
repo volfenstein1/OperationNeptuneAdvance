@@ -1,0 +1,94 @@
+Operation Neptune Advance    /    Audio fidelity    /    2026-12-27
+ROM SHA-256  aaf118e63c17e2cc8f032d0057a4110300ffeabf227de486217733859bd21849
+ROM size  33,297,860 bytes of 33,554,432 bytes
+DOSBox 0.74-3 and mGBA, release ROM and matching ELF. Physical hardware remains untested.
+The player save had the same SHA-256 before and after these checks.
+
+Audio comparison
+----------------
+DOSBox driver calls and mGBA mixer events. Positive differences mean the GBA event was later.
+Times are in milliseconds relative to each event named in the timings CSV. The two RMS comparisons use 20 ms windows.
+room muted 60 frames, silent PCM, resumed mix_0 at sample 8152
+intro muted 44 frames, silent PCM, resumed opening_1 at sample 26207
+v15 muted 44 frames, silent PCM, resumed ending_0 at sample 55551
+e15 muted 69 frames, silent PCM, resumed ending_2 at sample 7350
+Lock 1 playable clicks DOS 16, GBA 14
+Lock 2 playable clicks DOS 24, GBA 22
+v15 10.3s RMS envelope, zero lag 0.944, best 0.961 at GBA +20 ms
+e15 18.7s RMS envelope, zero lag 0.944, best 0.944 at GBA +0 ms
+tide Second room voices from control 3624.0 3549.5 -74.5
+tide Next phrase from control 5670.0 5692.6 22.6
+fish Shot trigger from control 1489.0 1557.1 68.1
+fish Impact trigger from control 1899.0 1975.6 76.6
+v00 Lock 1 click 2 from first click 114.0 117.2 3.2
+v00 Lock 1 click 3 from first click 237.0 251.2 14.2
+v00 Lock 1 click 4 from first click 361.0 368.3 7.3
+v00 Lock 1 click 5 from first click 1487.0 1506.9 19.9
+v00 Lock 1 accepted from first click 4975.0 4688.0 -287.0
+v00 Lock 2 click 2 from first click 114.0 117.2 3.2
+v00 Lock 2 click 3 from first click 238.0 251.2 13.2
+v00 Lock 2 click 4 from first click 361.0 368.3 7.3
+v00 Lock 2 click 5 from first click 1487.0 1506.8 19.8
+v00 Lock 2 accepted from first click 7969.0 7701.7 -267.3
+v15 Surface from score start 1720.0 1724.5 4.5
+v15 Flyover from score start 2214.0 2193.3 -20.7
+v15 Flyover stop from score start 10288.0 10263.3 -24.7
+e15 Voice mask 0x4c0 from score start 6396.0 6412.4 16.4
+e15 Voice mask 0x4ce from score start 12809.0 12808.2 -0.8
+intro Ship effect from approach 23451.0 23439.8 -11.2
+intro Logo accent 1 from approach 38337.0 38307.3 -29.7
+intro Logo accent 2 from approach 41705.0 41655.9 -49.1
+intro Logo accent 3 from approach 45372.0 45339.2 -32.7
+524 crossings {'transition mix': 118, 'room mix': 157, 'early key': 245, 'rescue': 4}
+
+Recorded PCM
+------------
+4373 matching playfields in 78 rooms across 44 replays.
+87549 matching patrol states.
+dos {'fire_ms': 1496.0, 'impact_ms': 1908.1, 'travel_ms': 412.1} first sound 109.1 ms
+dos room two percussion (ms) [3666.2, 3830.2, 3995.2, 4160.2, 4338.2, 4503.4, 4668.2, 4833.2, 5011.2]
+gba {'fire_ms': 1558.0, 'impact_ms': 1976.7, 'travel_ms': 418.7} first sound 101.4 ms
+gba room two percussion (ms) [3684.7, 3849.2, 4014.2, 4178.9, 4357.0, 4521.7, 4686.5, 4851.2, 5029.7]
+[{'window_s': [1.0, 3.6], 'dos_later_ms': 20, 'aligned_similarity': 0.969, 'zero_lag_similarity': 0.919}, {'window_s': [5.0, 7.2], 'dos_later_ms': 20, 'aligned_similarity': 0.957, 'zero_lag_similarity': 0.904}]
+
+Campaigns and controls
+----------------------
+256 VGA palette entries match DOSBox
+Both campaigns passed with DOS and assisted steering. 376 rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries, 60 locks, 12 ship topics, both endings, music, effects, saves and replay.
+
+Full dives, menus and presentation
+----------------------------------
+{'rooms': 360, 'pairs': 28592, 'patrol_samples': 579119, 'crossings': 524, 'returns': 188, 'pickups': 281, 'issues': 0, 'different_pixels': 0, 'state_differences': 0, 'regular_cargo': 275, 'ship': 82, 'canister': 30, 'rescue': 6, 'delivered': 30, 'departure': 30, 'including_short_suite': 376}
+111 prompts, 11 interactive ballast panels
+Verified station title, pointer and inner dial placement for both stops on 30 dives.
+v15 blank transfer 1 offset 4 frames 621 differences 0 []
+e15 blank transfer 1 offset 190 frames 1122 differences 0 []
+intro blank transfer 1 offset 2625 frames 2252 differences 0 []
+256 VGA palette entries match DOSBox
+14 complete 304x144 indexed playfields match DOSBox
+1218 questions checked, 1208 selectable rows and 116 lock stages reached.
+Checked 111 answers and 30 paired stations.
+376 rooms, 152 mixes, 38 transition mixes, 48 effects, 3 opening and 4 ending arrangements, live muting passed.
+Passed correction
+Passed help
+Passed calculator
+Passed distance
+Passed ballast
+Passed sequence
+Passed fraction
+Passed lock
+Passed timeout
+Passed lock2
+Passed ballast-help
+Passed empty
+Compared nine hint and assistance screens across five DOS recordings.
+v02 voyage 2 signal 27 accepted 5 from 88/5
+v06 voyage 2 signal 32 accepted 1315 from 137/1
+e01 voyage 2 signal 47 accepted 2000 from 66/6
+e14 voyage 2 signal 58 accepted 14 from 95/8
+
+Listening copies
+----------------
+The 43.52 s excerpt has five chapters and two audio tracks. The full comparison has 44 chapters.
+Track 1 is DOSBox. Track 2 is mGBA. Run tests/sync/audio_listen.py and tests/sync/video.py to regenerate.
+Short listening copy SHA-256  2361546ac0c768b71d15465349bb990e8c4fdf1395b25ed9426c5dead0c8f29c

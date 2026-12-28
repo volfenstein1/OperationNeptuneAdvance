@@ -1,0 +1,113 @@
+Operation Neptune Advance · RC2 software verification · 28 December 2026
+
+Cartridge  dragon_reef.gba
+SHA-256    bdb10306ab6b9344ae7d8f03b7844d4aaac2de0169179c9691f617de69fdf2d4
+Bytes      33,141,664 of 33,554,432
+ELF SHA    1332076a595d74e94d77ee889813cf0cf6a57f6a9ede28e93739ca0cd900e299
+
+Built with the local toolchain and supplied game data. Tests used disposable
+SRAM. The player's save and the RC1 package retained their original hashes.
+Physical GBA testing and the release decision are still open.
+
+Files, quick resume and erase
+
+  tests/check_files.py cold-booted the release ROM in mGBA. Each of three
+  Voyager files and three Expert files started empty, saved at Room 1,
+  recorded a shot, survived a reboot and resumed with A and Start. Browsing
+  and cancelling left the selected file unchanged. Switching from a live
+  dive to a station and back loaded the correct checkpoint after a reboot.
+
+  RC1-format fixtures included a damaged primary, a valid Room 7 backup
+  and a station in the other campaign. File 1 loaded directly. Creating a
+  new file preserved both earlier records. The legacy tip check also found
+  a valid backup in an unselected file in the other campaign.
+
+  For each file, tested Cancel with A, B after selecting Erase, confirmed
+  erase, Select on an empty row and starting over. Verified the exact SRAM
+  image, including both copies of the target, every other file and shared
+  preferences. Erasing the active file selected the first remaining file.
+  Erasing the only Expert file returned to empty File 1 after reboot.
+
+  The host suite covered 2,333 initial write interruptions, 83,729 further
+  interruptions and 576 corruption cases. It stopped each erase at 28 byte
+  boundaries with a stale backup present. No stale backup resurfaced. The
+  mGBA recovery suite checked 361 write boundaries, 24 damaged images, both
+  tip cases and six alternating saves. The historical single-copy writer
+  still loses a checkpoint in the control test.
+
+Opening and presentation
+
+  Let the automatic opening play from an empty file. Compared the alerts,
+  ship movie and six briefing pages with B replay. The last page offers
+  Dive or Done according to the destination. New games continue to the tips
+  question when needed and then enter the dive. Replay returns to the title
+  without creating a file. A on the last alert enters the movie. Holding
+  the launch button did not skip the next screen. A fresh Start skipped the
+  remaining sequence. Reviewed the new title, file list, confirmation and
+  opening captures at 240 × 160.
+
+  Eleven additional scene runs covered play, advance, skip, destination,
+  checkpoint and final mixer state. DOS comparisons matched the ship
+  introduction over 2,252 display intervals, Voyager over 621 and Expert
+  over 1,122. Each had one blank transfer on entry. Compared the upper
+  240 × 117 of the introduction and both 240 × 144 ending viewports.
+
+Campaigns, navigation and timing
+
+  Completed Voyager and Expert with DOS and Assisted steering. The host and
+  controller checks covered 376 rooms, 718 exits, 640 actors, 275 pickups,
+  30 deliveries, 60 lock stops, rescues, saves, both endings and replay.
+  The recovery, file manager and controller suites ran in separate jobs.
+
+  Reused local DOS reference captures and replayed the GBA side. Matched
+  4,373 swimming frames on 44 short routes and 28,592 on 30 full dives and
+  a rescue route. These are playfield comparisons with DOS steering. For
+  timing alignment the swimming probe starts from a Room 1 checkpoint or
+  the previous station. The full campaign controller tests start with empty
+  progress and use Start to skip the opening.
+
+  HUD oxygen and ink matched on 28,101 frames. Oxygen also matched on 312
+  math screens. Cargo, Pause, Settings and resumed playfield and actor
+  state passed in all 360 regular rooms. Both station stops passed their
+  placement checks on 30 dives.
+
+  Across 75 timed replays, none of 162,283 swimming updates missed a frame.
+  The highest swimming CPU load was 84.48% of a frame. Across 190,385 total
+  updates, other screens missed 1,550 frames, at most three in succession.
+  All 575 transfer pairs were complete in mGBA. Of these, 485 exceeded
+  VBlank, with a maximum of 131.78%. Check the physical screen for artifacts.
+
+  Sixteen rapid reversals, the Sea Forest two-shot case, 50 calculator
+  round trips and 50 solution and diagram round trips passed. A continuous
+  177,014-frame session ran for 49 minutes 24 seconds of game time, finished
+  both campaigns, began both second voyages, alternated 100 reloads and
+  passed a final reset.
+
+Text and learning
+
+  Verified all 45 story pages, 30 automatic dispatches and the incomplete
+  delivery warning. Checked 111 recorded prompts, 81 replies, 30 station
+  briefings, 30 flight logs, seven tips and 21 guide pages.
+
+  Checked 1,218 question rows, 1,208 selectable rows and 116 lock stages.
+  Ten rows in bank 82 lack a selector signal. Four repeat-voyage samples
+  passed. Unrecorded draws can differ from a live DOS session.
+
+  All 2,036 hint and solution layouts fit. Checked 31 rendered examples
+  down to individual glyph pixels, nine paired penalty screens and twelve
+  mistake scenarios. The isolated instrument sweep exercised retries and
+  solutions on all 1,218 rows and checked 1,139 numeric diagrams and their
+  side text at entry and solution.
+
+  The calculator matched 342 keys in 29 calculations. Five accepted and
+  five rejected transfers, ballast and memory behavior passed.
+
+Storage and audio
+
+  Verified 256 palette entries, 14 DOS backgrounds, 376 cartridge room
+  images and 393 PCM clips. The mixer checks covered 152 room mixes, 186
+  transition mixes, 48 effects, three opening and four ending arrangements,
+  muting and resuming. The 524 crossings included 520 ordinary changes and
+  four rescues. The 520 ordinary changes kept their phrase key. Alternative
+  pause timings exercised the fallback. The usage table matched byte for
+  byte. See RELEASE.md for known differences and HARDWARE.md for follow-up.

@@ -1,0 +1,40 @@
+Operation Neptune Advance    /    Presentation    /    2026-12-27
+ROM SHA-256  c66c3f03921ff427207cb42a202ba4c38ca70f344c48eff6812f570ca2e2a4ed
+
+DOSBox and mGBA recorded screens. One blank transfer per scene is reported separately from the visible frames.
+v15 blank transfer 1 offset 4 frames 621 differences 0 []
+e15 blank transfer 1 offset 190 frames 1122 differences 0 []
+intro blank transfer 1 offset 2625 frames 2252 differences 0 []
+
+111 prompts, 11 interactive ballast panels
+Verified station title, pointer and inner dial placement for both stops on 30 dives.
+
+256 VGA palette entries match DOSBox
+Both campaigns passed with DOS and assisted steering. 376 rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries, 60 locks, 12 ship topics, both endings, music, effects, saves and replay.
+
+1218 questions checked, 1208 selectable rows and 116 lock stages reached.
+Checked 111 answers and 30 paired stations.
+376 room assignments, 152 mixes, 48 effects, both endings and live muting passed.
+Passed correction
+Passed help
+Passed calculator
+Passed distance
+Passed ballast
+Passed sequence
+Passed fraction
+Passed lock
+Passed timeout
+Passed lock2
+Passed ballast-help
+Passed empty
+Compared nine hint and assistance screens across five DOS recordings.
+v02 voyage 2 signal 27 accepted 5 from 88/5
+v06 voyage 2 signal 32 accepted 1315 from 137/1
+e01 voyage 2 signal 47 accepted 2000 from 66/6
+e14 voyage 2 signal 58 accepted 14 from 95/8
+4373 matching playfields in 78 rooms across 44 replays.
+87549 matching patrol states. See build/comparison/results.json
+
+{'rooms': 360, 'pairs': 28592, 'patrol_samples': 579119, 'crossings': 524, 'returns': 188, 'pickups': 281, 'issues': 0, 'different_pixels': 0, 'state_differences': 0, 'regular_cargo': 275, 'ship': 82, 'canister': 30, 'rescue': 6, 'delivered': 30, 'departure': 30, 'including_short_suite': 376}
+Indexed 111 prompts in build/voyage/prompts.csv
+build/voyage/dragon-reef-1.mp4

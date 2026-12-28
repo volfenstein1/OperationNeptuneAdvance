@@ -1,0 +1,87 @@
+Operation Neptune Advance · Room art and music · 2026-12-27
+
+Before  2e20bfa15a7ce805746b3422902e230630207f013f18e1287c5256c5c711cd48
+After   32df60510f4c067ab883df46a725977174d495c9da42f9d682b0cc5abb20bdc9
+
+Storage on a 33,554,432-byte cartridge
+
+                               Before         After
+  ROM                      33,430,296    33,136,232
+  Free space                  124,136       418,200
+  Room art                 13,732,096     4,907,620
+  Extra transition mixes           38           186
+
+The previous build in this workspace had 124,136 bytes available. The
+room art alone shrank by 8,824,476 bytes. After the new music, tables,
+loader and code changes, the cartridge gained 294,064 free bytes.
+
+Room checks
+
+  tests/check_storage.py extracted the linked room data. Its reference
+  digest comes from the previous cartridge's 376 palettes and 257,184
+  visible 8x8 tiles in room and row order, including hardware flips.
+  All palettes and tiles matched. Peak use was 640 local tile slots.
+  Two work RAM buffers use 90,112 bytes. Only the active room needs its
+  tiles in video memory. The next background loads between swim updates
+  or while the station screen is up.
+
+Audio checks
+
+  All 245 PCM payloads from the previous ROM were present byte for byte.
+  The new ROM contains 393 clips totaling 25,251,753 PCM bytes. Every
+  payload and sample length matched the build WAV. tests/check_audio.py
+  independently rendered the 186 extra arrangements from the local DOS
+  records and compared their retained samples with the complete renders.
+  The bank stores 45 full arrangements and 141 partial ones, saving
+  4,672,256 PCM bytes over storing these 186 arrangements in full.
+
+  tests/sync/audio_report.py checked the active Maxmod sample and cursor
+  on the 30 regular dives and rescue. The previous and current crossing
+  tables agree on run, tick, source room, destination room and room where
+  the phrase started. Four reserve launches are counted separately.
+
+  Routing on ordinary crossings     Before    After
+  Existing room arrangement            157      157
+  Full transition arrangement          118      132
+  Partial transition arrangement         0      231
+  Early key change                     245        0
+  Total                                520      520
+
+  The 184 combinations heard beyond native room mixes produced the
+  same usage profile on both ROMs. There were 188 return crossings.
+  See 2026-12-27-storage-crossings.csv and 2026-12-27-storage-timings.csv.
+  The latter records 23 driver and mixer timing comparisons. Shot and
+  impact sounds still follow the DOS recording by 62.0 and 68.6 ms.
+
+  The listening example in build/storage/room-9-before-after.wav contains
+  two four-second mGBA captures, each starting one second before tick 458
+  of Voyager Dragon Reef 1. The updated build starts at 4.5 seconds.
+
+  Other routes can still change key early. tests/sync/bridge_check.py
+  reached Voyager Dragon Reef 2, room 3 with three different pauses.
+  The stored clip begins at sample 37,376. Arriving at sample 7,664
+  selected the destination key. It stayed selected when music resumed
+  at 53,360. Arriving at 47,984 used the held key and resumed at the
+  proper offset. Arriving at 63,664 and muting past the phrase boundary
+  resumed on the destination key. Both mute settings and the opening
+  and ending sequences passed their separate checks.
+
+Regression checks
+
+  Both campaigns passed in DOS and Assisted steering, including 376
+  rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries, 60 locks,
+  both endings, save compatibility and replay. The first Assisted
+  Voyager run diverged in Sea Forest 1 because preloading removed one
+  launch frame. Moving the first turn and ink shot one frame earlier
+  reproduced all 5,392 remaining frames of the sector for room, position,
+  velocity, cargo and oxygen. The original campaign assertions passed.
+
+  The 30 routes and rescue matched 28,592 swimming frames and 579,119
+  patrol states. The 44 shorter replays matched another 4,373 frames
+  and 87,549 patrol states. HUD and settings checks passed in all 360
+  regular rooms. The monitor sweep covered 1,218 stored questions. The
+  calculator matched all 342 recorded keys. Text checks passed for 45
+  story pages, 111 prompts, 81 replies and 2,036 explanation layouts.
+
+  The existing dragon_reef.sav hash was unchanged throughout. These are
+  emulator and host checks. Physical GBA testing remains pending.

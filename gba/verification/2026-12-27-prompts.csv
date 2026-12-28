@@ -1,0 +1,112 @@
+Review status,Run,Campaign,Stage,Room,Tick,Kind,Signal,DOS task,DOS answer,GBA task,GBA submitted number,DOS key sequence,Local paired screen,ROM SHA-256
+Same calculation,v00,Voyager,Dragon Reef 1,7,418,ship,30,Travel time for 15 miles at 3 mph,5 hours,Travel time,5,5e,../build/voyage/prompts/v00-418.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+Same calculation,v00,Voyager,Dragon Reef 1,10,506,canister,1,"Continue 1, 3, 5, 7",9,Same sequence,9,9e,../build/voyage/prompts/v00-506.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+Same calculation,v00,Voyager,Dragon Reef 1,11,618,ship,4,Find the unsearched area in a 10 by 10 grid with 24 squares searched,76 square kilometers,Find the remaining squares from a text description,76,76e,../build/voyage/prompts/v00-618.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+Different question,v01,Voyager,Dragon Reef 2,3,172,ship,60,Read the decrease on the seawater toxicity graph,500 ppm,Average speed,10,500e,../build/voyage/prompts/v01-172.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+Different question,v01,Voyager,Dragon Reef 2,8,478,canister,1,"Continue 2, 10, 50, 250",1250,"Continue 1, 5, 9, 13",17,1250e,../build/voyage/prompts/v01-478.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+Different question,v01,Voyager,Dragon Reef 2,11,686,ship,21,Read the energy used in one hour at 15 mph from the graph,4 kJ,Average speed,10,4e,../build/voyage/prompts/v01-686.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v02,Voyager,Dragon Reef 3,2,82,ship,27,,,,15,45e,../build/voyage/prompts/v02-82.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v02,Voyager,Dragon Reef 3,5,233,ship,29,,,,15,derue ddeddde,../build/voyage/prompts/v02-233.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v02,Voyager,Dragon Reef 3,4,346,canister,1,,,,50,324e,../build/voyage/prompts/v02-346.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v02,Voyager,Dragon Reef 3,9,576,ship,23,,,,15,26000e,../build/voyage/prompts/v02-576.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v03,Voyager,Fossil Trench 1,4,151,ship,2,,,,4,2e,../build/voyage/prompts/v03-151.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v03,Voyager,Fossil Trench 1,6,251,ship,22,,,,4,27000e,../build/voyage/prompts/v03-251.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v03,Voyager,Fossil Trench 1,9,503,ship,21,,,,4,4e,../build/voyage/prompts/v03-503.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v03,Voyager,Fossil Trench 1,11,639,canister,1,,,,25,15e,../build/voyage/prompts/v03-639.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v04,Voyager,Fossil Trench 2,3,138,ship,29,,,,300,ereueledde,../build/voyage/prompts/v04-138.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v04,Voyager,Fossil Trench 2,4,459,ship,29,,,,300,eddedeledde,../build/voyage/prompts/v04-459.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v04,Voyager,Fossil Trench 2,7,592,ship,24,,,,300,n10e,../build/voyage/prompts/v04-592.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v04,Voyager,Fossil Trench 2,11,893,canister,1,,,,30,405e,../build/voyage/prompts/v04-893.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v05,Voyager,Fossil Trench 3,7,375,ship,4,,,,1500,4e,../build/voyage/prompts/v05-375.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v05,Voyager,Fossil Trench 3,8,670,ship,61,,,,1500,400e,../build/voyage/prompts/v05-670.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v05,Voyager,Fossil Trench 3,12,710,canister,1,,,,25,25e,../build/voyage/prompts/v05-710.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v06,Voyager,Limestone Ridge 1,4,237,ship,32,,,,100,56e,../build/voyage/prompts/v06-237.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v06,Voyager,Limestone Ridge 1,9,607,ship,39,,,,100,10e,../build/voyage/prompts/v06-607.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v06,Voyager,Limestone Ridge 1,10,661,canister,1,,,,34,H5/12e,../build/voyage/prompts/v06-661.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v06,Voyager,Limestone Ridge 1,11,788,ship,42,,,,100,40e,../build/voyage/prompts/v06-788.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v07,Voyager,Limestone Ridge 2,9,606,ship,40,,,,500,23H1/5e,../build/voyage/prompts/v07-606.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v07,Voyager,Limestone Ridge 2,11,827,ship,34,,,,500,1875e,../build/voyage/prompts/v07-827.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v07,Voyager,Limestone Ridge 2,12,905,canister,1,,,,15,1e,../build/voyage/prompts/v07-905.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v08,Voyager,Limestone Ridge 3,4,297,ship,6,,,,5,2e,../build/voyage/prompts/v08-297.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v08,Voyager,Limestone Ridge 3,7,513,ship,35,,,,5,10e,../build/voyage/prompts/v08-513.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v08,Voyager,Limestone Ridge 3,11,720,ship,38,,,,5,6e,../build/voyage/prompts/v08-720.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v08,Voyager,Limestone Ridge 3,12,1032,canister,1,,,,35,2e 2e H2e b/1e,../build/voyage/prompts/v08-1032.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v09,Voyager,Sea Forest 1,4,206,ship,9,,,,700,29e,../build/voyage/prompts/v09-206.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v09,Voyager,Sea Forest 1,7,559,ship,41,,,,700,20e,../build/voyage/prompts/v09-559.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v09,Voyager,Sea Forest 1,11,678,ship,38,,,,700,18e,../build/voyage/prompts/v09-678.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v09,Voyager,Sea Forest 1,11,946,canister,1,,,,12,H1/12e,../build/voyage/prompts/v09-946.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v10,Voyager,Sea Forest 2,4,185,ship,29,,,,45,edeuuueuereddddde,../build/voyage/prompts/v10-185.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v10,Voyager,Sea Forest 2,6,448,ship,9,,,,45,50e,../build/voyage/prompts/v10-448.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v10,Voyager,Sea Forest 2,11,930,ship,12,,,,45,8e,../build/voyage/prompts/v10-930.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v10,Voyager,Sea Forest 2,12,998,canister,1,,,,14,H1/12e,../build/voyage/prompts/v10-998.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v11,Voyager,Sea Forest 3,4,188,ship,28,,,,70,edeuureddddde,../build/voyage/prompts/v11-188.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v11,Voyager,Sea Forest 3,9,484,ship,8,,,,70,H4/5e,../build/voyage/prompts/v11-484.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v11,Voyager,Sea Forest 3,11,665,ship,10,,,,70,H1/2e,../build/voyage/prompts/v11-665.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v11,Voyager,Sea Forest 3,12,729,canister,1,,,,23,4/1e,../build/voyage/prompts/v11-729.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v12,Voyager,Hammerhead 1,4,195,ship,37,,,,5,1875e,../build/voyage/prompts/v12-195.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v12,Voyager,Hammerhead 1,7,595,ship,30,,,,5,120e,../build/voyage/prompts/v12-595.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v12,Voyager,Hammerhead 1,10,801,canister,1,,,,13,2e,../build/voyage/prompts/v12-801.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v12,Voyager,Hammerhead 1,10,1000,ship,38,,,,5,150e,../build/voyage/prompts/v12-1000.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v13,Voyager,Hammerhead 2,5,806,ship,36,,,,21,2w25e,../build/voyage/prompts/v13-806.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v13,Voyager,Hammerhead 2,7,1541,ship,11,,,,21,H11/16e,../build/voyage/prompts/v13-1541.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v13,Voyager,Hammerhead 2,10,1630,canister,1,,,,20,2e,../build/voyage/prompts/v13-1630.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v13,Voyager,Hammerhead 2,11,1716,ship,42,,,,21,80e,../build/voyage/prompts/v13-1716.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v14,Voyager,Hammerhead 3,3,198,ship,5,,,,200,9e,../build/voyage/prompts/v14-198.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v14,Voyager,Hammerhead 3,6,356,ship,28,,,,200,derueldddedde,../build/voyage/prompts/v14-356.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,v14,Voyager,Hammerhead 3,11,903,canister,1,,,,40,H6/8e,../build/voyage/prompts/v14-903.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e00,Expert,Dragon Reef 1,3,165,canister,1,,,,4,w15e,../build/voyage/prompts/e00-165.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e00,Expert,Dragon Reef 1,6,336,ship,29,,,,45,erededddde,../build/voyage/prompts/e00-336.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e00,Expert,Dragon Reef 1,8,421,ship,6,,,,45,2e,../build/voyage/prompts/e00-421.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e00,Expert,Dragon Reef 1,11,583,ship,51,,,,45,22w5e,../build/voyage/prompts/e00-583.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e01,Expert,Dragon Reef 2,2,60,ship,47,,,,60,750e,../build/voyage/prompts/e01-60.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e01,Expert,Dragon Reef 2,4,201,ship,9,,,,60,16e,../build/voyage/prompts/e01-201.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e01,Expert,Dragon Reef 2,9,387,canister,1,,,,1,4w8e,../build/voyage/prompts/e01-387.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e02,Expert,Dragon Reef 3,6,285,ship,13,,,,4,20e,../build/voyage/prompts/e02-285.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e02,Expert,Dragon Reef 3,9,865,ship,16,,,,4,180e,../build/voyage/prompts/e02-865.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e02,Expert,Dragon Reef 3,10,976,ship,49,,,,4,90e,../build/voyage/prompts/e02-976.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e02,Expert,Dragon Reef 3,10,988,canister,1,,,,5,w96e,../build/voyage/prompts/e02-988.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e03,Expert,Fossil Trench 1,4,254,ship,44,,,,24,70e,../build/voyage/prompts/e03-254.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e03,Expert,Fossil Trench 1,9,582,ship,48,,,,24,7e,../build/voyage/prompts/e03-582.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e03,Expert,Fossil Trench 1,9,741,ship,7,,,,24,30e,../build/voyage/prompts/e03-741.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e03,Expert,Fossil Trench 1,12,966,canister,1,,,,2,2w43e,../build/voyage/prompts/e03-966.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e04,Expert,Fossil Trench 2,2,54,ship,43,,,,100,65w92e,../build/voyage/prompts/e04-54.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e04,Expert,Fossil Trench 2,5,231,ship,12,,,,100,180e,../build/voyage/prompts/e04-231.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e04,Expert,Fossil Trench 2,10,415,ship,29,,,,100,redededdlede,../build/voyage/prompts/e04-415.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e04,Expert,Fossil Trench 2,11,688,canister,1,,,,3,w96e,../build/voyage/prompts/e04-688.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e05,Expert,Fossil Trench 3,3,240,ship,5,,,,500,w5e,../build/voyage/prompts/e05-240.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e05,Expert,Fossil Trench 3,6,389,ship,46,,,,500,25w45e,../build/voyage/prompts/e05-389.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e05,Expert,Fossil Trench 3,10,554,ship,31,,,,500,115e,../build/voyage/prompts/e05-554.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e05,Expert,Fossil Trench 3,11,789,canister,1,,,,3,w96e,../build/voyage/prompts/e05-789.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e06,Expert,Limestone Ridge 1,4,105,ship,29,,,,25,edereuedde,../build/voyage/prompts/e06-105.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e06,Expert,Limestone Ridge 1,7,588,ship,14,,,,25,20e,../build/voyage/prompts/e06-588.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e06,Expert,Limestone Ridge 1,11,889,canister,1,,,,2,105w3e,../build/voyage/prompts/e06-889.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e07,Expert,Limestone Ridge 2,5,161,ship,45,,,,400,w5e,../build/voyage/prompts/e07-161.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e07,Expert,Limestone Ridge 2,10,556,ship,12,,,,400,w75e,../build/voyage/prompts/e07-556.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e07,Expert,Limestone Ridge 2,11,650,ship,50,,,,400,270e,../build/voyage/prompts/e07-650.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e07,Expert,Limestone Ridge 2,12,674,canister,1,,,,5,11w5e,../build/voyage/prompts/e07-674.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e08,Expert,Limestone Ridge 3,4,230,ship,13,,,,45,20e,../build/voyage/prompts/e08-230.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e08,Expert,Limestone Ridge 3,9,500,ship,31,,,,45,144e,../build/voyage/prompts/e08-500.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e08,Expert,Limestone Ridge 3,11,814,canister,1,,,,16,11w5e,../build/voyage/prompts/e08-814.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e09,Expert,Sea Forest 1,3,123,ship,28,,,,70,edeulededdedede,../build/voyage/prompts/e09-123.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e09,Expert,Sea Forest 1,6,469,ship,19,,,,70,28e,../build/voyage/prompts/e09-469.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e09,Expert,Sea Forest 1,8,715,ship,59,,,,70,10e,../build/voyage/prompts/e09-715.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e09,Expert,Sea Forest 1,10,889,canister,1,,,,4,n7e,../build/voyage/prompts/e09-889.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e10,Expert,Sea Forest 2,2,65,ship,55,,,,5,19e,../build/voyage/prompts/e10-65.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e10,Expert,Sea Forest 2,7,344,ship,30,,,,5,36e,../build/voyage/prompts/e10-344.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e10,Expert,Sea Forest 2,10,563,ship,53,,,,5,10e,../build/voyage/prompts/e10-563.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e10,Expert,Sea Forest 2,11,592,canister,1,,,,6,7n,../build/voyage/prompts/e10-592.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e11,Expert,Sea Forest 3,5,224,ship,52,,,,21,945e,../build/voyage/prompts/e11-224.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e11,Expert,Sea Forest 3,8,603,ship,56,,,,21,37H3/5e,../build/voyage/prompts/e11-603.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e11,Expert,Sea Forest 3,12,799,canister,1,,,,7,n13e,../build/voyage/prompts/e11-799.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e12,Expert,Hammerhead 1,5,282,ship,11,,,,200,H3/4e,../build/voyage/prompts/e12-282.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e12,Expert,Hammerhead 1,3,798,ship,44,,,,200,180e,../build/voyage/prompts/e12-798.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e12,Expert,Hammerhead 1,8,899,ship,57,,,,200,5e,../build/voyage/prompts/e12-899.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e12,Expert,Hammerhead 1,12,1051,canister,1,,,,6,59e,../build/voyage/prompts/e12-1051.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e13,Expert,Hammerhead 2,2,452,ship,5,,,,750,4e,../build/voyage/prompts/e13-452.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e13,Expert,Hammerhead 2,7,644,ship,54,,,,750,90e,../build/voyage/prompts/e13-644.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e13,Expert,Hammerhead 2,6,978,ship,12,,,,750,w5625e,../build/voyage/prompts/e13-978.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e13,Expert,Hammerhead 2,12,1187,canister,1,,,,6,22e,../build/voyage/prompts/e13-1187.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e14,Expert,Hammerhead 3,10,146,ship,58,,,,5,41H13/40e,../build/voyage/prompts/e14-146.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e14,Expert,Hammerhead 3,4,296,ship,17,,,,5,76e,../build/voyage/prompts/e14-296.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e14,Expert,Hammerhead 3,7,435,ship,29,,,,5,eueueuredddde,../build/voyage/prompts/e14-435.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3
+To review,e14,Expert,Hammerhead 3,12,1311,canister,1,,,,8,16e,../build/voyage/prompts/e14-1311.png,67d6dbd9ca95f7700c3cc02de16ab86080e917d529a226552cc1485ac771d5a3

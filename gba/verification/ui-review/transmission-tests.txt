@@ -1,0 +1,59 @@
+Operation Neptune Advance · Full transmissions · 2026-12-27
+ROM SHA-256  55cdc092d47d77d4d7003de1303a201dbbe5fbf7b6a19da18775196260d8df1e
+33,380,272 bytes, with 174,160 bytes free on a 32 MiB cartridge.
+
+Option A
+  Read the original question, press A for the instruments and use the
+  left shoulder button to reread. A or L returns to the same problem.
+  The first A starts the station dial. Reopening the alert pauses it.
+  The existing result screen shows the ship's reply.
+
+  transmissions.png shows navigation, refrigeration and the depth sounder.
+  alerts.png shows a canister, ballast weights and the station lock.
+  Each row contains three mGBA captures enlarged 2× without smoothing.
+  build/voyage/prompts.csv indexes 111 side-by-side comparisons of the
+  original DOS prompt, the GBA transmission and its answer screen.
+
+Text coverage
+  tools/transmissions.py resolved all 1,218 non-station rows across 99
+  populated banks, 39 Assisted travel and echo rows, 168 additional
+  Assisted rows and the common station alert. The Assisted code and speed
+  panels share the corresponding DOS prompts. All messages fit in at
+  most six body lines. The build rejects missing fields, unsupported
+  characters and overflow.
+
+  tests/sync/transmission_check.py matched all 111 first-voyage question
+  titles and bodies to the glyphs in the DOS recordings. It compares
+  non-space characters, including the numbers, punctuation and units.
+  Three decimal ballast messages show a leading zero to match the
+  handheld weight selector. The station alert names A for both DOS keys.
+
+  The same check independently verified every text pixel on mGBA for
+  those 111 prompts, 81 replies and 30 station alerts. It compared all
+  30 flight logs with the original records and the rendered log pages.
+  Entry 2.02 now displays 88 degrees Celsius with the degree symbol.
+  Retry hints, worked steps and tutorials have separate, compact GBA
+  presentations. The prompt comparison does not cover those texts.
+
+Controller and regression checks
+  All 12 mistake and assistance scenarios passed. Reopening a transmission
+  retained the selected row, digits, sign, cursor, ballast weights, oxygen,
+  mistakes, dial position, timer and pass count. Both dial stages were
+  tested with a 196-frame pause. The Assisted replay also reopened a
+  message after copying a calculator result and checked screen equality.
+  Four second-voyage selections passed, one at each difficulty.
+
+  Both Voyager and Expert passed in DOS and Assisted steering in mGBA,
+  including all 30 deliveries, 60 lock stages, saves, reloads and endings.
+  The Assisted route scripts now wait for the alert and confirm before
+  timing the first dial. The opening Voyager stop moved by one dial slot
+  in the input script. The game's dial dwell times are unchanged.
+
+  28,592 full-dive and rescue frames plus 4,373 short-test frames matched
+  DOS at GBA color depth with zero playfield or state differences.
+  The HUD matched on 28,101 swimming frames. The oxygen bars matched on
+  312 math and reader screens. Cargo, Pause, Settings and resuming passed
+  in all 360 regular rooms. Presentation, audio and mixer checks passed.
+
+Tests used in-memory saves. The working .sav hash was unchanged.
+Physical GBA validation is still pending.

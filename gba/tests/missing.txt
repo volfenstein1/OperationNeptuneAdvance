@@ -1,0 +1,25 @@
+# Branch after the first log. Skip the second pickup in room 10.
+55 U
+20 D
+44 R piece9
+45 -
+110 U eleven
+15 D
+80 L
+70 D finalpiece
+55 U
+15 D
+235 R end
+44 RU
+14 RD
+116 R station
+110 D
+60 R missing
+4 A
+8 - backtrack
+60 X midresume
+5 S midinfo
+5 -
+5 A
+10 -
+10 A fire

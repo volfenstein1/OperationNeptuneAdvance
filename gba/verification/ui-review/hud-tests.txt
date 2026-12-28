@@ -1,0 +1,51 @@
+Operation Neptune Advance · HUD and checkpoints · 2026-12-27
+ROM SHA-256  5c5d4d3ec4f45b7b8160b4999b0f7fc4f34a68f06d106d5ee0883530ffbe1e7b
+33,306,392 bytes, with 248,040 bytes free on a 32 MiB cartridge.
+
+Screens
+  polish.png, instruments.png and feedback.png are 2× nearest-neighbor
+  mGBA captures. The feedback sheet includes the hint, solution, ship's
+  acknowledgment, ballast calculation and signed answer entry.
+  The saved Voyager title matches the campaign test after leaving room 7.
+  Temporary saves set up the Expert delivery, low supplies and cargo grid.
+  hud.png and checkpoint.png preserve the alternatives for comparison.
+  The selected layouts are the single navy strip and checkpoint below the name.
+
+Gauges and menus
+  tests/sync/settings.py read the four oxygen bars and 21 ink marks on
+  28,101 swimming frames in 30 regular sectors. Counts and colors matched.
+  Oxygen matched on all 111 questions and 60 lock stops, including 11
+  interactive ballast questions.
+  All 360 regular rooms passed the cargo grid, Pause and Settings checks.
+  The current room, number of missing pieces and canister marks agreed with
+  the room data. Resumed playfields and actor records matched uninterrupted
+  play byte for byte.
+  The first pass exposed a sprite memory limit at Voyager Sea Forest 1
+  tick 559 and Sea Forest 2 tick 930. Opening a question now releases the
+  hidden plants. Both sectors finished with all 2,020 swimming frames intact.
+
+Controller replays
+  tests/check_rom.py passed Voyager and Expert with DOS and Assisted steering.
+  The checks covered 376 rooms, 718 exits, 640 actors, 275 pickups, 30
+  deliveries, 60 locks, 12 ship topics, both endings, audio, saves and replay.
+  The saved title matched after switching to an unused campaign and back,
+  and again after resetting. The checkpoint row cleared on the unused slot.
+  Seven Assisted input durations changed by one display frame each.
+  Two Expert shots at room crossings finished a frame sooner in sectors 1
+  and 8. The reserve launches in Voyager 5 and 15 and the returns from
+  canister logs in Voyager 7 and 11 and Expert 8 took one more frame.
+  The DOS inputs, expected saves and playfield comparisons stayed the same.
+
+Comparisons
+  The 30 regular dives and a separate rescue matched DOS on 28,592 swimming
+  frames. The 44 short replays matched on 4,373 more. Together they cover
+  all 376 rooms. These comparisons exclude the HUD and modal screens.
+  The opening and both endings matched their recorded frame intervals.
+  All 1,218 question rows passed the host checks. The 12 mistake and help
+  cases, nine paired feedback screens and repeat-voyage checks passed.
+  All 23 audio timing checks passed. The previously documented differences
+  remain, including 245 early key changes and two fewer playable clicks at
+  each stop of the first station lock.
+
+The emulator tests used in-memory SRAM. The player's save had the same
+SHA-256 before and after testing. Physical GBA validation remains pending.

@@ -1,0 +1,81 @@
+Operation Neptune Advance · Math instruments on repeat dives · 2026-12-27
+
+ROM SHA-256  6577934af3b7a0364e70f77fc9f055512a2aff3ab4d89c08cee4baecb367b0fe
+33,422,400 bytes. The 32 MiB cartridge has 132,032 bytes free.
+The new build saves 93,852 bytes compared with a9101464. A second build
+matched the ROM, generated lesson tables, monitors and station dials.
+
+What to look for
+
+  repeat-instruments.png pairs the previous ROM on the left with this
+  build on the right. Each row shows the same second-voyage question in
+  mGBA. In the first row the player reads the starting temperature from
+  the thermometer, then adds the change shown beside it. L reopens the
+  full transmission without losing an edit.
+
+  monitors.png shows twelve previously text-only questions at 2x size.
+  The final panel shows the diagram after the second mistake. The bank
+  and zero-based row numbers in reading order are
+
+       56/3      63/5     122/10
+      117/4      97/5     167/6
+       88/5     137/1      95/8
+      151/6     163/7     169/3
+
+Source and coverage
+
+  DOS steering selects 1,208 non-station questions. Of these, 88 already
+  had diagrams, 1,041 gained diagrams and 79 use the interactive ballast
+  panel. The ten unused questions in bank 82 also have diagrams. Assisted
+  steering keeps its own exercises. Station locks have a separate renderer.
+
+  The importer extracted 1,139 indexed VGA panels from the supplied DOS
+  game. A fresh build of the importer reproduced 38 samples spanning all
+  31 topics. The compiler checks 88 independent first-voyage references.
+  The half-pie charts use the recorded 109/1 food legend to keep the labels
+  consistent with the question templates when DOS shuffles the names.
+
+  The compressed topic tables occupy 169,728 bytes in ROM. The largest
+  topic expands to 40,456 bytes in work RAM. The renderer keeps the console
+  map and tiles allocated so the next scrolling room can load after a quiz.
+
+Release ROM in mGBA
+
+  tests/sync/monitor_check.py loaded a copy of a live transmission in room
+  80, the largest scrolling playfield. The test set oxygen to four bars and
+  selected each stored lesson in emulator memory. All 1,218 rows opened,
+  visited the calculator, returned, showed the full hint, allowed a retry
+  and reached the solution and diagram after two errors with two bars left.
+  The 1,139 non-ballast diagrams and adjacent text matched the expected GBA
+  pixels on entry and review. The 2,436 frames matched a second run in
+  room 25 byte for byte. The sweep used an isolated save and the release ROM.
+
+  tests/sync/repeat.py exercised normal selection and correct submissions
+  at all four difficulties on the second voyage.
+
+  Route   Signal   Bank/row   Accepted answer
+  v02       27       88/5              5
+  v06       32      137/1           1315
+  e01       47       66/6           2000
+  e14       58       95/8             14
+
+  The first-voyage replays matched all 111 prompts, including 100 instrument
+  appearances and 11 ballast screens. Both dial stops passed on 30 dives.
+  The host tests covered 1,218 stored questions and 116 lock stages.
+
+Regression checks
+
+  Both campaigns passed in DOS and Assisted steering, including all 376
+  rooms, 718 exits, 640 actors, 275 pickups, 30 deliveries, 60 locks, both
+  endings, music, effects, save and replay. The full routes and rescue
+  matched 28,592 playfield frames and 579,119 patrol states. The 44 short
+  replays matched another 4,373 frames and 87,549 patrol states.
+
+  HUD oxygen and ink matched on 28,101 frames. Oxygen matched on 312 math
+  screens. Cargo, Pause and Settings passed in 360 regular rooms.
+  All 2,036 hint and solution layouts fit. The 31 recorded examples matched
+  the expected glyphs. Checks also passed for all 45 story pages, 30 flight
+  logs, 30 station briefings, 81 replies, seven tips and 19 guide pages.
+
+  Physical GBA testing remains pending. See HANDOFF.md for the checklist
+  and instructions to regenerate the source and run the monitor sweep.

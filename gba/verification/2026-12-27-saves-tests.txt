@@ -1,0 +1,99 @@
+Operation Neptune Advance · Save recovery · 2026-12-27
+
+Previous   32df60510f4c067ab883df46a725977174d495c9da42f9d682b0cc5abb20bdc9
+Tested     4fc771fc72b217a661282a40b7742aeceb5f59803336b86f63697fae55a9d531
+ROM        33,136,488 bytes (+256), 417,944 free on a 32 MiB cartridge
+
+Recovery protocol
+
+  Voyager uses bytes 0–11 and 48–59. Expert uses 16–27 and 64–75.
+  Bytes 32–36 still store campaign, audio, steering, tip choice and seen
+  tips. No changes to the 12-byte encoding or the older Voyager decoder.
+
+  The primary is authoritative when valid. If it differs from the backup,
+  protect the valid primary first. Never copy a failed primary over a good
+  backup. To commit either record, clear byte 3, write all 12 bytes with
+  that byte zero and restore the tag last. Both supported decoders reject a
+  zero tag. Refresh the backup after the new primary has committed.
+
+  A normal update uses 28 byte stores. Protecting an unmirrored primary
+  takes 14 more. At power loss before the primary commit the prior record
+  wins. After that store the replacement wins. On a first save there can
+  be no checkpoint before that store. A campaign without a valid record
+  starts fresh. The other campaign remains independent.
+
+Reproduce from gba/ with the local toolchain and generated data
+
+  make -j6
+  python3 -B tests/check_rom.py
+  python3 -B tests/check_storage.py
+
+  check_rom.py includes tests/saves.cpp and tests/check_saves.py. To run
+  the emulator recovery checks alone use python3 -B tests/check_saves.py.
+  All experiments used synthetic SRAM. The player's dragon_reef.sav had
+  the same SHA-256 before and after the tests.
+
+Host fault injection
+
+  Single-copy counterexample before the change, reproduced by copying
+  each prefix over a good save and invoking the campaign decoder
+    9 of 13 boundaries lost the checkpoint.
+
+  src/save_slots.cpp linked against tests/sram/bn_sram.h
+    2,159 initial cuts and 77,507 second cuts passed.
+    576 bit corruption cases passed across the two campaigns.
+    The second write starts from each partial image. Tests check the full
+    encoded state, all bytes outside the two target records, zero and
+    erased images, the early Voyager completion word, single records,
+    midpoint rescue, every station, both finales and new voyages.
+
+Release ROM in mGBA
+
+  A separate comparison used the previous 32df6051 ROM in mGBA.
+  Pressing Start on a zero-oxygen Voyager room 7 rescue spent one reserve.
+  Of the 13 boundaries, cuts after stores 5 through 8 lost the save.
+  This launch changes fewer bytes than the host counterexample above.
+  The same launch on 4fc771fc retained progress at all 29 boundaries.
+
+  tests/sram/replay.c recorded the CPU's byte stores to SRAM. The test
+  applied each prefix to a disposable image, rebooted, and compared the
+  title and the screen after Start pixel for pixel against clean runs.
+  Counts include the initial and final states.
+
+  Operation                             Voyager    Expert
+  First shot on an unused campaign           29        29
+  Room 7 rescue with a reserve               29        29
+  Launch from a single station record       43        43
+  New voyage from results                    29        29
+  Early Voyager completion word              43         —
+  Total                                     173       130
+
+  All 303 boundaries passed. Twenty-four damaged images covered loss of
+  either or both copies for rescue, swimming, docking and completion.
+  A backup alone in the other campaign suppressed the tip prompt in both
+  directions. Six alternating saves and reloads matched the expected SRAM
+  byte for byte, including cargo, oxygen, reserves, ink, tank, checkpoint,
+  campaign selection, audio, steering and both tip bytes.
+
+Regression on the tested ROM
+
+  Both campaigns finished in DOS and Assisted steering. All 30 deliveries,
+  60 lock stages, both endings, resets and new voyages passed.
+  The 44 short replays matched 4,373 playfields. The 30 full dives and
+  rescue matched 28,592 more. Combined coverage was 376 rooms. These
+  comparisons used the existing DOS recordings and new mGBA runs.
+  The HUD matched on 28,101 swimming frames and 312 math screens.
+  Cargo, Pause and Settings returned correctly in 360 regular rooms.
+  All 45 story pages, 111 recorded prompts, 81 replies, 30 station
+  briefings and 30 flight logs passed their respective checks. Both
+  first-dive choices, all seven tips and 21 guide pages passed.
+  Room art, 393 PCM clips, mute tests and 524 crossing checks passed.
+
+Limits and next step
+
+  The model assumes power loss between SRAM byte stores. The two copies
+  share the cartridge's storage. They cannot protect against loss of the
+  entire save file or arbitrary damage that passes the existing decoder.
+  Preferences retain their original single-byte writes. Physical GBA
+  power cycling and flashcart behavior await the player's RC1 test.
+  Next measure frame timing, beginning with v10 room 11 at tick 922.

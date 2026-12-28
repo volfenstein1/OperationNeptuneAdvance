@@ -1,0 +1,143 @@
+Operation Neptune Advance · Milestone 6 · 2026-12-28
+Performance and stability in mGBA
+
+ROM  4fc771fc72b217a661282a40b7742aeceb5f59803336b86f63697fae55a9d531
+ELF  241da54907c830b6406d936e238cfb46643f2019fb880eb9d9ef53dee2b8d5da
+
+The release ROM, matching ELF and player's save retained their original
+hashes. All test cartridges used in-memory SRAM. The changes are in the
+probes, tests and documentation. Physical validation is pending RC1.
+
+Results on the original routes
+
+  44 short replays, 30 full dives and the midpoint rescue covered 376 rooms.
+  The baseline matched DOS on 4,373 short and 28,592 long swimming frames.
+  With the timing observer enabled the same controller scripts reproduced
+  the baseline logs (including video and sample indices), pixels, patrols,
+  menu captures, events and PCM byte for byte, where present.
+
+  190,383 measured engine updates, including menus and launch checks
+  162,283 swimming updates including movement, intervening frames and seams
+        0 missed display frames during those swimming updates
+    1,552 missed display frames outside swimming, at most 3 in a row
+
+  Missed frames by cause
+      109 boot and title preparation
+      176 initial loads of a station, rescue screen or dive
+       90 instrument preparation while the transmission was visible
+      327 answer panel redraws
+      850 screen switches including launches, rescues and station dialogs
+
+  See 2026-12-28-m6-actions.csv for each screen change. These are real
+  display holds. For example, a three-frame miss adds about 50 ms. The
+  longest single update took 15,569 timer ticks on short-v08 at video 36
+  loading a saved Voyager station. No measured update differed in duration
+  from its published miss count when checked against elapsed video frames.
+
+  Peak work during swimming                   TM2 ticks     Frame budget
+    Movement in the same room                    1,622           36.96%
+    Between movement ticks                       2,500           56.96%
+    Room change                                  3,712           84.58%
+
+  The motion peak occurred in Expert Sea Forest 1 going from room 9 back
+  to room 8 on tick 648, video 3500 of full-e09. The engine had 677 ticks
+  left in its frame budget. The highest same-room movement cost was Expert
+  Sea Forest 2 room 3. Voyager Sea Forest 3 room 3 had the highest cost
+  between movement ticks.
+
+Transfers and the main hardware risk
+
+  During 448 ordinary room changes, 35 dock preloads and two rescue
+  preloads, the commit lasted longer than the 1,309-tick VBlank interval.
+  All 485 involved a change of the active background with all 18 rows
+  decoded. The largest commit took 1,725 ticks (131.78% of VBlank) in
+  Expert Limestone Ridge 2, entering room 2 at tick 43 of short-tide.
+  The excess was 416 ticks, about 1.59 ms. VBlank and the whole video
+  frame have different budgets. No swimming update missed a full frame.
+
+  The loader in src/room_art.cpp decodes the other buffer a few rows at
+  a time. src/reef_view.h switches the background on entry and uploads
+  the next launch behind the station or rescue screen. These commits can
+  extend into visible scanlines. On the recorded mGBA routes, every first
+  captured playfield after a room change matched its following frame and
+  the corresponding DOS playfield at GBA color depth. Of 575 transitions,
+  571 had the new room score active, and four were rescues with the oxygen
+  cue. The first four launch playfields at all 30 departures matched the
+  independent next-sector start, including both finales.
+
+  No timing regression or incomplete room was reproduced. Keep the ROM
+  unchanged for the presentation review. At RC1 check the top scanlines
+  on hardware during those two Expert crossings and after launching.
+  Results on mGBA cannot establish physical bus or flashcart behavior.
+
+Additional stress cases, separate from the original route counts
+
+  Voyager Sea Forest 2 room 11, full-v10 at tick 922
+    Position (124,110), one oxygen bar and 12 ink in the control.
+    The two-shot run pressed A at ticks 920 and 922. Both shots were
+    flying at tick 922, with 10 ink left. The update cost rose from
+    1,024 to 1,665 ticks. All 930 playfields and 21,390 patrol states
+    matched a separate DOSBox run, including the plants and projectiles.
+    Both shots were flying for 36 recorded video frames.
+
+  Assisted steering, same room
+    A synthetic prior station record and the normal controller route
+    reached the plants in room 11. Both shots were flying for 54 video
+    frames. At video 4658 and 4663 only the two moving pellet footprints
+    changed from the no-shot playfield. The lowest free OBJ tile count
+    in the room was 150. No allocation failure or missed frame occurred.
+    Both steering modes kept an active score, two overlapping shot cues
+    and non-silent PCM in every measured room 11 audio interval in the
+    firing runs (135 DOS-steering and 143 Assisted video frames).
+
+  Reversals and math panels
+    Sixteen crossings between Dragon Reef rooms 1 and 2, three movement
+    ticks apart. All 108 playfields and 2,268 patrol states matched DOS.
+    Fifty calculator round trips and fifty worked solution / diagram
+    round trips on Voyager Dragon Reef 2 tick 172. All returned screens
+    matched, allocations held steady and each switch missed two display
+    frames. The 200 switches are outside the baseline frame totals.
+
+  Extended controller run
+    176,986 video frames, 49 minutes 23 seconds of emulated time.
+    One cartridge ran both DOS-steering campaigns through 30 deliveries,
+    five oxygen losses and reserve rescues, eight station or result reloads,
+    both endings and a new voyage in each campaign. Each second voyage
+    fired once. One hundred more title switches and reloads alternated
+    campaigns before the final reset. Both campaigns retained 20 pellets,
+    four oxygen bars, two reserves, empty cargo and the new voyage index.
+
+    Each 85-frame cycle had six missed frames for Voyager or five for
+    Expert across title, pause and load work. Voyager reloads took
+    6,410–6,411 ticks and Expert reloads 6,285. The repeated screens
+    and free tile and background counts were identical per campaign.
+    Minimum observed free resources over the whole run were 212 OBJ
+    tiles and two background blocks. The final reset restored the same
+    Expert screen and both SRAM records. No cumulative drift was found.
+
+Measurement and reproduction
+
+  tests/sync/frame_trace.h observes the ARM store of Butano last_ticks
+  on the emulator side. TM2 runs at CPU clock / 64. A display frame is
+  4,389 ticks. CPU covers the time from the previous VBlank restart to
+  the next wait. Commit duration is measured separately and overlaps
+  the next CPU interval. Never add the two percentages. The observer
+  checks the ELF layout, timer setting and continuity of updates. A new
+  compiler or engine revision may require a different store hook.
+
+  2026-12-28-m6-rooms.csv groups results by campaign, sector (1–16),
+  room (1-based) and action. Boot has no active room. cpu_peak_video is
+  the emulator frame publishing the peak. cpu_peak_phase is the game's
+  local movement counter modulo 120. Use the matching gba.log to look up
+  the absolute swimming tick. max_consecutive_misses counts the most
+  consecutive display frames missed by a single update.
+
+  From gba/ with the matching paired replays and local DOSBox probe
+    python3 -B tests/sync/performance.py -j 4
+    python3 -B tests/sync/pressure.py
+    python3 -B tests/sync/endurance.py
+    python3 -B tests/sync/timing_report.py
+
+  Use --reuse-dos on pressure.py only with matching prior stress captures.
+  The timing report writes rooms.csv and actions.csv in build/perf/.
+  The handoff links the procedures for rebuilding the baseline recordings.

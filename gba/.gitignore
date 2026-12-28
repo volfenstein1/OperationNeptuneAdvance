@@ -1,0 +1,19 @@
+.deps/
+.ruff_cache/
+graphics/
+audio/
+build/
+*.elf
+*.gba
+*.sav
+*.sav.*
+*.srm
+*.ss[0-9]*
+__pycache__/
+data/
+generated/
+
+# Local DOS captures, comparison images and packaged builds.
+/presentation/
+/verification/**/*.png
+/releases/

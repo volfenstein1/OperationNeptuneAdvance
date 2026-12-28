@@ -1,0 +1,3941 @@
+20 - title
+# Open Files and switch to Assisted steering in Settings.
+2 T
+10 -
+4 U
+6 -
+4 R
+6 -
+4 A
+6 -
+4 R
+6 -
+4 B
+6 -
+4 D
+6 -
+1 T
+12 -
+1 T
+2 -
+# Duration in video frames, keys, optional capture name.
+# R L U D are directions. A B are face buttons. T Start, S Select, X reset, Q left shoulder, W right shoulder, - release.
+# Sector 1. Enter Voyager from the fresh cartridge title.
+1 RD opening
+40 RD start
+50 R
+65 RU swim
+15 RD
+140 R two
+95 R piece2
+60 R three
+85 R
+20 RD
+105 R jelly
+180 R four
+85 R
+45 RD
+20 R piece3
+70 L shaft
+120 D five
+# Ship message, enter 10 MPH.
+4 B messageTransmission
+2 A
+6 - message
+4 -
+# Calculate 5 + 5, copy the answer, and submit it separately.
+4 S calculator
+4 -
+3 R
+3 -
+3 U
+3 -
+3 U
+3 -
+3 A
+3 -
+3 D
+3 -
+3 D
+3 -
+3 R
+3 -
+3 R
+3 -
+3 A
+3 -
+3 L
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 A
+3 -
+3 D
+3 -
+3 D
+3 -
+3 R
+3 -
+4 A sum
+4 -
+4 T copied
+4 -
+2 Q
+8 - reread
+2 A
+6 - copiedAgain
+4 A recorded
+4 -
+1 A
+72 R fiveb
+85 D piece4
+67 U
+10 D
+135 L west5
+210 D six
+110 R
+18 U
+65 R across6
+
+43 U
+14 D
+80 L piece5
+90 R
+95 D
+90 L bottleneck
+25 D
+80 L
+35 D
+145 L return6
+105 D seven
+60 R
+70 D
+
+34 R
+35 D piece6
+42 U
+16 D
+195 R zoom
+70 R dolphin
+20 R tank
+110 R nine
+55 D piece7
+35 U
+15 D
+270 R ten
+# Ask for a hint, then submit 14.
+60 D questionTransmission
+2 A
+6 - question
+5 -
+4 A hint
+4 -
+3 A
+5 -
+4 U
+4 -
+4 U
+4 -
+4 U
+4 -
+4 U
+4 -
+4 L
+4 -
+4 U
+4 -
+4 A log
+6 -
+4 A
+# Recover the second item in room 10 and continue to the station.
+55 U
+20 D
+175 R piece9
+85 L
+110 U eleven
+15 D
+80 L
+70 D finalpiece
+55 U
+15 D
+235 R end
+33 RU
+14 RD
+116 R station
+110 D lock1Transmission
+2 A
+6 - lock1
+129 - dial1
+4 A accepted
+5 -
+4 A secondDial
+159 - dial2
+4 A
+10 - docked
+
+# Sector 2. Reset at the station before launching. Use ink on the ascent.
+60 X reload1
+1 T
+153 R item2_9
+25 LD
+9 LU
+5 D
+79 LD room14
+84 LD
+88 LU
+10 U
+25 RU item2_8
+15 RD
+5 D
+78 RD
+49 R
+69 RU
+5 LU
+5 R
+25 RU item2_7
+5 RD
+19 LD
+5 U
+45 D room15
+93 D item2_10
+35 LU
+4 L
+123 LD room16
+45 LD
+15 RD
+9 D
+15 LD
+25 L
+15 LU item2_5
+83 RU
+44 RD
+40 RU
+34 RD
+20 RU room17
+15 RU
+34 RD
+35 RU
+34 RD
+34 RU
+35 RD
+34 RU
+30 RD room18
+5 RD
+34 RUA
+35 RD
+34 RUA
+35 RD
+34 RU
+20 RD item2_4
+34 LU
+5 U
+5 RU
+10 R
+20 LU room19
+34 LU
+123 LDA item2_6
+5 LU
+59 RU
+25 LU
+5 RU
+14 U room20
+15 U
+79 RUA
+34 RD item2_0
+# Enter 17.
+4 - code2Transmission
+2 A
+6 - code2
+3 D
+3 -
+3 D
+3 -
+3 D
+3 -
+3 L
+3 -
+3 U
+3 -
+4 A log2
+4 -
+1 A
+40 LU room21
+39 LU
+54 LD
+49 LU
+5 L
+10 LD item2_3
+98 RU room22
+69 RU
+30 RD
+10 R
+10 RU
+9 R
+25 RD room23
+54 RD
+5 D
+44 LD
+20 L
+15 LU item2_2
+69 RUA
+5 LU
+24 RU
+113 RD
+50 LD item2_1
+39 U
+123 LU room24
+103 LU
+54 RU
+5 R
+25 RD
+10 RU
+49 RD
+10 RU
+34 RD
+10 D
+18 - lock2Transmission
+2 A
+6 - lock2
+185 - dial21
+4 A accepted2
+6 -
+4 A
+100 - dial22
+4 A
+10 - docked2
+
+# Sector 3. Reach room 4 from both sides, then backtrack via room 7.
+60 X reload2
+1 T
+20 D item3_3
+40 RU
+172 RDA room26
+34 RD item3_7
+5 LU
+49 RU
+5 RD
+5 R
+94 RU
+5 LD
+88 RD
+15 RU room27
+15 RU
+10 R
+9 RD
+84 RA
+94 RU item3_1
+78 LD
+10 LU
+84 LD
+10 D
+14 LD room28
+104 LD
+5 D
+9 RD room29
+5 RD
+10 LD
+10 RD
+10 LD
+10 RD
+10 LD
+9 RD
+10 LD
+5 RD
+40 D room30
+14 D
+20 RU
+5 -
+143 RU room29
+29 RU
+10 LU
+10 RU
+69 U room28
+15 U
+4 LU
+30 LD
+15 LU item3_2
+54 RU
+29 RD item3_0
+# Enter 50.
+4 - code3Transmission
+2 A
+6 - code3
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log3
+4 -
+1 A
+25 LD
+5 D
+15 RD
+10 LD
+9 RD
+5 LD
+25 D room29
+15 D
+14 LD
+5 D
+10 RD
+5 LD
+59 D
+10 RD room30
+93 RD room31
+69 RDA
+94 R
+84 RD room32
+206 RD item3_4
+30 LU
+5 U
+5 RU
+83 LU room33
+99 LU item3_5
+64 LD
+54 RD
+10 RU
+4 D
+25 RD
+5 RU
+5 D
+25 LD room32
+83 LDA
+30 LU
+10 LD
+4 LU
+69 L room31
+64 LA
+5 LD
+74 LU
+20 RU
+29 U
+20 RU
+5 -
+15 R
+128 RU room32
+44 RU
+5 LU
+10 RU room33
+83 RU
+5 R
+25 RD
+10 RU
+172 RD room34
+15 RD
+83 R
+94 RU
+5 RD
+29 LU room35
+89 LU
+74 LD
+9 L
+20 LD item3_6
+49 RD
+10 R
+118 RD
+25 RU
+10 RD
+5 RU
+24 R room36
+163 R
+18 - lock3Transmission
+2 A
+6 - lock3
+4 A accepted3
+6 -
+4 A
+100 - dial32
+4 A
+10 - docked3
+
+# Reopen all three log entries before entering Fossil Trench.
+60 X reload3
+4 B logs
+4 -
+4 L prior
+4 -
+4 L oldest
+4 -
+4 A
+5 -
+
+# Sector 4. Fossil Trench.
+1 T
+10 RU
+10 U
+5 R
+20 RU trench
+9 RD
+1 RDA
+9 RD
+5 R
+5 D
+5 RD
+5 U
+5 RD
+5 RU
+30 RD
+4 RU
+10 RD
+5 R
+10 RD
+15 D
+5 RD
+5 LD
+29 D
+10 RD
+10 LD room38
+5 LD
+5 D
+5 RD
+9 D
+15 LD
+5 - item4_10
+10 LD
+10 U
+34 LD
+15 RD
+34 D
+10 -
+5 D room39
+59 D
+10 L
+15 LD
+5 LU
+10 L
+5 LU
+5 LD
+24 L
+5 -
+5 LD
+10 LU
+10 L
+5 LD
+4 LU item4_9
+10 R
+15 RD
+5 RU
+5 RD
+5 D
+5 RD
+10 D
+5 RD
+14 R room40
+# Answer in hours.
+4 B message4Transmission
+2 A
+6 - message4
+4 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A recorded4
+4 -
+1 A
+5 R
+30 RD
+14 R
+5 D
+5 R
+5 LD
+5 R
+10 D
+4 L
+1 LA
+15 L
+14 D item4_8
+5 U
+5 RU
+15 U
+20 RU
+5 R
+93 RD room41
+5 RU
+35 RD
+4 LD
+15 RD room42
+5 D
+30 LD
+5 RD
+14 D
+5 R
+15 -
+5 LD
+10 D
+5 - item4_7
+5 RU
+5 U
+9 RU
+4 R
+1 RA
+25 R
+29 RU
+35 RD
+10 R
+10 RU
+5 RD
+4 R
+15 RU item4_6
+5 L
+15 LD
+15 L
+5 D
+9 L
+40 LD
+5 L
+14 LD room43
+10 L
+25 LD
+5 LU
+24 LD
+5 RD
+5 LU
+5 L
+5 LD
+20 RD
+5 D
+34 RD
+10 R
+5 LU
+15 RU
+19 RD
+10 RU
+9 R
+1 RA
+10 R
+5 RU
+5 RD
+14 R
+30 RD
+10 RU
+24 R item4_5
+5 LD
+5 L
+20 LD
+5 LU
+34 LD room44
+5 LD
+5 L
+20 LD
+5 L
+5 -
+4 LD
+1 LDA
+24 LU
+5 D
+10 L
+59 LD
+5 D
+20 LD
+14 R item4_3
+10 RU
+10 U
+39 RU
+10 L
+5 LD
+5 R
+44 RD
+5 RU
+5 LD
+10 RD
+5 RU
+15 R
+10 RD
+5 U
+4 RU
+69 R room45
+89 R
+24 RD
+1 RDA
+29 RD
+4 RU
+1 RUA
+5 R
+5 RD
+5 RU
+49 RD item4_4
+5 LU
+5 RU
+5 LU
+5 L
+5 U
+5 LU
+9 LD
+35 L
+5 LD
+19 L
+10 LU
+5 RD
+5 D
+35 L
+4 LD
+5 LU
+5 LD
+5 LU
+5 LD
+5 L
+5 LU
+5 LD
+5 LU
+5 LD
+54 L room44v2
+54 L
+5 LD
+5 L
+5 LU
+10 L
+9 LD
+4 LU
+1 LUA
+10 LU
+44 LD
+5 L
+10 RD
+25 LD
+5 L
+29 LU
+10 LD
+5 L
+10 LU
+5 LD
+10 L room46
+82 L
+1 LA
+10 L
+25 LD
+5 LU
+5 L
+5 LU
+34 L
+5 LU
+29 L
+5 LD item4_2
+10 RD
+10 RU
+15 R
+10 RD
+5 U
+34 RD
+20 R
+5 RU
+9 RD
+5 RU
+89 RD room47
+10 RD
+10 R
+9 RD
+5 R
+5 RD item4_0
+4 - code4Transmission
+2 A
+6 - code4
+4 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log4
+4 -
+1 A
+20 LU
+5 L
+34 LU room46v2
+10 LU
+10 L
+5 LU
+10 RU
+5 L
+5 -
+59 LD
+5 LU
+5 LD
+4 LU
+50 LD
+5 RD
+5 LD
+4 RD
+10 D
+10 LD
+5 L
+10 LD
+10 RD
+5 LD room47v2
+5 L
+19 D
+15 -
+5 D
+5 RD
+5 LD
+5 R
+5 RD
+5 L
+9 -
+10 D
+10 LD
+10 D
+20 RD room48
+24 D
+5 RD item4_1
+10 RD
+10 RU
+15 RD
+44 R
+5 RD
+10 R
+14 RD
+5 D
+15 LD
+10 R
+18 - lock4Transmission
+2 A
+6 - lock4
+65 -
+4 A accepted4
+6 -
+4 A
+185 - dial42
+4 A
+10 - docked4
+60 X reload4
+
+# Sector 5. Fossil Trench.
+1 T
+5 RU
+10 R
+15 RU
+15 R
+10 RD
+19 R
+5 RU
+5 RD
+14 RU
+1 RUA
+39 RU
+5 R
+10 U
+5 RD
+5 U
+5 RU
+5 D item5_9
+5 -
+29 LD
+10 D
+5 LD
+5 L
+20 LD
+14 L
+30 LD room50
+5 L
+19 D
+10 LD
+5 LU
+5 L
+25 LU
+34 LD
+5 RD
+5 D
+5 LU
+5 LD
+20 L item5_8
+59 RD room51
+9 D
+20 L
+10 D
+5 LD
+24 RD
+5 R
+5 RD
+10 D
+25 R
+10 RU item5_7
+19 LU
+5 L
+5 -
+5 U
+5 L
+5 U
+34 LU
+5 L
+15 LU
+5 U
+5 L
+5 LU
+19 LD
+35 L
+5 LU
+5 LD
+10 LU room52
+# Answer in minutes.
+4 B message5Transmission
+2 A
+6 - message5
+4 -
+3 L
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A recorded5
+4 -
+1 A
+24 LU
+5 L
+5 LU
+5 L
+10 LU
+19 L
+5 D
+25 LD
+5 LU
+74 LD
+10 L
+4 LD
+1 LDA
+24 LD
+5 D
+5 - item5_6
+15 RU
+29 RD
+5 R room53
+15 R
+10 RD
+10 LD
+9 R
+19 RD
+1 RDA
+15 RD
+5 R
+24 RU
+10 R
+35 RD
+24 D item5_5
+30 LU
+5 R
+19 LD
+5 D
+30 LD
+20 RD
+14 D
+15 RD room54
+5 RD
+10 R
+39 RD
+4 LD
+1 LDA
+5 R
+84 RU
+10 U
+24 LU
+5 R
+5 -
+5 LU
+15 LD item5_4
+5 R
+9 RD
+5 R
+10 RD
+5 LD
+5 L
+30 LD
+5 L
+19 LD
+5 L
+10 LU
+29 LD
+15 RD
+10 D
+5 RD room55
+5 RD
+5 D
+5 L
+10 D
+5 U item5_1
+19 LU
+30 L
+10 LD
+4 L
+10 LD
+5 D
+30 LD
+54 LU
+5 LD
+5 U room56
+5 U
+14 LU
+5 LD
+40 LU
+10 U
+4 -
+5 U
+5 RD
+15 D
+20 L
+5 RD
+5 D
+9 LD
+20 L
+5 LD
+25 RD
+10 LD
+24 D room57
+10 D
+15 -
+5 RD
+5 LD
+9 D
+5 R
+5 LD
+10 D
+5 RD
+5 LD
+44 D room58
+15 D
+20 RD
+5 D
+14 RD
+5 R
+40 RD
+5 RU
+4 R
+5 U
+5 D empty5
+60 X emptyReload5
+# Use a reserve. The last three pieces are beyond the room 7 checkpoint.
+# Restoring the partial gauges on rescue takes one more display frame.
+1 T
+125 LD room56r
+98 LD room57r
+20 LD
+9 D
+9 RD
+1 RDA
+15 RD
+5 D
+10 LD
+5 RD
+44 D room58r
+20 D
+74 RD
+19 RU item5_3
+25 LU
+29 LD
+4 LU
+1 LUA
+5 LU
+29 L
+1 LA
+78 L
+25 LD item5_2
+113 RU
+5 LU
+15 RU room57v2
+118 RU room56v2
+20 RU
+83 RD room55v2
+197 RD
+54 RU room59
+83 RU
+1 RUA
+15 RU
+29 RD
+10 RU
+44 RD
+40 LD item5_0
+4 - code5Transmission
+2 A
+6 - code5
+4 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log5
+4 -
+1 A
+83 RU room60
+59 RU
+55 RD
+5 LD
+63 RD
+10 LD
+18 - lock5Transmission
+2 A
+6 - lock5
+35 -
+4 A accepted5
+6 -
+4 A
+215 - dial52
+4 A
+10 - docked5
+60 X reload5
+
+# Sector 6. Fossil Trench.
+1 T
+60 RU lantern
+59 RD
+59 RU
+34 RD room62
+25 RD
+38 RU
+1 RUA
+20 RU
+59 RD
+54 RU
+15 RD item6_8
+78 LD
+20 RD room64
+# Answer in feet.
+4 B message6Transmission
+2 A
+6 - message6
+4 -
+4 A sonarHint
+4 -
+3 A
+4 -
+3 L
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+4 A recorded6
+4 -
+1 A
+25 RD
+44 LD
+25 R item6_7
+18 LU
+1 LUA
+15 LU
+34 L
+50 LD
+49 LU
+20 LD room63
+29 LD
+34 LU
+1 LUA
+14 LU
+50 LD
+19 LU
+5 RU
+20 L item6_6
+5 L
+78 R
+25 RD
+20 LD room65
+29 LD
+40 RD item6_9
+34 RD
+44 R room66
+44 R
+1 RA
+93 R
+89 RU item6_5
+5 RD
+177 LD
+10 D
+5 RD room67
+19 RD
+5 D
+10 LD
+10 RD
+10 LD
+5 RD
+24 D
+113 RU item6_4
+50 LD
+5 LU
+9 D
+45 LD
+10 LU
+78 LD room68
+59 LD
+10 RD
+10 LD
+39 D room69
+20 D
+33 RD
+1 RDA
+15 RD
+64 RU
+64 RD item6_2
+35 LU
+19 L
+20 LD
+10 LU
+5 LD
+103 L
+5 LU
+30 LD room70
+58 LD
+1 LDA
+5 LD
+19 LU
+64 LD item6_1
+40 RU
+29 RD
+10 RU
+103 R room69v2
+35 R
+14 LD
+10 D
+5 RD
+30 LD
+10 D room71
+39 D
+39 LD item6_3
+35 RU
+19 LU
+10 RU
+54 U room69v3
+94 U
+5 LU
+20 RU room68v2
+39 RU
+24 D
+5 R
+89 RU
+5 L
+54 RD
+5 LD
+29 RD
+5 LD
+59 R room72
+64 R item6_0
+4 - code6Transmission
+2 A
+6 - code6
+4 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log6
+4 -
+1 A
+109 R
+18 - lock6Transmission
+2 A
+6 - lock6
+155 -
+4 A accepted6
+6 -
+4 A
+35 - dial62
+4 A
+10 - docked6
+60 X reload6
+# Reopen 1.02, browse back to 1.01, wrap to 1.11 and enter Limestone Ridge.
+4 B logs6
+4 -
+4 L firstPage
+4 -
+4 L lastPage
+4 -
+4 A
+5 -
+
+# Sector 7. Limestone Ridge.
+1 T
+35 RU
+29 RD
+4 RU
+1 RUA
+5 RU
+138 R room74
+148 R
+34 D
+15 LD item7_5
+59 RU
+25 RD
+9 RU
+10 RD room75
+84 RD
+4 RU
+1 RUA
+20 RU
+9 R
+25 RD
+20 RU
+29 RD
+30 RU
+24 RD room76
+64 RD
+84 R
+44 RD item7_6
+25 LU
+10 RU
+69 U room77
+29 U
+5 LU
+30 RU
+4 R
+5 U
+10 RD item7_2
+113 LD room76v2
+35 LD
+88 LU
+55 RU room77v2
+88 RU
+20 RD
+34 R
+113 RD room78
+89 RD
+25 RU
+5 R
+4 RD
+128 R room79
+168 R
+49 RU
+15 LU
+29 U item7_1
+44 D
+45 LD
+5 LU
+5 D
+39 LD room80
+74 LD
+29 LU
+54 L item7_3
+64 RU
+35 RD
+9 R
+1 RA
+19 R
+40 RU
+44 RD
+30 RU
+4 RD room81
+30 RD
+15 R
+34 RD
+30 RU
+39 RD
+35 RU
+9 R
+25 RD item7_4
+15 LD
+10 LU
+5 D
+19 LD
+58 L
+1 LA
+104 L
+34 LD room80v2
+54 LD
+54 RD room82
+80 RD
+15 LD item7_0
+# Enter 34.
+4 - code7Transmission
+2 A
+6 - code7
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log7
+4 -
+1 A
+# Restoring the plants after the canister log takes one display frame.
+24 LU
+1 LUA
+10 L
+172 LD
+5 LU
+40 RD room83
+69 RD
+93 RU
+5 LU
+44 RU
+153 RD
+10 RU room84
+15 RU
+88 RD
+15 R
+39 RU
+18 - lock7Transmission
+2 A
+6 - lock7
+65 -
+4 A accepted7
+6 -
+4 A
+125 -
+4 A
+10 - docked7
+60 X reload7
+
+# Sector 8. Limestone Ridge.
+1 T
+5 R
+30 RU
+5 LU
+5 U
+10 D
+8 RD
+1 RDA
+60 RD
+29 R
+10 RD
+5 R
+5 RD
+19 R
+10 RD
+10 RU
+10 R
+5 RD room86
+5 RU
+5 R
+10 RD
+14 RU
+10 D
+10 R
+10 RU
+10 RD
+34 R
+5 RD
+5 U
+15 R
+10 RD
+4 R
+10 RU
+5 R
+25 RU
+10 RD
+14 U
+15 LU item8_6
+5 RD
+10 D
+10 LD
+5 RD
+5 L
+5 D
+5 LD
+4 L
+9 D
+1 DA
+5 LU
+5 L
+10 LU
+5 L
+10 LU
+10 L
+9 LD
+5 L
+5 LU
+4 L
+1 LA
+10 L
+64 LD
+15 RD room87
+10 RD
+4 LD
+10 D
+5 R
+35 RD
+10 R
+29 RU
+5 RD
+34 RU
+35 R
+34 RU
+5 U
+10 LU
+15 RU
+5 U
+10 LU
+5 R
+4 RD
+5 R
+15 RD
+5 -
+20 RD
+5 RU
+5 D
+5 RD room88
+24 RD
+5 RU
+15 R
+5 RD
+10 RU
+14 RD
+10 RU
+5 RD
+25 R
+54 RU
+24 R
+10 RU
+5 L
+5 - item8_9
+10 LD
+84 RD
+5 RU
+4 RD
+10 RU room89
+10 RD
+10 RU
+5 D
+14 R
+1 RA
+19 R
+10 RU
+20 RD
+5 R
+15 RU
+4 RD
+5 RU
+5 R
+35 RD
+10 D
+5 RD
+9 RU
+10 RD
+5 L item8_8
+39 LU
+5 L
+30 LU
+25 L
+14 LU room90
+15 LU
+5 L
+10 LD
+5 L
+5 LD
+5 LU item8_7
+18 RU
+1 RUA
+5 RU
+10 U
+15 RU
+10 U
+5 R
+9 RD
+40 RU
+5 RD
+5 U
+8 RU
+1 RUA
+10 RD
+5 R
+10 RD
+10 RU
+5 RD
+19 R
+5 RD
+5 RU
+10 R
+5 RD
+5 RU
+10 RD
+10 RU room91
+5 RU
+14 RD
+5 R
+10 RU
+5 R
+39 RU
+5 RD
+5 RU
+5 RD
+10 R
+5 RU
+10 R
+5 RD
+19 R
+10 RU
+10 RD
+49 R
+40 RD room92
+44 RD
+5 RU
+10 LD
+14 D
+5 LD
+15 L
+5 LD
+5 L
+15 LD
+5 L
+5 RD
+14 L
+5 LU item8_3
+44 RU
+1 RUA
+5 R
+4 RU
+5 R
+20 RU
+25 R
+19 RD
+20 R
+10 RD
+5 RU
+5 R
+5 RD
+5 U item8_4
+34 LD
+10 LU
+15 LD
+9 LU
+5 LD
+5 LU
+10 L
+5 RU
+10 LD
+20 RD
+9 D
+35 RD
+5 D
+5 R
+5 RD
+9 R room93
+10 RD
+5 LD
+10 RD
+10 R
+5 RU
+29 RD
+5 RU
+5 R
+35 LD
+9 L
+10 LU
+5 D
+15 L
+5 D
+5 L
+5 LD
+88 L
+5 LU
+5 LD
+5 L
+5 RU
+39 LD
+10 L item8_5
+25 RU
+10 RD
+54 R
+5 -
+5 RU
+5 RD
+34 RU
+10 R
+5 RU
+10 R
+34 RU
+5 RD
+5 D
+5 U
+5 -
+64 LU
+10 LD
+29 LU
+15 L
+5 LU
+5 L
+5 U
+5 RU
+9 U
+10 LU room92v2
+20 LU
+5 L
+5 U
+14 LU
+5 -
+35 LU
+24 LD
+5 L
+59 LD room91v2
+15 LD
+5 LU
+30 LD
+5 L
+9 LD
+5 L
+5 RD
+4 LU
+1 LUA
+5 LU
+49 LD
+5 LU
+15 LD
+10 RD
+15 D
+24 RD
+10 R room94
+15 RD
+5 R
+29 RD
+5 D
+5 RD
+15 D
+15 LD
+5 D
+4 RD
+5 U
+50 LU item8_2
+64 RU
+9 RD
+5 LD
+15 RD room95
+5 R
+10 RD
+20 R
+19 RD
+5 R
+5 RU
+5 RD
+10 RU
+5 R
+5 RU
+19 R
+10 U item8_1
+30 LD
+5 -
+18 LD
+1 LDA
+15 LD
+5 LU
+44 LD
+5 LU
+20 LD
+10 LU
+10 LD
+4 LU
+5 LD
+5 LU
+5 LD
+20 RD
+5 D
+10 RD room96
+34 RD
+15 RU
+5 R
+10 RU item8_0
+# Enter 15.
+4 - code8Transmission
+2 A
+6 - code8
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+4 A log8
+4 -
+1 A
+5 RD
+4 R
+30 RD
+15 D
+39 RD
+15 R
+10 LD
+10 D
+5 R
+18 - lock8Transmission
+2 A
+6 - lock8
+95 -
+4 A accepted8
+6 -
+4 A
+5 -
+4 A
+10 - docked8
+60 X reload8
+
+# Sector 9. Limestone Ridge.
+1 T
+16 RD
+5 R
+10 RU
+5 RD
+44 R
+25 RD
+5 LU item9_8
+10 RD
+5 RU
+4 LU
+15 RU
+15 RD
+5 R
+5 RU
+5 LD
+5 R
+5 RD
+9 R
+5 RU
+50 R room98
+78 R
+45 RD
+9 R
+10 RD
+10 RU
+5 LD item9_7
+5 LU
+5 L
+15 LU
+5 LD
+9 L
+5 LD
+5 LU
+15 L
+5 LU
+64 LD
+5 LU
+5 -
+10 D
+9 RD
+10 D
+5 RD room99
+5 RD
+5 R
+44 RD
+5 R
+5 RD
+5 RU
+5 R
+9 RU
+1 RUA
+5 R
+78 RU
+5 RD
+10 R
+15 LU
+10 U
+15 LU
+5 RU
+9 LU
+5 LD
+5 L item9_6
+20 RD
+5 D
+39 RD
+10 L
+15 LD
+5 -
+24 RD room100
+15 RD
+15 R
+24 RD
+5 -
+10 LD
+20 L
+5 R
+98 LU
+5 LD
+64 LU
+5 L item9_5
+5 LD
+20 RD
+9 D
+73 RU
+1 RUA
+30 RU
+5 RD
+5 U
+5 RD
+83 RU room101
+5 R
+5 U
+30 RU
+5 RD
+9 R
+40 RU
+5 RD
+14 RU
+10 RD
+5 U
+10 RU
+10 RD
+10 R
+10 RU
+9 RD
+30 R
+44 RU room102
+5 RU
+5 U
+5 RD
+15 RU
+5 D
+9 R
+5 RD
+5 LU
+30 R
+5 RD
+5 RU
+10 R
+4 RD
+5 RU
+5 R
+10 RD
+10 RU
+5 -
+5 D
+14 RD
+1 RDA
+9 RD
+10 D
+5 RD
+5 D
+20 LD
+10 D
+39 LD
+10 L
+10 LU
+5 U item9_4
+5 LU
+24 RU
+5 LU
+5 RU
+5 LU
+10 U
+5 LU
+5 U
+34 LU
+10 L
+5 LD
+5 LU
+5 U
+19 LU
+5 L
+5 RU
+5 U
+4 L
+1 LA
+10 LU
+5 LD
+10 L
+29 LU
+5 LD
+5 U
+5 LD
+5 R
+5 U
+29 RU room103
+5 RU
+10 R
+10 RD
+5 R
+5 RD
+5 R
+44 RU
+5 RD
+34 RU
+25 LU
+5 R
+5 L
+5 RU
+5 U
+4 LD
+5 L
+15 LD
+25 L
+5 LU
+5 L item9_3
+5 RU
+9 RD
+20 R
+5 -
+10 R
+74 RD
+5 U
+4 RU
+5 RD
+5 RU
+25 RD
+5 D
+5 RU room104
+44 RD
+10 RU
+10 U
+14 RD
+5 RU
+55 RD
+54 R
+59 RD room105
+24 RD
+10 RU
+5 RD
+5 D
+5 RD
+79 RU
+5 RD
+4 U
+15 RU
+40 LU
+5 RU
+19 L item9_1
+5 RU
+15 RD
+5 D
+15 RD
+5 R
+4 D
+5 LD
+5 D
+10 LD
+5 RD
+20 D
+14 LD room106
+30 LD
+25 L
+5 LD
+9 R
+5 RD
+5 -
+54 D room107
+15 D
+5 -
+30 LD
+14 L
+5 LU
+10 D
+15 LD
+10 L
+9 LU
+1 LUA
+68 LU
+5 L
+15 LU
+10 R
+10 RU
+15 R
+9 RU
+35 U room106v2
+20 -
+24 U
+5 L
+5 LU
+5 R
+5 L
+5 -
+83 RD
+20 LD
+5 L
+5 R
+34 D
+5 RD room107v2
+20 D
+5 LD
+10 - item9_2
+10 LU
+14 RU
+45 LU room106v3
+5 LU
+9 L
+20 LU
+10 U
+5 R
+5 LU
+5 U
+5 R
+59 LD
+9 D
+5 LU
+45 RD
+5 LD
+5 R
+14 -
+20 D room107v3
+34 D
+10 R
+49 RD
+20 RU
+35 R
+24 RU
+15 R
+5 RU
+10 U
+14 RU
+5 U
+15 LU
+10 L
+5 RU
+10 U
+5 LU
+5 RU
+14 U
+5 LU
+5 RU room106v4
+5 U
+5 L
+5 RU
+10 U
+5 -
+5 RU
+14 U
+5 LU
+5 -
+5 RU
+5 L
+30 U
+24 LU room105v2
+10 LU
+20 LD
+5 LU
+5 LD
+5 L
+14 LU
+5 LD
+79 LU
+10 U
+10 RU
+14 U
+5 R
+5 U
+5 LU
+15 RU
+10 LU
+5 RU
+5 LU
+9 RU
+15 LU
+5 RU room108
+5 R
+5 LU
+10 U
+39 RU
+20 RD item9_0
+# Enter 35.
+4 - code9Transmission
+2 A
+6 - code9
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log9
+4 -
+1 A
+5 LU
+15 RU
+4 R
+39 RD
+1 RDA
+10 RD
+10 RU
+44 RD
+5 R
+5 RD
+5 LD
+4 L
+18 - lock9Transmission
+2 A
+6 - lock9
+125 -
+4 A accepted9
+6 -
+4 A
+185 -
+4 A
+10 - docked9
+60 X reload9
+
+# Sector 10. Sea Forest.
+# The station now uploads the next background before launch. Movement
+# begins one frame earlier, so the first turn and ink shot move with it.
+1 T
+55 RU item10_7
+39 RD
+10 RU
+59 RD
+24 RU
+5 R
+5 RD
+15 R room110
+93 R
+1 RA
+59 R
+73 RU
+30 LU
+5 R
+20 L item10_6
+34 RD
+20 LD
+5 L
+177 LU
+10 RU room111
+19 RU
+5 U
+15 LU
+20 RU
+5 R
+19 RD
+5 -
+5 RU
+9 -
+1 A
+5 RD
+10 -
+5 RU
+9 -
+5 RD
+10 -
+5 U
+64 RD
+15 RU
+54 R room112
+53 R
+1 RA
+138 R
+25 RD
+14 LD item10_8
+10 U
+40 LU
+4 LD
+35 LU
+44 L
+9 LU
+1 LUA
+39 LU
+10 L
+10 LD
+35 L room111v2
+83 L
+104 LD
+19 RD
+49 D room110v2
+99 D
+19 RD room113
+54 RD
+1 RDA
+34 RD
+10 RU
+34 RD
+30 R
+64 RD room114
+69 RD room115
+10 RD
+93 RU
+5 LU
+15 RU room114v2
+5 RU
+5 R
+14 RD
+45 RU
+48 LU
+1 LUA
+5 R
+39 L
+30 LD item10_5
+5 -
+5 L
+9 RU
+79 RD
+10 LD
+10 RD
+44 D room115v2
+39 D
+55 LD
+39 LU
+25 LD
+34 LU item10_4
+15 RD
+167 R
+44 RU room116
+15 RU
+25 RD
+10 R
+4 RU
+79 R
+14 D
+1 DA
+49 D item10_3
+10 RD
+10 RU
+5 D
+83 RD room117
+40 RD
+5 LD
+14 RD room119
+79 RD
+20 RU
+5 -
+202 RU room120
+34 RU
+5 RD
+108 LU room119v2
+64 LU room117v2
+123 LU
+15 LD item10_1
+83 RD
+1 RDA
+29 RD
+59 RU
+59 RD
+10 RU room118
+49 RU
+4 RD
+1 RDA
+29 RD
+1 RDA
+24 RD
+59 RU
+30 RD item10_2
+15 LD
+5 LU
+49 LD
+29 LU
+10 L
+10 LD
+39 L
+79 LD room117v3
+74 LD room119v3
+59 LD item10_0
+# Enter 12.
+4 - code10Transmission
+2 A
+6 - code10
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+4 A log10
+4 -
+1 A
+153 RD room120v2
+93 RD
+49 RU
+15 RD
+18 - lock10Transmission
+2 A
+6 - lock10
+95 -
+4 A accepted10
+6 -
+4 A
+5 -
+4 A
+10 - docked10
+60 X reload10
+
+# Sector 11. Sea Forest.
+1 T
+40 RD
+29 RU
+74 RD item11_10
+69 RU room122
+5 RU
+30 RD
+9 R
+10 RU
+45 R
+44 RU
+108 R room123
+84 R
+128 RU item11_9
+29 LD
+5 LU
+5 D
+94 LD room124
+43 LD
+1 LDA
+39 LD
+5 LU
+5 D item11_5
+5 RU
+74 R
+15 LD
+14 D
+20 LD room125
+89 LD
+24 LU item11_6
+49 RD
+128 R
+69 RD room126
+152 RD
+1 RDA
+39 RD item11_7
+212 LU room125v2
+64 LU
+5 U
+34 RU
+5 L
+15 R
+34 RD
+44 RU room126v2
+30 RU
+153 RD item11_8
+24 LU
+15 LD
+182 L room125v3
+103 L
+5 LU
+40 RU room124v2
+78 RU
+25 RD
+44 RU room127
+24 RU
+1 RUA
+34 RU
+10 R
+10 RD
+20 R
+64 RD
+64 LD item11_4
+4 RD
+119 RU room128
+68 RU room129
+50 RU
+29 RD
+10 R
+4 RU
+1 RUA
+64 RU item11_3
+58 LD
+1 LDA
+5 LD
+10 LU
+24 LD
+20 L
+34 LD
+5 LU
+45 RD room128v2
+69 RD
+29 RU
+10 RD
+79 RU room130
+64 RU
+4 RD
+1 RDA
+107 RD
+1 RDA
+15 RD
+54 LD
+24 L
+15 LU item11_2
+44 RU
+59 LU
+4 LD
+1 LDA
+158 LD
+59 LU room128v3
+84 LU
+9 L
+10 LD
+20 L
+54 LD
+10 D
+24 RD
+5 LD
+10 RD room131
+89 RD
+29 RU
+25 RD item11_1
+167 LD room132
+74 LD item11_0
+# Enter 14.
+4 - code11Transmission
+2 A
+6 - code11
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+4 A log11
+4 -
+1 A
+# Allow one display frame to restore the plants here too.
+26 RD
+24 RU
+45 RD
+54 RU
+18 - lock11Transmission
+2 A
+6 - lock11
+155 -
+4 A accepted11
+6 -
+4 A
+5 -
+4 A
+10 - docked11
+60 X reload11
+
+# Sector 12. Sea Forest.
+1 T
+44 RU
+1 RUA
+5 RU
+83 RD
+5 LD
+15 RD
+25 RU
+5 D
+68 R room134
+153 R item12_8
+48 LU
+1 LUA
+4 LU
+1 LUA
+44 LU room135
+20 LU
+30 RU
+5 LU
+9 RU
+19 RD
+1 RDA
+5 RD
+10 RU
+79 RD item12_7
+54 LU
+14 RU room136
+10 RU
+10 LU
+5 U
+5 RU
+39 LU
+5 L
+59 LD item12_6
+59 LU room139
+10 LU
+64 LD
+25 L room138
+10 L
+44 LD
+5 LU
+39 RD room137
+79 RD item12_5
+107 LU
+1 LUA
+20 LU
+54 RU room138v2
+69 RU
+29 RD
+10 RU
+4 R
+1 RA
+99 R room139v2
+157 R
+25 RD item12_4
+5 R
+9 RU
+55 RD room140
+38 RD
+1 RDA
+15 RD
+29 R
+45 RU
+44 RD item12_2
+5 LD
+64 LU
+34 RU room141
+44 RU
+89 RD
+15 LD item12_3
+5 LD
+39 LU
+5 L
+79 LD
+10 D
+24 RD
+5 LD
+10 RD room140v2
+34 RD
+25 RU
+5 R
+5 RD
+79 R room142
+34 R
+113 RD
+69 LD
+15 RD room143
+10 RD
+5 LD
+5 LU
+4 LD
+59 RD
+64 RU
+15 LU
+20 U item12_1
+54 D
+5 LD
+5 L
+4 LU
+1 LUA
+69 LU
+29 RU
+5 LU
+44 RU room142v2
+30 RU
+29 RD
+10 R
+25 RU
+29 RD
+5 RU room144
+15 RU
+30 RD item12_0
+# Enter 23.
+4 - code12Transmission
+2 A
+6 - code12
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log12
+4 -
+1 A
+128 RD
+18 - lock12Transmission
+2 A
+6 - lock12
+95 -
+4 A accepted12
+6 -
+4 A
+185 -
+4 A
+10 - docked12
+60 X reload12
+
+# Sector 13. Hammerhead.
+1 T
+25 RD
+20 RU
+10 RD
+9 R
+5 RU
+5 L
+5 -
+54 R
+5 RU
+5 RD
+5 RU
+20 RD
+15 R
+4 RD
+10 R
+5 RD
+5 R
+10 RD room146
+5 RU
+25 RD
+93 RU
+5 R
+9 RU
+1 RUA
+24 LU
+5 L
+10 RU
+5 LU
+5 LD
+20 LU item13_9
+10 RU
+4 U
+20 RU
+25 LD
+5 L
+69 LD
+9 D
+10 LD
+5 LU
+5 R
+15 D
+20 RD room147
+24 RD
+5 R
+10 D
+39 RD
+5 RU
+25 R
+5 RD
+10 R
+4 RD
+5 RU item13_8
+5 LD
+20 RD room148
+34 RD
+10 R item13_7
+15 LU
+5 L
+5 U
+10 LU
+5 D
+9 LD
+10 LU
+5 D
+5 LD
+5 L
+5 LU
+30 L
+4 LU
+25 LD
+5 LU
+5 LD
+5 L
+20 LD
+9 D
+5 LU
+10 LD
+5 LU
+5 D
+54 RD
+9 RU
+1 RUA
+5 D
+98 RD
+5 R
+44 RD
+5 R
+10 RD
+5 LD
+20 RD room149
+10 RD
+5 L
+5 RU
+4 -
+10 RU
+20 RD
+49 LD
+5 D
+5 -
+4 L
+1 LA
+10 L
+15 LU
+4 L
+5 LD
+15 LU
+15 LD
+5 LU
+39 L
+10 LD
+15 LU
+5 L
+5 LU
+9 LD
+10 L
+5 LU
+10 L item13_6
+5 RU
+5 RD
+5 R
+34 RU
+5 RD
+40 RU
+5 RD
+9 R
+30 LU
+5 RU
+5 -
+5 L
+19 LD
+20 L
+10 LD
+10 LU
+5 R
+5 LU
+4 L
+20 LU item13_5
+5 RU
+10 RD
+19 R
+1 RA
+73 RD
+5 D
+54 R
+5 RD
+5 U
+5 RD
+25 RU
+5 RD
+49 LU
+10 L
+29 LU
+15 L
+25 LU
+5 LD
+73 LU
+35 LD
+5 LU
+5 LD
+5 LU
+5 L
+19 LD
+5 LU
+10 LD room150
+39 LD
+10 L
+5 LD
+15 L
+20 LD
+4 L item13_4
+5 RD
+5 R
+5 D
+15 RD
+5 RU
+5 R
+39 LD
+5 L
+5 LD
+69 LU
+10 L
+15 LD
+14 LU
+5 RD
+4 LD
+1 LDA
+30 LD
+5 U
+5 LD
+39 RD room151
+5 R
+5 RD
+10 R
+9 RU
+10 R
+35 RD
+5 RU
+14 RD
+10 R
+45 RD
+4 D
+5 L
+10 R
+5 RD
+5 R
+5 D
+15 RU
+10 RD item13_3
+4 L
+60 LU
+18 L
+1 LA
+25 L
+5 LD
+5 U
+24 L
+10 LD
+10 LU
+74 L room152
+98 L
+5 LU
+5 L
+10 LD
+5 L
+15 LU
+4 L
+5 LD
+104 LU room153
+10 LU
+4 LD
+10 LU
+5 LD
+25 LU
+5 L
+18 LU
+1 LUA
+20 LU
+5 L
+10 LU
+5 L
+74 LD
+14 L
+5 U item13_1
+10 U
+5 RU
+20 LU
+10 L
+5 LD
+19 L
+10 LD
+10 L
+5 LU room154
+44 L
+15 LU
+5 LD
+19 LU
+5 LD
+30 LU
+5 L
+34 LU
+20 L
+10 LU
+5 LD
+5 R
+5 D item13_0
+# Enter 13.
+4 - code13Transmission
+2 A
+6 - code13
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 L
+3 -
+3 U
+3 -
+4 A log13
+4 -
+1 A
+8 RD
+1 RDA
+74 RD
+5 R
+20 RU
+49 R
+5 RU
+5 RD
+15 R
+5 LU
+4 -
+30 RD room153v2
+5 RU
+10 RD
+5 RU
+5 RD
+5 R
+4 RU
+10 RD
+10 RU
+5 RD
+20 R
+23 RD
+1 RDA
+40 RD
+14 RU
+5 RD
+10 RU
+5 RD
+5 R
+5 RD
+5 R
+44 RU
+5 U
+10 RU room152v2
+103 RU
+50 LU
+4 LD
+5 LU
+15 LD
+10 LU
+10 LD
+29 L
+5 LU
+5 LD
+10 LU
+15 LD
+10 LU
+9 L
+5 D room153v3
+10 L
+5 LU
+5 D
+5 U
+5 L
+5 D
+79 LU
+14 L
+5 LU
+10 L
+39 LU
+5 LD
+45 LU
+14 L
+10 LU room154v2
+5 LU
+5 L
+30 LU
+5 L
+4 U
+10 LU room155
+25 LU
+5 L
+15 LD
+8 LU
+1 LUA
+5 LU
+10 LD
+10 L
+5 LU
+54 L
+25 LD
+10 L
+9 U
+5 LU item13_2
+5 LU
+5 RU
+10 RD
+5 R
+5 RU
+10 R
+5 RD
+9 R
+15 RU
+25 RD
+5 RU
+10 RD
+4 D
+25 R
+54 RD
+5 LD
+5 RD room154v3
+5 RD
+15 R
+5 RU
+24 RD
+5 RU
+5 RD room153v4
+99 RD
+4 R
+5 RU
+84 RD
+5 U
+5 RU
+5 RD
+5 R
+5 RD
+34 R room152v3
+5 RD
+5 U
+5 RD
+5 R
+10 RU
+14 RD
+15 RU
+10 RD
+5 R
+10 RD
+10 RU
+4 RD
+5 D
+15 LD
+10 D
+5 L
+20 LD
+5 RD
+39 LU
+5 LD
+79 LU room153v5
+4 LU
+10 U
+35 LU
+5 LD
+33 LU
+1 LUA
+20 LU
+19 L
+5 U
+20 LD
+10 D
+10 LD
+24 L
+5 LU
+5 LD
+5 LU
+5 LD
+5 LU
+39 LD room154v4
+20 LD
+5 L
+34 LD
+5 L
+5 LU
+15 LD
+5 D
+5 L
+10 LU
+10 LD
+4 LU
+25 D
+10 LD
+10 LU
+5 LD
+5 D
+34 RD room156
+15 RD
+5 R
+49 RD
+10 R
+5 RU
+14 R
+15 RU
+15 R
+18 - lock13Transmission
+2 A
+6 - lock13
+35 -
+4 A accepted13
+6 -
+4 A
+125 -
+4 A
+10 - docked13
+60 X reload13
+
+# Sector 14. Hammerhead.
+1 T
+15 RD
+10 RU
+43 R
+1 RA
+79 R
+15 LD
+15 D
+19 LD room158
+64 LD
+9 LU
+1 LUA
+10 D item14_1
+10 LD
+20 LU
+93 LD
+25 RD
+9 LD
+25 D room159
+79 D
+29 RD
+197 RU room160
+118 RU
+64 LU item14_2
+30 RU
+74 LD
+4 LU
+5 LD
+55 LU
+19 LD
+49 LU room159v2
+207 LU
+10 U
+25 RU
+4 LU
+64 RU room158v2
+45 RU
+19 RD
+5 -
+58 R
+1 RA
+35 R
+74 RD
+5 LD
+29 RD room159v3
+15 RD
+49 RU room160v2
+251 RU room165
+84 RU
+10 R
+19 RD
+10 R
+20 RU
+10 R
+24 RD
+20 RU
+10 R
+24 RD
+15 RU room161
+25 RU
+29 RD
+30 RU
+10 RD room162
+4 RD room161v2
+109 RD item14_5
+241 LD room165v2
+118 LD
+54 L
+79 LU room160v3
+211 LU
+15 RD
+5 L
+39 LU room159v4
+55 LU
+9 RU room158v3
+5 RU
+5 RD
+5 RU
+30 LU
+69 LD
+9 L
+10 RU
+5 L
+84 LD
+24 RD
+10 LD
+25 D room159v5
+79 D
+29 RD
+197 RU room160v4
+94 RU
+157 RD room165v3
+39 RD
+5 L
+222 RU room161v3
+112 RU
+1 RUA
+79 RD item14_3
+44 LU
+39 L
+69 LD
+94 LU room165v4
+265 LU room160v5
+30 LU
+34 RU
+64 RD room165v5
+251 RD room161v4
+10 RD item14_4
+30 LU
+19 L room165v6
+20 L
+34 LD
+25 LU
+5 LD
+4 L
+1 LA
+79 L
+78 LD room160v6
+84 LD
+10 LU
+59 LD
+54 LU
+15 RD
+5 L
+49 LU room159v6
+207 LU
+24 RU
+5 LU
+74 RU room158v4
+44 RU
+20 RD
+5 -
+23 R
+1 RA
+69 R
+74 RD
+5 LD
+30 RD room159v7
+14 RD
+50 RU room160v7
+251 RU room165v7
+88 RU
+10 LU room164
+10 LU
+5 U
+19 RU
+123 RD
+50 RU room162v2
+64 RU
+38 R
+1 RA
+44 R
+25 RD item14_6
+162 LD
+45 LU room164v2
+44 LU
+108 RU room162v3
+290 RU room163
+99 RU
+5 RD
+5 LD
+38 RD
+1 RDA
+5 RD
+49 RU
+5 U
+20 LU item14_7
+49 RD
+5 LD
+24 RD
+25 RU
+5 R room166
+5 R
+5 RD
+103 R
+20 LU
+20 U
+4 RU
+25 LU
+5 R
+20 L
+5 U
+5 LD item14_0
+# Enter 20.
+4 - code14Transmission
+2 A
+6 - code14
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log14
+4 -
+1 A
+24 RD
+113 LD
+5 LU
+45 RD room167
+250 RD
+20 RU room168
+30 RU
+13 RD
+1 RDA
+35 RD
+49 RU
+30 RD
+18 - lock14Transmission
+2 A
+6 - lock14
+5 -
+4 A accepted14
+6 -
+4 A
+215 -
+4 A
+10 - docked14
+60 X reload14
+
+# Sector 15. Hammerhead.
+1 T
+5 R
+45 RU
+28 R
+1 RA
+5 R
+25 RD
+19 RU
+5 R
+5 RD
+15 R item15_8
+10 RU
+5 R
+5 D
+24 RD
+5 RU
+10 RD room170
+44 RD
+15 LD
+15 R
+5 D
+5 R
+5 RD
+10 RU
+9 D
+5 RD
+5 R
+5 RU
+49 R
+5 RU
+5 RD
+15 R
+5 RU
+5 RD
+5 RU
+5 D
+5 LU
+29 RD
+35 D
+4 RD
+5 - item15_7
+5 RU
+59 LU
+5 U
+40 LU
+5 L
+9 LU room171
+10 LU
+5 L
+10 LU
+5 L
+5 LU
+15 -
+4 L
+5 U
+5 L
+10 LU
+29 LD
+1 LDA
+5 LU
+5 LD
+4 D
+45 LD
+5 RD
+14 L
+30 LD
+10 LU
+5 RD item15_6
+10 LU
+4 R
+55 RU
+5 LU
+118 RU
+5 RD
+14 RU
+15 U
+30 LU
+5 RU room172
+4 RU
+10 LU
+30 LD
+5 LU
+44 LD
+5 LU
+5 LD
+39 LU
+5 LD
+5 LU
+5 LD
+69 LU room173
+54 LU
+5 LD
+5 L
+5 LU
+29 L
+9 LD
+1 LDA
+44 LU
+10 L
+49 LU
+5 RU
+5 U
+99 RU room174
+83 RU
+10 R
+45 RU
+4 D
+10 RD
+5 RU
+59 RD
+5 RU
+35 RD
+5 RU
+39 RD
+5 RU
+10 RD room175
+98 RD
+5 RU
+5 R
+69 RD
+5 D
+5 LD
+5 -
+19 RD
+15 R room172v2
+10 R
+10 RD
+5 R
+5 RD
+9 R
+10 D
+5 RD
+10 R
+5 U
+10 RU
+10 RD item15_4
+24 LU
+15 U
+5 L
+25 LU
+4 LD
+45 LU room175v2
+29 LU
+15 LD
+103 L room174v2
+20 L
+5 LD
+5 U
+5 L
+5 LD
+5 LU
+14 L
+64 LD
+15 RD
+10 LD
+10 L room173v2
+10 LD
+9 L
+20 LD
+10 L
+15 LU item15_3
+5 LU
+10 RU
+9 U
+15 RU
+5 U
+5 RD
+5 U
+5 RU
+15 R
+5 LU
+4 RU
+5 LU
+15 RU
+5 R
+5 RU room174v3
+15 RU
+5 R
+5 RU
+9 R
+55 RD
+4 R
+59 RD room175v3
+69 RD
+5 R
+10 RU
+10 R
+5 D
+5 R
+20 LD
+4 D
+15 LD room172v3
+25 LD
+15 LU
+14 L
+20 LD
+5 LU
+10 L
+10 LU
+5 L
+4 LD
+15 LU
+10 L
+10 LD room173v3
+10 LD
+15 LU
+4 L
+5 LD
+4 L
+1 LA
+10 L item15_2
+10 RU
+15 R
+10 RU
+4 R
+10 D
+5 RU
+5 RD
+5 RU
+10 R
+5 RD
+15 R room172v4
+59 R
+34 RU
+5 LU
+5 RU
+10 LU
+5 U
+5 L
+5 RU
+9 LU room175v4
+30 LU
+4 L
+1 LA
+24 LD
+5 L
+20 LU
+10 LD
+59 L room174v4
+59 L
+39 LD
+10 L
+15 LD
+20 LU item15_5
+5 RU
+19 R
+5 RD
+5 R
+5 -
+5 RD
+138 R room175v5
+137 R
+5 -
+5 RD
+10 RU
+10 U
+5 RD
+5 RU
+5 RD
+5 LU
+39 RU
+10 L
+44 RD room176
+30 RD
+10 R
+8 RD
+1 RDA
+15 R
+40 RD
+9 R item15_1
+45 RU
+5 RD
+9 R
+14 RD
+1 RDA
+5 RD
+5 RU
+15 R
+5 RU
+14 R
+15 RD
+4 RU
+1 RUA room177
+15 RU
+5 R
+20 RD
+9 R
+15 RU
+5 RD
+10 R
+15 RU
+5 D
+19 RD
+35 RU
+34 RD
+25 RU
+10 R
+9 D
+15 R
+9 RD
+1 RDA depleted15
+60 X depletedReload15
+# Allow the same extra display frame for the reserve launch.
+1 T
+16 RD
+5 RU
+5 D
+30 RD return176
+33 RD
+1 RDA
+39 RD
+35 RU
+24 RD
+20 RU
+19 RD
+1 RDA
+20 RU
+19 RD
+20 RU
+20 RD return177
+19 RU
+20 RD
+9 RU
+1 RUA
+10 RU
+19 RD
+20 RU
+20 RD
+19 RU
+20 RD
+20 RU
+19 RD
+20 RU
+20 RD
+10 RU return178
+9 RU
+20 RD
+20 RU
+19 RD
+1 RDA
+19 RU
+20 RD
+20 RU
+19 RD
+20 RU
+20 RD
+19 RU
+20 RD
+20 RU
+5 RD return179
+14 RD
+20 RU
+20 RD
+19 RU
+20 RD
+20 RU
+19 RD
+20 RU
+20 RD
+20 RU
+4 RD item15_0
+# Enter 40.
+4 - code15Transmission
+2 A
+6 - code15
+3 L
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+3 U
+3 -
+4 A log15
+4 -
+1 A
+64 LD
+5 LU
+25 RD room180
+74 RD
+18 - lock15Transmission
+2 A
+6 - lock15
+5 -
+4 A accepted15
+6 -
+4 A
+65 -
+4 A
+10 - docked15
+60 X reload15
+
+# Lose a sub to a mutant. Reload and retry without spending a reserve.
+1 T
+40 RU
+5 R
+54 RU lossRoom1
+15 R
+19 RD
+10 R
+20 RU
+24 RD
+5 R
+5 RU
+5 RD
+10 RU lossRoom2
+5 RU
+15 RD
+15 R
+9 RU
+15 RD
+15 RU
+15 RD
+14 RU
+5 RD
+15 R
+5 RU
+5 R
+29 RD
+10 LD lossRoom3
+185 D lostX
+60 X lostReload
+
+# Recover Substance X and ascend to room 3.
+1 T
+40 RU
+5 R
+54 RU final1
+15 R
+19 RD
+10 R
+20 RU
+24 RD
+5 R
+5 RU
+5 RD
+10 RU final2
+5 RU
+15 RD
+15 R
+9 RU
+15 RD
+15 RU
+15 RD
+14 RU
+5 RD
+15 R
+5 RU
+5 R
+29 RD
+10 LD final3
+35 LD
+10 LU
+24 LD
+5 -
+15 RD
+5 D
+34 LD final4
+20 RD
+25 D
+24 RD
+10 U
+5 L
+5 RU source
+20 RU
+54 LU
+9 RU
+15 RD
+20 R
+5 RD
+10 RU final6
+24 RU
+35 LU
+5 U
+34 RU
+10 LU
+5 R
+5 RU
+10 R final7
+24 - helicopter
+95 - takeoff
+530 - epilogue1
+4 A
+6 - epilogue2
+4 A
+6 - epilogue3
+4 A
+12 - victory
+60 X victoryReload
+5 B finalLog
+4 -
+4 R page14
+4 -
+4 R page15
+4 -
+4 R page1
+4 -
+4 R page2
+4 -
+4 R page3
+4 -
+4 R page4
+4 -
+4 R page5
+4 -
+4 R page6
+4 -
+4 R page7
+4 -
+4 R page8
+4 -
+4 R page9
+4 -
+4 R page10
+4 -
+4 R page11
+4 -
+4 R page12
+4 -
+4 R page13
+5 -
+5 A
+5 -
+4 T
+30 - restart

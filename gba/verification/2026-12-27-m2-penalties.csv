@@ -1,0 +1,10 @@
+Case,Run,Tick,Feedback,Initial oxygen,DOS oxygen,GBA oxygen,Local screen,ROM SHA-256
+toxicity,v01,172,hint,3,2,2,../build/feedback/toxicity-hint.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+toxicity,v01,172,second,3,1,1,../build/feedback/toxicity-second.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+distance,v02,82,hint,4,3,3,../build/feedback/distance-hint.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+distance,v02,82,second,4,2,2,../build/feedback/distance-second.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+sequence,v00,506,hint,4,3,3,../build/feedback/sequence-hint.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+sequence,v00,506,second,4,2,2,../build/feedback/sequence-second.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+ballast,v02,233,hint,4,3,3,../build/feedback/ballast-hint.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+ballast,v02,233,second,4,2,2,../build/feedback/ballast-second.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855
+lock,v00,694,help,3,2,2,../build/feedback/lock-help.png,57827872074140029ae9b2310dc2a97a48caffb597fc8f568615a666bec2e855

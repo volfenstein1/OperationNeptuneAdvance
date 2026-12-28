@@ -1,0 +1,30 @@
+Run,Event and reference,DOS ms,GBA ms,GBA minus DOS ms,ROM SHA-256
+tide,Second room voices from control,3624.0,3549.4,-74.6,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+tide,Next phrase from control,5670.0,5692.5,22.5,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+fish,Shot trigger from control,1489.0,1557.1,68.1,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+fish,Impact trigger from control,1899.0,1975.6,76.6,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 1 click 2 from first click,114.0,117.2,3.2,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 1 click 3 from first click,237.0,251.2,14.2,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 1 click 4 from first click,361.0,368.3,7.3,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 1 click 5 from first click,1487.0,1506.8,19.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 1 accepted from first click,4975.0,4721.4,-253.6,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 2 click 2 from first click,114.0,117.2,3.2,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 2 click 3 from first click,238.0,251.2,13.2,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 2 click 4 from first click,361.0,368.3,7.3,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 2 click 5 from first click,1487.0,1506.8,19.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v00,Lock 2 accepted from first click,7969.0,7701.7,-267.3,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v15,Surface from score start,1720.0,1724.5,4.5,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v15,Flyover from score start,2214.0,2193.2,-20.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+v15,Flyover stop from score start,10288.0,10263.2,-24.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4c0 from score start,6396.0,6412.4,16.4,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4ce from score start,12809.0,12808.2,-0.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4cf from score start,19207.0,19203.9,-3.1,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4df from score start,25606.0,25599.5,-6.4,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4ff from score start,32005.0,31995.3,-9.7,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4cf from score start,38404.0,38407.8,3.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4ce from score start,44803.0,44803.5,0.5,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+e15,Voice mask 0x4c0 from score start,51201.0,51199.2,-1.8,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+intro,Ship effect from approach,23451.0,23439.8,-11.2,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+intro,Logo accent 1 from approach,38337.0,38307.3,-29.7,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+intro,Logo accent 2 from approach,41705.0,41655.8,-49.1,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
+intro,Logo accent 3 from approach,45372.0,45339.2,-32.7,66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372
