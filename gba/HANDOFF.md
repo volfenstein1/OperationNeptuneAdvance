@@ -1,6 +1,6 @@
 # Operation Neptune Advance handoff
 
-**28 December 2026 · Working build after RC3** · [Local ROM](OperationNeptuneAdvance.gba) · [Software verification](verification/2026-12-28-readiness.md) · [DOS and GBA screens](verification/2026-12-28-readiness-screens.png) · [Expert ending](verification/2026-12-28-expert-deck.png)
+**28 December 2026 · Release candidate 4** · [GitHub release](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4) · [Software verification](verification/2026-12-28-readiness.md) · [Hardware checklist](verification/RC4-hardware.md)
 
 **Current status** — The [readiness and fidelity pass](#hardware-readiness-and-dos-fidelity) covers the 75 replays, extended play, the full Expert recovery and the story and math checks. Physical GBA validation and final sign-off remain open. The ROM uses the six-file save layout from RC2. Back up the player's save and use disposable SRAM for tests.
 
@@ -11,7 +11,7 @@
 
 The new filenames preserve the verified ROM and ELF contents, including cartridge header `DRAGON REEF` / `ONRE`. Older packages retain their original filenames. See [save migration](README.md#saves-and-rescue) before switching builds.
 
-**Next steps** — Prepare the hardware test material and freeze a new candidate before the player tests it. Keep the matching ELF locally. There are 18,340 bytes free on a 32 MiB cartridge. Keep personal saves out of test material and release packages.
+**Next steps** — Use the RC4 ZIP and [hardware checklist](verification/RC4-hardware.md) for the physical GBA pass. Record findings against the ROM hash above. Keep the matching ELF locally. There are 18,340 bytes free on a 32 MiB cartridge. Keep personal saves out of test material and release packages.
 
 **Archived RC3** · [ZIP](releases/Operation-Neptune-Advance-RC3.zip) · [ZIP checksum](releases/Operation-Neptune-Advance-RC3.zip.sha256) · [Release notes](releases/RC3/RELEASE.md) · [RC3 software results](verification/2026-12-28-rc3-tests.txt). Its ROM starts with hash `0821fd2d` and predates the following changes.
 
@@ -291,7 +291,7 @@ The [capture script](tests/sync/audio_cues.py) runs six paired cases and four ad
 
 ## Hardware checklist
 
-**Milestone 8 is open.** The [archived RC3 worksheet](releases/RC3/HARDWARE.md) covers cold boot, file selection, erasing test files, old saves, tips, both steering modes, HUD and math readability, calculator controls, station locks, audio, opening and endings. Update the hash and the priority locations for the candidate that goes to hardware. Leave untested items visible.
+**Milestone 8 is open.** The [RC4 worksheet](verification/RC4-hardware.md) covers cold boot, file selection, erasing test files, old saves, tips, steering, HUD and math readability, calculator controls, station locks, audio, opening and endings. Use the hash and priority locations for RC4. Leave untested items visible.
 
 | Priority location | Why it matters | What to watch |
 | --- | --- | --- |
@@ -475,3 +475,4 @@ After each verified change, update the checklist, milestone status and coverage.
 | 2026-12-28 | `bdb10306` · RC2 | [Quick resume and the opening](#quick-resume-and-the-opening) added. [Verification](verification/2026-12-28-rc2-tests.txt) and [local package](releases/Operation-Neptune-Advance-RC2.zip) cover the new ROM. RC1 remains archived. | Run the [RC2 hardware worksheet](releases/RC3/HARDWARE.md) on a physical GBA. |
 | 2026-12-28 | `0821fd2d` · RC3 | [Title and file selection](#title-and-file-selection) verified. [Package](releases/Operation-Neptune-Advance-RC3.zip) contains the tested ROM, checksums and hardware worksheet. The RC2 save layout is unchanged. | Run the [RC3 hardware checks](releases/RC3/HARDWARE.md) on a physical GBA. |
 | 2026-12-28 | `66fd59f0` | [Hardware readiness and DOS fidelity](verification/2026-12-28-readiness.md) completed in software. The full Expert recovery, all rendered guides and transfer timings are covered. | Prepare the hardware test material and the next candidate. |
+| 2026-12-28 | `66fd59f0` · RC4 | [Release candidate 4](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4) uses the verified ROM under its new filename, `OperationNeptuneAdvance.gba`. | Record results on the [RC4 hardware checklist](verification/RC4-hardware.md). |

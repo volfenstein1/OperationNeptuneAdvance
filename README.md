@@ -1,7 +1,21 @@
 # Operation Neptune Advance
 
-A Game Boy Advance port of the DOS game *Operation Neptune*. Both the Voyager
-and Expert campaigns are playable, with three save files per campaign.
+An unofficial Game Boy Advance port of the DOS game *Operation Neptune*. Explore
+376 rooms across Voyager and Expert, with three save files per campaign.
+
+**[Download RC4 for Game Boy Advance](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/download/v1.0.0-rc.4/Operation-Neptune-Advance-RC4.zip)** · [Release notes and checksum](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4)
+
+Extract the ZIP and open `OperationNeptuneAdvance.gba` in mGBA or copy it to
+your flashcart. Press **Start** to open Files. Choose a campaign with **Left**
+or **Right**, choose a file with **Up** or **Down**, then press **A**.
+If you played an earlier build, [back up and copy your save](gba/README.md#saves-and-rescue)
+before the first launch.
+
+RC4 passed software testing. Physical GBA testing is still open. The
+[hardware checklist](gba/verification/RC4-hardware.md) covers display, audio,
+room transitions and saving.
+
+## Documentation
 
 - [Controls, saves and build instructions](gba/README.md)
 - [DOS research and conversion notes](gba/DOS_RESEARCH.md)

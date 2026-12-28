@@ -1,10 +1,10 @@
 # Operation Neptune Advance
 
-**Development build · 28 December 2026** · [Local ROM](OperationNeptuneAdvance.gba) · [Software verification](verification/2026-12-28-readiness.md) · [Expert recovery](verification/2026-12-28-expert-deck.png)
+**Release candidate 4** · [GitHub release](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4) · [Software verification](verification/2026-12-28-readiness.md) · [Hardware checklist](verification/RC4-hardware.md)
 
-The working ROM includes the room transfer changes and the complete Expert recovery animation. The [archived RC3 package](releases/Operation-Neptune-Advance-RC3.zip) predates both changes. Physical GBA testing is still pending.
+RC4 improves room transfers and includes the complete Expert recovery animation. Physical GBA testing is still pending. Screenshots, recordings and earlier packages linked below are local development files.
 
-Open [OperationNeptuneAdvance.gba](OperationNeptuneAdvance.gba) in a GBA emulator. The cartridge includes both DOS campaigns. If you played an earlier build, [copy your save](#saves-and-rescue) before launching the new ROM.
+Extract the release ZIP and open `OperationNeptuneAdvance.gba` in a GBA emulator or copy it to a flashcart. The cartridge includes both DOS campaigns. If you played an earlier build, [copy your save](#saves-and-rescue) before launching the new ROM.
 
 [Hints and worked solutions](verification/ui-review/learning.png) · [First dive and story](verification/ui-review/story.png) · [Ship transmissions](verification/ui-review/transmissions.png) · [HUD and checkpoints](verification/ui-review/polish.png) · [Project handoff](HANDOFF.md)
 
@@ -156,7 +156,7 @@ make -C gba -j6
 mgba-qt gba/OperationNeptuneAdvance.gba
 ```
 
-The generated artwork and data in `generated/` are local build outputs. Edit the scripts in `tools/` to change conversion. Keep the original archive, generated content and ROM local.
+The generated artwork and data in `generated/` are local build outputs. Edit the scripts in `tools/` to change conversion. Git excludes the original archive, generated content and ROM. The packaged ROM is available separately on the release page.
 
 ## Check
 
