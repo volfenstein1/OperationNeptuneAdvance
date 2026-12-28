@@ -1,6 +1,9 @@
 # Original game archives and the independent Windows reference checkout.
-*.zip
+*.[Zz][Ii][Pp]
+[Oo][Nn].[Ee][Xx][Ee]
+[Nn][Ee][Pp]00[012].[Dd][Aa][Tt]
 /operationneptune/
+__pycache__/
 
 # Local configuration and credentials.
 /.aws/

@@ -117,7 +117,7 @@ def prepare(root):
     # The executable's sector loader at file 0xbda2 uses three parallel
     # resource tables. The high nibble identifies the DAT bank.
     with ZipFile(DOS) as archive:
-        exe = archive.read(next(n for n in archive.namelist() if n.endswith("/ON.EXE")))
+        exe = archive.read(next(n for n in archive.namelist() if n.split("/")[-1].upper() == "ON.EXE"))
     # ON.EXE 0xf620 tests two axes independently for each heading and
     # trigger type. The next two rows locate the lamp on each hull pose.
     ds = 0x26a30

@@ -1,5 +1,6 @@
 """Input measured in six-interrupt DOS swimming steps, starting at the dock."""
 
+import csv
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -69,3 +70,13 @@ def dos_code(name):
 
 def request(name):
     return bytes(KEYS[ch.lower()] + ch.isupper() for ch in RUNS[name][1])
+
+
+def monitor_references():
+    """Map each static first-voyage instrument to its last recorded appearance."""
+    with (ROOT / "verification/2026-12-27-m2-selections.csv").open() as source:
+        return {
+            (int(row["DOS bank"]), int(row["DOS row"])): (row["Run"], row["Tick"])
+            for row in csv.DictReader(source)
+            if not 152 <= int(row["DOS bank"]) < 160  # Interactive ballast switches.
+        }

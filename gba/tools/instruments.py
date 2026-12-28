@@ -33,7 +33,7 @@ def fingerprint(puzzles):
     return h.digest()
 
 
-def native_panels(puzzles, raw):
+def decode_panels(puzzles, raw):
     require(
         raw[:32] == fingerprint(puzzles),
         "DOS artwork and question data differ, rerun import_panels.py",
@@ -51,7 +51,6 @@ def native_panels(puzzles, raw):
         original.size,
         bytes(colors.index(rgb) for rgb in zip(*[iter(original.tobytes())] * 3)),
     )
-    checked = 0
     for bank, row in panel_keys(puzzles):
         end = pos + SIZE[0] * SIZE[1]
         im = Image.frombytes("P", SIZE, bytes(raw[pos:end]))
@@ -59,6 +58,15 @@ def native_panels(puzzles, raw):
         im.putpalette(palette)
         if 109 <= bank <= 111 and list(rows(puzzles[bank]))[row][0] == 1:
             im.paste(labels, legend)
+        results[bank, row] = im
+    require(pos == len(raw), "unexpected monitor archive length")
+    return results
+
+
+def native_panels(puzzles, raw):
+    results = decode_panels(puzzles, raw)
+    checked = 0
+    for (bank, row), im in results.items():
         reference = ART / f"instrument_{bank}_{row}.png"
         if reference.exists():
             require(
@@ -67,8 +75,7 @@ def native_panels(puzzles, raw):
                 f"DOS replay differs from extracted monitor {bank}/{row}",
             )
             checked += 1
-        results[bank, row] = im
-    require(pos == len(raw) and checked >= 88, "incomplete monitor collection")
+    require(checked >= 88, "incomplete monitor collection")
     return results
 
 

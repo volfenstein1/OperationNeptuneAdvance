@@ -1,13 +1,18 @@
 """Archive the native indexed animation and unscaled instruments from DOS traces."""
 
+import argparse
 import csv
 import struct
+import tempfile
+from pathlib import Path
 
 from capture import program
 from PIL import Image
-from scenarios import ROOT
+from record import run_dos
+from scenarios import HERE, ROOT, monitor_references
+from scenarios import OUT as PROBES
 from scenes import DEST
-from voyage import OUT
+from voyage import OUT, controls
 
 ART = ROOT / "presentation"
 PAL = bytes((v << 2) | (v >> 4) for v in program()[0x26B6C:0x26E6C])
@@ -59,6 +64,23 @@ def film(name, start, stop):
     (ART / (name + ".bin")).write_bytes(data)
 
 
+def capture_legend():
+    # One independent VGA crop supplies the pie chart labels. The panel
+    # importer recovers the other monitors without a GBA comparison ROM.
+    name, tick = monitor_references()[109, 1]
+    with tempfile.TemporaryDirectory(dir=ROOT / "build") as temp:
+        keys, _ = controls(name)
+        dialogs = (HERE / "dialogs" / f"{name}.txt").read_text()
+        run_dos(name, PROBES / "dosbox-probe", Path(temp), keys, dialogs)
+        folder = Path(temp) / name
+        for i, line in enumerate((folder / "dos.events").read_text().splitlines()):
+            if line.split()[:2] == [tick, "answer"]:
+                panel = frame(folder / "dos.menus", i).crop((7, 16, 167, 160))
+                panel.convert("RGB").save(ART / "instrument_109_1.png")
+                return
+        raise ValueError(f"Missing DOS pie chart in {name} at tick {tick}")
+
+
 def instruments():
     with (ROOT / "verification/2026-12-27-m2-selections.csv").open() as f:
         cards = list(csv.DictReader(f))
@@ -72,17 +94,25 @@ def instruments():
         source.crop((7, 16, 167, 160)).save(
             ART / f"instrument_{row['DOS bank']}_{row['DOS row']}.png"
         )
-    frame(ROOT / "build/stations/v00/station.vga", 0).crop((7, 16, 167, 160)).save(
-        ART / "station.png"
-    )
     frame(OUT / "v00/dos.menus", 4).crop((168, 16, 312, 200)).save(ART / "keypad.png")
     frame(OUT / "v00/dos.vga", 0).crop((7, 162, 313, 198)).save(ART / "hud.png")
-    frame(DEST / "v15/scene.vga", 352).crop((7, 16, 167, 160)).save(ART / "ship.png")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--first-build", action="store_true", help="capture the legend without a GBA ROM"
+    )
+    args = parser.parse_args()
     ART.mkdir(exist_ok=True)
-    instruments()
+    if args.first_build:
+        capture_legend()
+    else:
+        instruments()
+    frame(ROOT / "build/stations/v00/station.vga", 0).crop((7, 16, 167, 160)).save(
+        ART / "station.png"
+    )
+    frame(DEST / "v15/scene.vga", 352).crop((7, 16, 167, 160)).save(ART / "ship.png")
     for i, name in [(2050, "logo"), (2400, "brief")]:
         frame(DEST / "intro/scene.vga", i).save(ART / (name + ".png"))
     film("intro", 1107, 2050)
