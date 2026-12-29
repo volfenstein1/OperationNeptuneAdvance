@@ -63,14 +63,14 @@ def replay(case):
     if case in ("correction", "help"):
         press("LLU", "hundred")
         reread("hundred")
-        press("A", "hint")
+        press("T", "hint")
         reread("hint", 512)
         retry()
         press("LLU", "entered")
         press("H", "entry_hint")
         press("A", "entry_back")
         press("U" if case == "help" else "UUUU")
-        press("A", "second")
+        press("T", "second")
         if case == "help":
             reread("second")
             press("A", "assisted")
@@ -79,23 +79,23 @@ def replay(case):
         # Cursor starts at zero. Type 500 and copy it into the graph.
         press("RUUALDDAAT", "copied")
         reread("copied")
-        press("A", "done")
+        press("T", "done")
     elif case in ("distance", "sequence"):
         enter("10" if case == "distance" else "1", "wrong")
-        press("A", "hint")
+        press("T", "hint")
         reread("hint")
         retry()
         enter("20" if case == "distance" else "2", "wrong2")
-        press("A", "second")
+        press("T", "second")
         reread("second")
         press("A", "assisted")
     elif case == "ballast-help":
-        press("BA", "hint")
+        press("AT", "hint")
         retry()
-        press("B", "weight")
+        press("A", "weight")
         press("H", "weight_hint")
         press("A", "weight_back")
-        press("A", "second")
+        press("T", "second")
         press("B", "diagram")
         press("B", "steps")
         press("H", "second_hint")
@@ -104,13 +104,13 @@ def replay(case):
     elif case == "ballast":
         # Choose the first two ones, first five and first 25. The normal
         # route uses the last two ones, second five and last 25.
-        press("BDBDDDBRDDDB", "alternate")
+        press("ADADDDARDDDA", "alternate")
         reread("alternate")
-        press("A", "done")
+        press("T", "done")
     elif case == "fraction":
         enter("3/4", "reduced")
         reread("reduced")
-        press("A", "done")
+        press("T", "done")
     elif case == "lock":
         reread("initial")
         press("S", "paused")
@@ -123,23 +123,23 @@ def replay(case):
         press("A", "lock2")
         reread("lock2")
         commands.append(f"{tick} 90 0 correct_slot\n")
-        press("A", "done")
+        press("T", "done")
     elif case == "timeout":
         commands.extend((f"{tick} 500 0 first_pass\n", f"{tick} 290 0 help\n"))
         press("A", "assisted")
     elif case == "lock2":
         commands.append(f"{tick} 270 0 correct_slot\n")
-        press("A", "accepted")
+        press("T", "accepted")
         press("A", "lock2")
         press("A", "help")
         press("A", "done")
     elif case == "empty":
-        press("BLU", "signed")
+        press("ALU", "signed")
         reread("signed")
-        press("BDR")
+        press("ADR")
         enter("10", "unsigned")
         reread("unsigned")
-        press("A", "depleted")
+        press("T", "depleted")
         commands.extend((f"{tick} 30 1024 -\n", f"{tick} 2 8 -\n", f"{tick} 10 0 -\n",
                          f"{tick} 1 8 -\n",
                          f"{tick} 25 0 reloaded\n", f"{tick} 1 8 -\n", f"{tick} 3 0 rescued\n"))

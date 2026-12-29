@@ -1,4 +1,5 @@
 #include "bn_core.h"
+#include "bn_timer.h"
 #include "ui.h"
 #include "settings.h"
 #include "bn_keypad.h"
@@ -60,9 +61,14 @@ static_assert(codes_bin_size == 61*14 && locks_bin_size == 30*2*67 && speeds_bin
 class Encounter : private reef::Mission
 {
 public:
-    Encounter()
+    explicit Encounter(unsigned ticks)
     {
-        if(reef::load_campaign(*this))
+        const bool saved = reef::load_campaign(*this);
+        // Older files keep their questions through the current voyage. A
+        // results screen writes its new seed only when the next dive starts.
+        if(!saved || (!question_seed && docked && finale()))
+            question_seed = reef::education::new_seed(ticks, reef::last_file(), reef::expert);
+        if(saved)
         {
             if(docked)
                 screen = Screen::docked;
@@ -373,6 +379,7 @@ private:
     int answer = 0, place = 1, mistakes = 0;
     bool message = false, ship_problem = false;
     const reef::Lesson* lesson = nullptr;
+    const uint8_t* station_pair = nullptr;
     int weights = 0, weight_cursor = 0;
     bool negative = false;
     int log_order[reef::sectors] = {};
@@ -522,7 +529,19 @@ private:
             ui::center(120,76+y_pos,value,y_pos == 5 ? ui::gold : ui::white);
     }
 
-    int code_row() const { return reef::expert ? 31+dive%30 : (dive+2)%31; }
+    // Assisted steering has its own smaller, text-only families. Vary
+    // their starting rows while retaining the original rotation and level.
+    int assisted_row(int family, int index, int count) const
+    {
+        if(question_seed)
+            index += int(reef::education::mix((unsigned(question_seed) << 16) + family) >> 16);
+        return index % count;
+    }
+
+    int code_row() const
+    {
+        return reef::expert ? 31+assisted_row(1, dive, 30) : assisted_row(1, dive+2, 31);
+    }
 
     int code(int index) const
     {
@@ -530,13 +549,15 @@ private:
         return codes_bin[offset] + 256*codes_bin[offset+1];
     }
 
-    const uint8_t* speeds() const { return speeds_bin + (dive%9)*8; }
+    int speed_row() const { return assisted_row(2, dive, 9); }
+    const uint8_t* speeds() const { return speeds_bin + speed_row()*8; }
     int topic() const { return sector() < 3 ? 0 : 1+sector()%3; }
     int alert_row() const
     {
         // Step each family once per voyage so every question can appear.
         int index = dive/reef::sectors + sector();
-        return topic() == 1 ? index%15 : topic() == 2 ? 15+index%14 : 29+index%10;
+        return topic() == 1 ? assisted_row(3, index, 15) :
+               topic() == 2 ? 15+assisted_row(4, index, 14) : 29+assisted_row(5, index, 10);
     }
 
     int alert(int field) const
@@ -549,8 +570,9 @@ private:
     const uint8_t* question() const
     {
         // Rotate rows within each family on successive trips.
-        const auto* dir = questions_bin + 4*((sector() + (reef::expert ? 4 : 2))%8);
-        int row = (dive/reef::sectors + sector()/8) % dir[2];
+        int family = (sector() + (reef::expert ? 4 : 2))%8;
+        const auto* dir = questions_bin + 4*family;
+        int row = assisted_row(6+family, dive/reef::sectors + sector()/8, dir[2]);
         return questions_bin + 32 + dir[0] + 256*dir[1] + 130*row;
     }
 
@@ -573,9 +595,7 @@ private:
 
     const uint8_t* lock() const
     {
-        if(reef::assisted)
-            return locks_bin + (((reef::expert ? 15 : 0)+dive%15)*2+stage)*67;
-        return reef::education::lock(delivery(), dive/reef::sectors, stage);
+        return station_pair + stage*67;
     }
 
     bn::string<6> mark(int slot) const
@@ -811,20 +831,11 @@ private:
                 ui::center(120,114,"Oxygen -1. Try again.",ui::coral);
             }
         }
-        ui::action(10,top,"A","Submit",ui::gold);
+        ui::action(sign ? 7 : 10,top,"START","Submit",ui::gold);
         if(sign)
-            ui::action(59,top,"B","Sign");
-        else
-        {
-            ui::arrow(60,top+5,0,ui::cyan);
-            ui::arrow(68,top+5,1,ui::cyan);
-            ui::print(74,top+2,"Digit",ui::ice);
-        }
-        ui::arrow(101,top+5,2,ui::cyan);
-        ui::arrow(110,top+5,3,ui::cyan);
-        ui::print(116,top+2,"Edit",ui::ice);
-        ui::action(140,top,"SEL","Calc");
-        ui::oxygen_gauge(191,top+1,oxygen);
+            ui::action(87,top,"A","Sign");
+        ui::action(sign ? 139 : 113,top,"SEL","Calc");
+        ui::oxygen_gauge(198,top+1,oxygen);
     }
 
     void solution_controls(int top)
@@ -850,17 +861,17 @@ private:
         }
         else
         {
+            // The full hint already reports the oxygen penalty. Keep all
+            // operands visible while the player works out the same problem.
+            ui::wrap(166,next+11,68,lesson->data,ui::gold);
             if(mistakes)
             {
-                ui::center(200,next+9,"Oxygen -1",ui::coral);
-                ui::action(171,80,"R","Hint",ui::gold);
+                ui::action(164,98,"L","Msg",ui::cyan);
+                ui::action(201,98,"R","Hint",ui::gold);
             }
             else
-            {
-                ui::wrap(166,next+11,68,lesson->data,ui::gold);
-            }
+                ui::action(171,98,"L","Message",ui::cyan);
             bool sign = lesson->format[0] == '-';
-            ui::action(171,98,"L","Message",ui::cyan);
             instrument_digits();
             answer_controls(147,sign);
         }
@@ -884,6 +895,12 @@ private:
         ui::center(x0+39,y0,item,focus ? ui::ink : on ? ui::green : ui::white,1,true);
     }
 
+    int ballast_row() const
+    {
+        // Leave room for the hint and oxygen penalty only on a retry.
+        return mistakes ? 90 : 101;
+    }
+
     void ballast_total(bool reveal)
     {
         bn::string<32> total = "Selected   ";
@@ -892,9 +909,10 @@ private:
             total += sum < 10 ? "0.0" : "0.";
         total += bn::to_string<4>(sum);
         total += " lb";
+        int top = reveal ? 92 : ballast_row()+2;
         if(!reveal)
-            ui::box(94,92,118,8,ui::clear);
-        ui::center(reveal ? 120 : 153,92,total,ui::cyan,1,true);
+            ui::box(94,top,118,8,ui::clear);
+        ui::center(reveal ? 120 : 153,top,total,ui::cyan,1,true);
     }
 
     void ballast_panel()
@@ -905,7 +923,7 @@ private:
         for(int i = 0; i < 10; ++i)
             ballast_item(i,selected,reveal);
         if(!reveal)
-            ui::action(23,90,"L","Message",ui::cyan);
+            ui::action(23,ballast_row(),"L","Message",ui::cyan);
         ballast_total(reveal);
         if(reveal)
         {
@@ -919,12 +937,10 @@ private:
                 ui::action(23,106,"R","Hint",ui::gold);
                 ui::center(153,109,"Oxygen -1. Try again.",ui::coral);
             }
-            else
-                ui::center(120,109,"D-pad to select a weight",ui::ice);
-            ui::action(14,128,"A","Submit",ui::gold);
-            ui::action(72,128,"B","Toggle");
-            ui::action(131,128,"SEL","Calc");
-            ui::oxygen_gauge(186,129,oxygen);
+            ui::action(7,128,"START","Submit",ui::gold);
+            ui::action(84,128,"A","Toggle");
+            ui::action(136,128,"SEL","Calc");
+            ui::oxygen_gauge(191,129,oxygen);
         }
     }
 
@@ -1022,7 +1038,7 @@ private:
         if(extended())
             return extra[(question()-(questions_bin+32))/130];
         if(topic() == 0)
-            return bank[reef::bank_offsets[49-44]+dive%9];
+            return bank[reef::bank_offsets[49-44]+speed_row()];
         return alerts[alert_row()];
     }
 
@@ -1102,10 +1118,10 @@ private:
         ui::box(20,49,200,1,ui::blue);
         ui::box(20,49,24,1,ui::gold);
         message_lines(card.body,56,false);
-        const char* action = return_screen == Screen::hint ? "Hint" :
-                             return_screen == Screen::solution || return_screen == Screen::assist ? "Solution" :
-                             station ? (stage < 0 ? "Begin" : "Resume lock") : "Instruments";
-        ui::action(20,125,"A",action,ui::gold);
+        if(return_screen == Screen::lock)
+            ui::action(20,125,"A",stage < 0 ? "Begin" : "Resume lock",ui::gold);
+        else
+            ui::continue_marker(120,131);
         ui::oxygen_gauge(179,126,oxygen);
     }
 
@@ -1138,7 +1154,7 @@ private:
         if(has_hint)
             ui::center(120,83,field(3),ui::ice);
         message_lines(problem_message().reply,has_hint ? 98 : 86,true);
-        ui::action(83,122,"A","Resume dive",ui::gold);
+        ui::continue_marker();
     }
 
     bool calculator_copy() const
@@ -1198,7 +1214,7 @@ private:
             ui::print(129,12,"Calculator error",ui::coral,1,true);
             ui::frame(5,30,230,114,ui::edge,ui::navy,ui::ink);
             reef::reading::paragraph(reef::reading::calculator_errors[calc.error-1],44,11);
-            ui::action(78,125,"A","Continue",ui::gold);
+            ui::continue_marker();
             return;
         }
         const auto display = calc.display();
@@ -1253,14 +1269,13 @@ private:
         else if(calc.waiting())
             cue = "Enter the next number";
         else if(calc.has_result())
-            cue = calculator_copy() ? "Result ready. Press Start to copy." : "Result ready. Press B to return.";
+            cue = "Result ready.";
         else
             cue = "Choose = to calculate";
         ui::center(120,128,cue,ui::ice);
-        ui::action(17,146,"A","Press",ui::gold);
-        ui::action(83,146,"B","Back");
+        ui::action(calculator_copy() ? 28 : 101,146,"B","Back");
         if(calculator_copy())
-            ui::action(149,146,"START","Copy");
+            ui::action(152,146,"START","Copy");
     }
 
     void combination()
@@ -1283,7 +1298,8 @@ private:
                 ui::action(171,58,"R","Hint",ui::gold);
             ui::oxygen_gauge(180,80,oxygen);
             ui::box(166,94,68,1,ui::blue);
-            ui::action(171,99,"A","Stop",ui::gold);
+            ui::cap(164,99,"A",ui::gold);
+            ui::action(178,99,"START","Stop",ui::gold);
             ui::action(171,114,"SEL","Calc");
             ui::action(171,129,"L","Message",ui::cyan);
             ui::center(120,149,sum,ui::gold,1,ui::width(sum,1,true)<=226);
@@ -1336,8 +1352,7 @@ private:
             break;
         case Screen::paused:
         {
-            // Keep the instruments readable during a pause, even when
-            // an incoming message is blinking over the room number.
+            // Pausing always shows the location, even during a ship alert.
             hud.paint(*this, false, true);
             ui::heading(reef::expert ? "EXPERT    /    PAUSED" : "VOYAGER    /    PAUSED");
             bn::string<32> line = "Room ";
@@ -1409,13 +1424,10 @@ private:
             }
             if(log_count() > 1)
             {
-                ui::arrow(48,134,0,ui::cyan);
-                ui::arrow(57,134,1,ui::cyan);
-                ui::print(67,131,"Browse",ui::ice);
-                ui::action(147,129,"A","Close",ui::gold);
+                ui::arrow(44,15,0,ui::cyan);
+                ui::arrow(196,15,1,ui::cyan);
             }
-            else
-                text(54,"A  Close log");
+            ui::continue_marker();
             break;
         }
         case Screen::lock:
@@ -1452,7 +1464,7 @@ private:
             ui::center(120,73,"Oxygen and ink restored.",ui::gold);
             if(sector() == 14)
                 ui::center(120,92,reef::expert ? "Recover the Alien Artifact." : "Recover Substance X.",ui::ice);
-            ui::action(82,125,"A","Close",ui::gold);
+            ui::continue_marker();
             break;
         }
         case Screen::docked:
@@ -1545,7 +1557,8 @@ private:
         weights = weight_cursor = 0;
         negative = false;
         if(!reef::assisted)
-            lesson = &reef::education::select(delivery(), dive/reef::sectors, ship ? signals.question : 1);
+            lesson = &reef::education::select(delivery(), dive/reef::sectors,
+                                              ship ? signals.question : 1, question_seed);
         mistakes = answer = 0;
         place = 1;
         transmit(Screen::entry);
@@ -1597,10 +1610,22 @@ private:
 
     void enter_answer()
     {
-        if(bn::keypad::up_pressed() || bn::keypad::down_pressed() ||
-           bn::keypad::left_pressed() || bn::keypad::right_pressed() ||
-           bn::keypad::a_pressed() || bn::keypad::b_pressed())
-            reef::sound::play(31, true);
+        bool toggle = bn::keypad::a_pressed() && lesson && (lesson->weights || lesson->format[0] == '-');
+        bool edit = toggle || bn::keypad::up_pressed() || bn::keypad::down_pressed() ||
+                    bn::keypad::left_pressed() || bn::keypad::right_pressed();
+        // An edit wins over a simultaneous Start. Holding Start after a
+        // calculator copy can't submit until the player releases and presses again.
+        if(!edit && !bn::keypad::start_pressed())
+            return;
+        reef::sound::play(31, true);
+        if(!edit)
+        {
+            if(lesson ? lesson->accepts(negative ? -answer : answer) : answer == solution())
+                solve_problem();
+            else
+                mistake(Screen::solution);
+            return;
+        }
         if(lesson && lesson->weights)
         {
             int previous = weight_cursor;
@@ -1610,21 +1635,11 @@ private:
                 weight_cursor = weight_cursor/5*5 + (weight_cursor+1)%5;
             else if(bn::keypad::left_pressed() || bn::keypad::right_pressed())
                 weight_cursor = (weight_cursor+5)%10;
-            else if(bn::keypad::b_pressed())
+            else
             {
                 weights ^= 1 << weight_cursor;
                 answer += (weights & (1 << weight_cursor)) ? lesson->weight(weight_cursor) : -lesson->weight(weight_cursor);
             }
-            else if(bn::keypad::a_pressed())
-            {
-                if(answer == solution())
-                    solve_problem();
-                else
-                    mistake(Screen::solution);
-                return;
-            }
-            else
-                return;
             // Moving the highlight changes two cells. Toggling changes
             // one cell and the total. Keep the other OBJ tiles in place.
             ui::begin_edit();
@@ -1636,7 +1651,7 @@ private:
             ui::finish(labels);
             return;
         }
-        if(lesson && lesson->format[0] == '-' && bn::keypad::b_pressed())
+        if(toggle)
         {
             negative = !negative;
             redraw_answer();
@@ -1647,27 +1662,21 @@ private:
             place = place == limit ? 1 : place*10;
         else if(bn::keypad::right_pressed())
             place = place == 1 ? limit : place/10;
-        else if(bn::keypad::up_pressed() || bn::keypad::down_pressed())
+        else
         {
             int current = answer/place%10;
             int next = (current + (bn::keypad::up_pressed() ? 1 : 9))%10;
             answer += (next-current)*place;
         }
-        else if(bn::keypad::a_pressed())
-        {
-            if(lesson ? lesson->accepts(negative ? -answer : answer) : answer == solution())
-                solve_problem();
-            else
-                mistake(Screen::solution);
-            return;
-        }
-        else
-            return;
         redraw_answer();
     }
 
     void start_lock(int number)
     {
+        if(!number)
+            station_pair = reef::assisted ?
+                locks_bin + ((reef::expert ? 15 : 0)+assisted_row(0, dive, 15))*2*67 :
+                reef::education::lock(delivery(), dive/reef::sectors, 0, question_seed);
         calc = {};
         stage = number;
         mistakes = timer = passes = 0;
@@ -1697,7 +1706,7 @@ private:
 
     void turn_lock()
     {
-        if(bn::keypad::a_pressed())
+        if(bn::keypad::a_pressed() || bn::keypad::start_pressed())
         {
             if(dial == lock()[66])
                 accept_lock();
@@ -2035,6 +2044,7 @@ private:
 int main()
 {
     bn::core::init();
+    const bn::timer play_time;
     reef::Hud::prepare();
     bool title = true;
     while(true)
@@ -2046,7 +2056,7 @@ int main()
             reef::reading::welcome();
         }
         {
-            Encounter session;
+            Encounter session(unsigned(play_time.elapsed_ticks()));
             while(!session.ending && !session.return_title)
             {
                 session.update();

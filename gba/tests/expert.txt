@@ -4,9 +4,9 @@
 10 -
 3 R expert
 10 -
-2 T
-12 -
+# Resume an unseeded Expert Room 1 checkpoint.
 1 T
+1 -
 6 R
 45 RU
 19 R
@@ -73,7 +73,7 @@
 3 -
 3 U
 3 -
-4 A log1
+4 T log1
 4 -
 1 A
 39 R
@@ -140,7 +140,7 @@
 3 -
 3 U
 3 -
-4 A recorded1
+4 T recorded1
 4 -
 1 A
 5 LD
@@ -358,7 +358,7 @@
 3 -
 3 D
 3 -
-4 A recorded2
+4 T recorded2
 4 -
 1 A
 20 RU
@@ -390,7 +390,7 @@
 6 - code2
 3 U
 3 -
-4 A log2
+4 T log2
 4 -
 1 A
 113 RU room22
@@ -520,7 +520,7 @@
 3 -
 3 U
 3 -
-4 A recorded3
+4 T recorded3
 4 -
 1 A
 24 RD
@@ -775,7 +775,7 @@
 3 -
 3 U
 3 -
-4 A log3
+4 T log3
 4 -
 1 A
 34 RD
@@ -909,7 +909,7 @@
 3 -
 3 U
 3 -
-4 A recorded4
+4 T recorded4
 4 -
 1 A
 9 L
@@ -1163,7 +1163,7 @@
 3 -
 3 U
 3 -
-4 A log4
+4 T log4
 4 -
 1 A
 10 LU
@@ -1260,7 +1260,7 @@
 3 -
 3 U
 3 -
-4 A recorded5
+4 T recorded5
 4 -
 1 A
 44 LD
@@ -1451,7 +1451,7 @@
 3 -
 3 U
 3 -
-4 A log5
+4 T log5
 4 -
 1 A
 9 RD
@@ -1614,7 +1614,7 @@
 3 -
 3 U
 3 -
-4 A recorded6
+4 T recorded6
 4 -
 1 A
 10 L
@@ -1813,7 +1813,7 @@
 3 -
 3 U
 3 -
-4 A log6
+4 T log6
 4 -
 1 A
 20 LU
@@ -1908,7 +1908,7 @@
 3 -
 3 U
 3 -
-4 A recorded7
+4 T recorded7
 4 -
 1 A
 9 D
@@ -2183,7 +2183,7 @@
 3 -
 3 U
 3 -
-4 A log7
+4 T log7
 4 -
 1 A
 20 LU
@@ -2277,7 +2277,7 @@
 3 -
 3 U
 3 -
-4 A recorded8
+4 T recorded8
 4 -
 1 A
 39 R
@@ -2532,7 +2532,7 @@
 3 -
 3 U
 3 -
-4 A log8
+4 T log8
 4 -
 1 A
 # Restoring the plants after the canister log takes one display frame.
@@ -2851,7 +2851,7 @@
 3 -
 3 U
 3 -
-4 A log9
+4 T log9
 4 -
 1 A
 15 RD
@@ -3013,7 +3013,7 @@
 3 -
 3 U
 3 -
-4 A log10
+4 T log10
 4 -
 1 A
 74 RU
@@ -3271,7 +3271,7 @@
 3 -
 3 D
 3 -
-4 A log11
+4 T log11
 4 -
 1 A
 20 LU
@@ -3605,7 +3605,7 @@
 3 -
 3 D
 3 -
-4 A log12
+4 T log12
 4 -
 1 A
 5 R
@@ -4048,7 +4048,7 @@
 3 -
 3 D
 3 -
-4 A log13
+4 T log13
 4 -
 1 A
 10 RD
@@ -4244,7 +4244,7 @@
 3 -
 3 D
 3 -
-4 A log14
+4 T log14
 4 -
 1 A
 15 RD
@@ -4503,7 +4503,7 @@
 3 -
 3 D
 3 -
-4 A log15
+4 T log15
 4 -
 1 A
 19 RU

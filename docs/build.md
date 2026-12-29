@@ -1,6 +1,6 @@
 # Build your own Operation Neptune Advance
 
-If you just want to play, [download the GBA release](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4). Building from source lets you change the game, try a different control scheme or experiment with the interface.
+If you just want to play, [download the GBA release](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.5). Building from source lets you change the game, try a different control scheme or experiment with the interface.
 
 ## Install the tools
 
@@ -110,7 +110,7 @@ If you cloned your own fork, `git push -u origin gold-start-prompt` publishes th
 | Story and question layout | [story.cpp](../gba/src/story.cpp), [readers.py](../gba/tools/readers.py) and [transmissions.py](../gba/tools/transmissions.py) |
 | Instruments and worked answers | [monitors.cpp](../gba/src/monitors.cpp) and [explanations.py](../gba/tools/explanations.py) |
 
-Edit the source files or conversion scripts. The build can replace anything in `gba/generated/`. RC4 has only 18,340 bytes free on a 32 MiB cartridge, so check the final size after adding assets.
+Edit the source files or conversion scripts. The build can replace anything in `gba/generated/`. RC5 has only 16,152 bytes free on a 32 MiB cartridge, so check the final size after adding assets.
 
 ## Troubleshooting
 
@@ -127,4 +127,4 @@ The expected SHA-256 for `ON.EXE` is `b9f05bedaae7efb5dee504887c11e38cb07448c4c5
 
 The release checksum identifies the published ZIP. A fresh build may have a different ROM hash even with the same source and assets, because the linker can place its small branch helpers in a different order.
 
-For comparisons with RC4, rebuild the original source under the default name with `python3 build.py` and follow the [test instructions](../gba/README.md#check). The regression scripts look for `OperationNeptuneAdvance.gba` and its matching ELF.
+For comparisons with RC5, rebuild the original source under the default name with `python3 build.py` and follow the [test instructions](../gba/README.md#check). The regression scripts look for `OperationNeptuneAdvance.gba` and its matching ELF.

@@ -8,6 +8,7 @@ namespace
 {
 using namespace ui;
 constexpr int top = 144;
+constexpr int location_width = 50;
 
 void tank(int x)
 {
@@ -65,14 +66,16 @@ void location(const Mission& m, bool alert)
         print(20, top + 5, "MSG", gold, 1, true);
         return;
     }
-    const char sector[] = {"SFLWHX"[m.sector() / 3], m.finale() ? char(0) : char('1' + m.sector() % 3), 0};
-    box(4, top + 3, 18, 11, cyan);
-    center(13, top + 5, sector, ink, 1, true);
-    bn::string<4> room = "R";
-    if(m.number() + 1 < 10)
-        room += "0";
-    room += bn::to_string<2>(m.number() + 1);
-    center(36, top + 5, room, white, 1, true);
+
+    // Each zone has three sectors. Both final missions give room-specific objectives.
+    static constexpr bn::string_view names[] = {"REEF", "TRENCH", "RIDGE", "FOREST", "HAMMER", "ROOM"};
+    bn::string_view name = names[m.sector() / 3];
+    auto number = bn::to_string<2>((m.finale() ? m.number() : m.sector() % 3) + 1);
+    bool bold = name.size() < 6;  // Leave at least three pixels on each side.
+    int offset = ui::width(name, 1, bold) + 3;
+    int x = (location_width - offset - ui::width(number, 1, true)) / 2;
+    print(x, top + 5, name, cyan, 1, bold);
+    print(x + offset, top + 5, number, white, 1, true);
 }
 
 void air_supply(const Mission& m)
@@ -132,7 +135,7 @@ void Hud::prepare()
     box(0, top, 240, 1, edge);
     box(0, top + 1, 240, 1, blue);
     box(0, top + 15, 240, 1, ui::ink);
-    for(int x : {50, 122, 183})
+    for(int x : {location_width, 122, 183})
     {
         box(x, top + 3, 1, 11, edge);
         box(x + 1, top + 3, 1, 11, ui::ink);
@@ -146,7 +149,8 @@ void Hud::prepare()
 bool Hud::paint(const Mission& dive, bool alert, bool fresh)
 {
     bool moved = fresh || room != dive.room;
-    bool position_changed = moved || message != alert;
+    bool position_changed = fresh || message != alert ||
+                            (moved && (dive.finale() || room / rooms != dive.sector()));
     bool air_changed =
         fresh ? dive.oxygen != 4 || dive.reserves != 2 : oxygen != dive.oxygen || reserves != dive.reserves;
     bool objective_changed = dive.finale() && recovered != dive.recorded;
@@ -162,7 +166,7 @@ bool Hud::paint(const Mission& dive, bool alert, bool fresh)
     if(position_changed)
     {
         if(!fresh)
-            box(0, top + 2, 50, 13, navy);
+            box(0, top + 2, location_width, 13, navy);
         location(dive, alert);
     }
     if(air_changed)

@@ -44,7 +44,7 @@ void display(int index, bool manual)
         ui::print(18,31,page.title,ui::gold,1,true);
         ui::box(18,42,204,1,ui::blue);
         paragraph(page.body,46);
-        ui::action(18,130,"A","Continue",ui::gold);
+        ui::continue_marker(214,135);
     }
 }
 
@@ -64,7 +64,7 @@ static void ask_about_tips()
         ui::arrow(203,90,1,ui::gold);
         ui::center(120,87,yes ? "Yes, show tips" : "No, skip tips",ui::gold,1,true);
         ui::center(120,107,"Change this later in Settings.",ui::ice);
-        ui::action(88,125,"A","Continue",ui::gold);
+        ui::action(94,125,"A","Confirm",ui::gold);
         ui::finish(labels);
         do
         {

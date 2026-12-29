@@ -1,0 +1,54 @@
+Operation Neptune Advance · Contextual control hints · 29 December 2026
+
+Local ROM SHA-256
+f814ebec591921f762c2fbe6ba6ef70c150602e7ac782dcaa34613899f9c3c88
+33,538,016 bytes, with 16,416 bytes free on a 32 MiB cartridge.
+
+Reading and navigation
+
+  The gold triangle indicates that A advances a message. Timed radar
+  alerts advance on their own. The last page before launch keeps A Dive.
+  The lock briefing gives both stop buttons and shows Begin or Resume
+  lock only when leaving the message starts the dial.
+
+  scene_controls.py checked playing, advancing and skipping the opening
+  and both endings. guidance_check.py checked the seven optional tips
+  and all 21 Pilot Guide pages. The first tip explains the triangle.
+
+  The story and transmission checks used fresh mGBA menu captures from
+  both campaigns and the existing DOS recordings. All 45 story pages
+  were accounted for. All 111 prompts, 81 replies, 30 station briefings,
+  30 logs, 30 dispatches and the missing-cargo warning passed the text
+  and display checks.
+
+Math and calculator
+
+  monitor_check.py matched 1,139 diagrams and their adjacent text, plus
+  1,218 hints and 1,218 worked solutions. mistakes.py covered the running
+  ballast total, retry, rereading, both lock stages, timeout and rescue.
+  repeat.py and check_questions.py passed on the alternate questions.
+
+  calculator_check.py matched 342 keystrokes across 29 calculations.
+  It checked the result message and the separate Copy label, five
+  transfers, five rejected results and a return to selected weights.
+
+  Nine README screenshots were recaptured at 240 x 160. The question
+  diagrams, selected weights, message text and calculator readout match
+  their previous captures. The hint and solution screenshots still match
+  in full.
+
+Replay timing
+
+  check_rom.py passed Voyager and Expert with both steering modes,
+  covering 376 rooms, 30 deliveries, 60 locks and both endings. It
+  checked the continuation markers, the timed Begin button, the
+  Settings and number entry footers and browsing all 15 Voyager logs.
+  All six files passed creation, recovery, erase and reuse on disposable
+  SRAM. The player's local save remained byte-for-byte unchanged.
+
+  The Assisted Voyager input recording fires one frame earlier after
+  log 7. The full replay matched both reference swimming frames after
+  that log and all 20 in Sea Forest 1 with the original launch timing.
+  The game uses the same controls, save layout and swimming logic.
+
+Physical GBA testing remains open. The published RC4 is unchanged.

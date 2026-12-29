@@ -81,5 +81,9 @@ def long_session():
 
 
 if __name__ == "__main__":
+    from check_saves import record
+
     build()
-    play(WORK / "endurance", long_session())
+    # The reference inputs use the recorded questions on both campaigns.
+    room_one = record(0xA8000000, 0x150E) + bytes(4)
+    play(WORK / "endurance", long_session(), room_one * 2)

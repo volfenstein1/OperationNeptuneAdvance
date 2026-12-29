@@ -107,13 +107,7 @@ void Settings::draw()
     if(previous < 0)
     {
         box(16, 135, 208, 1, blue);
-        arrow(22, 147, 2, cyan);
-        arrow(31, 147, 3, cyan);
-        print(39, 144, "Choose", white);
-        arrow(95, 147, 0, cyan);
-        arrow(104, 147, 1, cyan);
-        print(112, 144, "Change", white);
-        action(177, 142, "B", "Back", gold);
+        action(186, 142, "B", "Back", gold);
     }
     previous = row;
     finish(labels);

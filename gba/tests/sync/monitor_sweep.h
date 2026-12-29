@@ -36,7 +36,7 @@ static void check_ballast(void)
     static mColor rendered[240 * 160];
     for (int i = 0; i < 10; ++i) {
         assert(field(weight_cursor) == i);
-        tap_monitor(2, 3);
+        tap_monitor(1, 3);
         assert(field(weights) == (1 << (i+1))-1);
         memcpy(rendered, pixels, sizeof rendered);
         tap_monitor(512, 15);
@@ -48,12 +48,38 @@ static void check_ballast(void)
     }
     assert(!field(weight_cursor));
     for (int i = 0; i < 10; ++i) {
-        tap_monitor(2, 3);
+        tap_monitor(1, 3);
         tap_monitor(128, 3);
         if (i % 5 == 4)
             tap_monitor(16, 3);
     }
     assert(!field(weights) && !field(answer) && !field(weight_cursor));
+}
+
+// Check a correct submission, then restore the blank instrument for the
+// normal two-mistake path. This fixture uses the ship's recorded-answer screen.
+static void check_submission(int zero)
+{
+    void *initial = malloc(core->stateSize(core));
+    assert(initial && core->saveState(core, initial));
+    if (zero) {
+        // The canister sequence ends in zero. A must leave 0000 alone.
+        tap_monitor(1, 3);
+        assert(!field(answer));
+    } else {
+        // Enter -6 2/3. Simultaneous edits and Start must only edit.
+        tap_monitor(64 | 8, 3);  // Up on the denominator.
+        assert(field(answer) == 1);
+        const int keys[] = {64, 64, 32, 32, 64, 64, 32, 32, 128, 128, 128, 128};
+        for (unsigned i = 0; i < sizeof keys / sizeof *keys; ++i)
+            tap_monitor(keys[i], 3);
+        tap_monitor(1 | 8, 3);   // A flips the sign of the entire mixed number.
+        assert(byte_field(negative) && field(answer) == 60203);
+    }
+    tap_monitor(8, 5);
+    assert(field(oxygen) == 4);
+    assert(core->loadState(core, initial));
+    free(initial);
 }
 
 static void sweep_monitors(void)
@@ -78,18 +104,26 @@ static void sweep_monitors(void)
             step(0);
         tap_monitor(1, 3);  // Open the instrument.
         assert(fwrite(pixels, sizeof(*pixels), 240 * 160, menus) == 240 * 160);
+        // The retry heading and shortcuts change, but the question and
+        // all numerical data alongside a diagram must stay on screen.
+        static mColor question[240 * (98-19)];
+        memcpy(question, pixels + 240*19, sizeof question);
         if (bank >= 152 && bank < 160)
             check_ballast();
+        if (zero || (bank == 95 && row == 1))
+            check_submission(zero);
         tap_monitor(4, 14); // Share VRAM with the calculator, then return.
         tap_monitor(2, 3);
         if (zero)
             tap_monitor(64, 3);
-        tap_monitor(1, 16); // First error and full hint.
+        tap_monitor(8, 16); // First error and full hint.
         guide_pixels(guides);
         tap_monitor(1, 3);  // Retry.
+        if (bank < 152 || bank >= 160)
+            assert(!memcmp(question, pixels + 240*19, sizeof question));
         if (zero)
             tap_monitor(64, 3);
-        tap_monitor(1, 4);  // Second error and worked solution.
+        tap_monitor(8, 4);  // Second error and worked solution.
         guide_pixels(guides);
         tap_monitor(2, 17); // Return to the same diagram.
         assert(field(oxygen) == 2 && field(mistakes) == 2);

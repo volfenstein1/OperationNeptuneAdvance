@@ -56,9 +56,9 @@ def controls(name, include_station=True):
             row = next(prompts)
             assert int(row["tick"]) == len(keys) and (char == "!") == (row["signal"] == "1")
             for key in answer_keys(row):
-                press({"B": 2, "R": 16, "L": 32, "U": 64, "D": 128}[key])
+                press({"A": 1, "R": 16, "L": 32, "U": 64, "D": 128}[key])
             add(3, tag="answer")
-            add(4, 1)
+            add(4, 8)
             add(4, tag="log" if char == "!" else "recorded")
             # Close with B to leave A available for a shot on the next tick.
             add(1, 2 if moves[index + 1 : index + 2].isupper() else 1)

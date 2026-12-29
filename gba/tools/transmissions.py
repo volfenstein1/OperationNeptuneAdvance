@@ -102,7 +102,8 @@ def resolve(messages, bank, r, assisted=False):
 
     prompt = re.sub(r"[\x80-\x8f]", lambda m: str(fields[ord(m[0])-128]), text[variant])
     if topic == 0:
-        prompt = prompt.replace("SPACEBAR", "A").replace("ENTER", "A")
+        # The footer says Begin on arrival and Resume lock on a reread.
+        prompt = prompt.removesuffix("\nPress ENTER to begin.").replace("SPACEBAR", "A or Start")
     heading, body = prompt.split("\n", 1)
     return heading, " ".join(body.split()), text[reply] if reply is not None else ""
 

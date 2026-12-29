@@ -155,6 +155,50 @@ static void cases()
     }
 }
 
+// Exercise the extra seed writes, including recovery with one damaged
+// copy. A committed checkpoint and its seed must always appear together.
+static void seed_writes()
+{
+    expert = false;
+    Image blank;
+    blank.fill(0xff);
+    Mission fresh;
+    fresh.question_seed = 0xb24a;
+    for(int cut = 0; cut <= 36; ++cut)
+    {
+        bytes = blank;
+        writes = 0;
+        limit = cut;
+        save_campaign(fresh);
+        Mission loaded;
+        assert(writes == 36 && load_campaign(loaded) == (cut >= 18));
+        if(cut >= 18)
+            assert(loaded.question_seed == fresh.question_seed);
+    }
+    const Image good = bytes;
+    for(int damaged : {12, 60})
+        for(int byte = 0; byte < 4; ++byte)
+        {
+            Image broken = good;
+            broken[damaged+byte] ^= 1;
+            Mission next = fresh;
+            --next.ink;
+            for(int cut = 0; cut <= 46; ++cut)
+            {
+                bytes = broken;
+                limit = cut;
+                writes = 0;
+                save_campaign(next);
+                Mission loaded;
+                assert(load_campaign(loaded) && loaded.question_seed == fresh.question_seed);
+                assert(loaded.ink == fresh.ink || loaded.ink == next.ink);
+            }
+            for(int copy : {0, 48})
+                assert(!std::memcmp(bytes.data()+copy+12, good.data()+12, 4));
+        }
+    std::puts("Seed initialization, interrupted writes and recovery of either seed copy passed.");
+}
+
 static void files()
 {
     // Fill all six files with distinguishable records, including mirrors.
@@ -194,7 +238,7 @@ static void files()
             Mission stale;
             stale.ink = 20;
             put(before, offset+48, stale.encode());
-            for(int cut = 0; cut <= 27; ++cut)
+            for(int cut = 0; cut <= 35; ++cut)
             {
                 bytes = before;
                 writes = 0;
@@ -206,8 +250,8 @@ static void files()
                     assert(test.ink == loaded.ink);
                 for(int i = 0; i < int(bytes.size()); ++i)
                 {
-                    if((i >= offset && i < offset+12) || (i >= offset+48 && i < offset+60))
-                        assert(cut < 26 || !bytes[i]);
+                    if((i >= offset && i < offset+16) || (i >= offset+48 && i < offset+64))
+                        assert(cut < 34 || !bytes[i]);
                     else if(i != 37 + int(mode))
                         assert(bytes[i] == before[i]);
                 }
@@ -226,6 +270,7 @@ static void files()
 int main()
 {
     single_copy_failure();
+    seed_writes();
     for(bool mode : {false, true})
     {
         expert = mode;

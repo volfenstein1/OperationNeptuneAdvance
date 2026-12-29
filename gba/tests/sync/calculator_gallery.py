@@ -44,7 +44,7 @@ def gallery():
         ("Press Select, then 4 + 3 Frac 3 / 4", f"k{TAPE.index('4+3F3/4') + 7}"),
         ("Choose x 4 = to finish the calculation", f"k{len(TAPE) - 1}"),
         ("Press Start to copy 19", "copied"),
-        ("Press A to submit", "accepted"),
+        ("Press Start again to submit", "accepted"),
     )
     out = Image.new("RGB", (1032, 3 * 390 + 12), "#081422")
     draw = ImageDraw.Draw(out)

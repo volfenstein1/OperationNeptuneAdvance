@@ -46,6 +46,12 @@ void finish(Labels& labels, bool transient = false);
 void box(int x, int y, int w, int h, int color);
 void frame(int x, int y, int w, int h, int light, int dark, int fill);
 void arrow(int x, int y, int dir, int color);
+// A steady gold triangle marks pages waiting for acknowledgment.
+inline void continue_marker(int x = 214, int y = 132)
+{
+    box(x - 2, y - 4, 1, 9, gold);
+    arrow(x + 1, y, 1, gold);
+}
 int width(bn::string_view str, int zoom = 1, bool bold = false);
 void print(int x, int y, bn::string_view str, int color, int zoom = 1, bool bold = false);
 void center(int x, int y, bn::string_view str, int color, int zoom = 1, bool bold = false);

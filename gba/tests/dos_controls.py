@@ -35,7 +35,7 @@ def answer_keys(row):
     """Encode recorded DOS answers independently of the cartridge tables."""
     value = row["answer"]
     if row["panel"]:
-        masses = list(1 << i for i in range(10)) if row["panel"] == "binary" else [
+        masses = [1 << i for i in range(10)] if row["panel"] == "binary" else [
             1, 1, 1, 1, 5, 5, 10, 25, 25, 25
         ]
         rest = int(value.replace(".", ""))
@@ -45,13 +45,13 @@ def answer_keys(row):
                 if cursor//5 != i//5:
                     yield "R"
                 yield from "D" * ((i-cursor) % 5)
-                yield "B"
+                yield "A"
                 rest -= masses[i]
                 cursor = i
         assert not rest
         return
     if value.startswith("-"):
-        yield "B"
+        yield "A"
         value = value[1:]
     if "/" in value:
         whole, _, fraction = value.rpartition(" ")
@@ -73,16 +73,18 @@ def lock_slot(expert, sector, stage):
     return SLOTS[name][stage]
 
 
-def lock_wait(expert, sector, stage):
-    start = lock_slot(expert, sector, 0) if stage else 0
-    return ((start-1-lock_slot(expert, sector, stage)) % 8)*90+5
+def lock_wait(expert, sector, stage, slots=None):
+    if slots is None:
+        slots = [lock_slot(expert, sector, n) for n in range(2)]
+    start = slots[0] if stage else 0
+    return ((start-1-slots[stage]) % 8)*90+5
 
 
-def route(expert, sector):
+def route(expert, sector, prompts=None, slots=None):
     moves = moves_for(expert, sector)
-    prompts = iter(questions(expert, sector))
-    # On an empty file, release Start before using it to skip the opening.
-    out = ["2 T", "12 -", "1 T"] if sector == 0 else ["1 T"]
+    prompts = iter(questions(expert, sector) if prompts is None else prompts)
+    # The initial file is a Room 1 checkpoint. Later sectors depart the dock.
+    out = ["1 T"]
     tick = elapsed = 0
     for index, button in enumerate(moves):
         if button == "+":
@@ -99,7 +101,7 @@ def route(expert, sector):
                 out.extend((f"3 {key}", "3 -"))
             # Closing with B leaves A available even on the first tick back.
             close = "1 B" if moves[index + 1:index + 2].isupper() else "1 A"
-            out.extend(("4 A", "4 -", close))
+            out.extend(("4 T", "4 -", close))
             continue
         tick += 1
         # Change direction midway between updates. Release A between shots.
@@ -116,7 +118,7 @@ def route(expert, sector):
         assert moves.count("!") == 1
         out.extend(("6 -", "2 A", "6 -"))
         for stage in range(2):
-            out.extend((f"{lock_wait(expert, sector, stage)} -", "4 A"))
+            out.extend((f"{lock_wait(expert, sector, stage, slots)} -", "4 A"))
             if not stage:
                 out.extend(("6 -", "4 A"))
     out.extend((f"10 - dosDock{sector}", f"60 X dosReload{sector}"))

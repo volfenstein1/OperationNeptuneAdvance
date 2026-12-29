@@ -1,0 +1,58 @@
+Operation Neptune Advance · Automatic question selection · 2026-12-29
+
+Working ROM SHA-256
+017be3137ef1859d43994cf527c7d9140b12df85bab60253a7162a0818d1e75b
+33,538,948 bytes, with 15,484 bytes free on a 32 MiB cartridge.
+
+New files
+
+  check_questions.py started Voyager at different times on disposable
+  cartridges. The same Dragon Reef 1 ship encounter produced the
+  navigation chart on seed 12283 and the search grid on seed 36634.
+  The two frames are in docs/screenshots/coordinates.png and
+  docs/screenshots/search-area.png. Both games opened with travel time.
+
+  On each file the same opening question returned after loading from
+  the backup, opening the calculator, rereading the message, making a
+  mistake and using a reserve. With Assisted steering the game accepted
+  the means calculated from speed rows 5 and 7 respectively.
+
+Selection and display
+
+  check_education.py sampled all 62 signals across 30 deliveries. The
+  selector reached both options wherever two topics were available,
+  all 1,208 selectable questions and all 58 station pairs. Each of the
+  15 opening travel-time questions appeared. No adjacent sectors at
+  the same difficulty drew the same bank and row for the same signal.
+  The unseeded reference still matched 111 recorded prompt appearances
+  and 30 station pairs.
+
+  sync/monitor_check.py compared 1,139 instrument layouts and checked
+  that retry preserved the prompt and numerical data. All 1,218 hints
+  and worked solutions matched, including the interactive ballast
+  exercises. sync/repeat.py covered four reference voyages at different
+  difficulties. sync/mistakes.py, sync/calculator_check.py and
+  sync/guidance_check.py passed the input, transfer and tutorial checks.
+
+Campaign replays
+
+  check_rom.py created Voyager and Expert checkpoints with seeds 35169
+  and 64662. The replay calculated the expected answers using the DOS
+  data, completed all 30 deliveries and 60 lock stages, and power-cycled
+  after each delivery. Both endings passed. The Assisted routes started
+  on unseeded Room 1 saves and continued through the next voyage.
+
+  sync/endurance.py and timing_report.endurance() passed both reference
+  voyages, 100 title returns and a final cold boot. The replay covered
+  178,318 frames. Each title cycle missed ten refreshes in both campaigns.
+  The peak swimming load stayed constant across the 50 returns per campaign.
+
+Save recovery
+
+  check_saves.py passed 393 interrupted-write boundaries, 24 damaged
+  images and six alternating saves. check_files.py created, resumed,
+  erased and reused each of the six slots. The host tests interrupted
+  the initial seed write and a subsequent write after damaging each
+  byte of either seed copy. Both remained recoverable.
+
+These are emulator and host tests. Physical GBA validation is pending.

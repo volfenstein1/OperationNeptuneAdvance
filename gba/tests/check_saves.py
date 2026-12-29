@@ -15,6 +15,13 @@ def record(data, supplies):
     return struct.pack("<III", data, supplies, 0xFFFFFFFF ^ data ^ supplies)
 
 
+def question_seed(image, slot):
+    seed, check = struct.unpack_from("<HH", image, slot + 12)
+    assert seed and seed ^ check == 0xFFFF
+    assert image[slot+12:slot+16] == image[slot+60:slot+64]
+    return seed
+
+
 def cartridge(mode, primary, backup=None):
     image = bytearray([255] * SIZE)
     image[32:37] = bytes([mode, 3, mode, 0xA1, 0x7F])
@@ -83,18 +90,26 @@ def check(tmp):
             initial = cartridge(mode, old, backup)
             before, final, stores = boot(initial, key)
             expected = cartridge(mode, new, new)
+            seeded = name in ("first dive", "results")
+            if seeded:
+                question_seed(final, slot)
+                for base in (slot, slot + 48):
+                    expected[base+12:base+16] = final[slot+12:slot+16]
             assert final == expected, (mode, name, final.hex(), expected.hex())
             after = screen(expected)
             assert before != after
             assert stores.pop(0) == (32, mode)
-            assert len(stores) == (42 if old != backup else 28)
+            commit = 18 if seeded else 14
+            assert len(stores) == 2*commit + (14 if old != backup else 0)
             partial = initial.copy()
             for cut in range(len(stores) + 1):
                 if cut:
                     index, value = stores[cut - 1]
-                    assert slot <= index < slot + 12 or slot + 48 <= index < slot + 60
+                    assert slot <= index < slot + 16 or slot + 48 <= index < slot + 64
                     partial[index] = value
-                reference = after if cut >= len(stores) - 14 else before
+                reference = after if cut >= len(stores) - commit else before
+                if seeded and reference is after:
+                    assert partial[slot:slot+16] == expected[slot:slot+16]
                 assert screen(partial) == reference, (mode, name, cut)
                 total += 1
             print(

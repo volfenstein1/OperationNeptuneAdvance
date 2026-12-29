@@ -168,10 +168,13 @@ void briefing_pages(int first, int end, bool launch = false)
         }
         else
             ui::center(120,54,reading::heading,ui::gold,1,true);
-        ui::action(27,126,"A",page == end-1 ? (launch ? "Dive" : "Done") : "Next",ui::gold);
-        ui::action(88,126,"START","Skip");
-        ui::arrow(168,131,3,ui::cyan);
-        ui::print(177,128,"Settings",ui::ice);
+        ui::action(22,126,"START","Skip");
+        ui::arrow(97,131,3,ui::cyan);
+        ui::print(106,128,"Settings",ui::ice);
+        if(launch && page == end-1)
+            ui::action(181,126,"A","Dive",ui::gold);
+        else
+            ui::continue_marker(211,131);
         ui::finish(panel.labels,true);
         if(first == 42)
         {
@@ -221,10 +224,9 @@ bool sequence(const uint8_t* data, const char* caption, Tune scene)
         // Relative to the first 25 Hz frame, observed in the DOS driver.
         if(scene == Tune::recovery && frame == 1182)
         {
-            // The last crew member is now in place. Make the option to
-            // proceed during the closing hold explicit.
+            // The last crew member is in place. The hold ends automatically.
             panel.labels.clear();
-            panel.line(72, "ARTIFACT RECOVERED     A  Continue");
+            panel.line(72, "ARTIFACT RECOVERED");
         }
         if(scene == Tune::voyager)
         {
@@ -299,7 +301,7 @@ void briefing(bool launch)
             panel.page(page,30,10);
             panel.font.set_palette_item(ui::palette);
             panel.line(73, page == 5 ? "A Watch ship    Start Skip    Down Settings" :
-                                      "A Next    Start Skip    Down Settings");
+                                      "Start Skip    Down Settings");
             static constexpr int boundaries[] = {7,278,460,640,817,951,1107};
             // Character sounds run at three timer interrupts per glyph.
             static constexpr int typing[] = {95,279,462,641,819,952};

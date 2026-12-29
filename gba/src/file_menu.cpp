@@ -106,11 +106,8 @@ void confirmation(int file, bool erase)
             arrow(x+11, 114, 1, color);
         print(x+28, 110, i ? "Erase" : "Cancel", focus ? color : ice, 1, true);
     }
-    arrow(16, 147, 0, cyan);
-    arrow(26, 147, 1, cyan);
-    print(34, 144, "Choose", ice);
-    action(90, 142, "A", "Confirm", gold);
-    action(172, 142, "B", "Back", cyan);
+    action(41, 142, "A", "Confirm", gold);
+    action(153, 142, "B", "Back", cyan);
 }
 }
 

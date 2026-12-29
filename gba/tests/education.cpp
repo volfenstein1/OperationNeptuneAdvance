@@ -35,9 +35,69 @@ static void check_copy(const reef::Lesson& card)
     assert(calc.copy(card.format, copied) && card.accepts(copied));
 }
 
+static void randomized_questions()
+{
+    using namespace reef::education;
+    std::set<std::pair<int, int>> seen;
+    std::set<const unsigned char*> dials;
+    for(int delivery = 0; delivery < 30; ++delivery)
+    {
+        int level = difficulty(delivery);
+        for(int signal = 0; signal < 62; ++signal)
+        {
+            auto allowed = station_dials_bin + choices + signal*8 + level*2;
+            std::set<int> topics;
+            for(unsigned sample = 0; sample < 128; ++sample)
+            {
+                unsigned file = new_seed(4389u*sample, sample%3, delivery >= 15);
+                assert(file && file <= 65535);
+                int voyage = sample % 3;
+                auto pick = choose(delivery, voyage, signal, file);
+                int topic = (pick.bank-40)/4;
+                assert((pick.bank-40)%4 == level && (topic == allowed[0] || topic == allowed[1]));
+                topics.insert(topic);
+                if(delivery && difficulty(delivery-1) == level)
+                {
+                    auto prev = choose(delivery-1, voyage, signal, file);
+                    assert(prev.bank != pick.bank || prev.row != pick.row);
+                }
+                if(signal)
+                {
+                    auto& card = select(delivery, voyage, signal, file);
+                    assert(card.bank == pick.bank && card.row == pick.row);
+                    assert(&card == &select(delivery, voyage, signal, file));
+                    seen.insert({card.bank, card.row});
+                }
+                else
+                {
+                    auto first = lock(delivery, voyage, 0, file);
+                    auto second = lock(delivery, voyage, 1, file);
+                    assert(first+67 == second && first[64] == second[64]);
+                    assert(first[66] < 8 && second[66] < 8);
+                    dials.insert(first);
+                }
+            }
+            assert(topics.count(allowed[0]) && topics.count(allowed[1]));
+        }
+    }
+    assert(seen.size() == 1208 && dials.size() == 58);
+    // The opening always teaches travel time. Timing the same input one
+    // frame later must still be able to reach every problem in that bank.
+    std::set<int> openings;
+    for(unsigned frame = 0; frame < 512; ++frame)
+    {
+        auto& q = select(0, 0, 30, new_seed(4389*frame, 0, false));
+        assert(q.bank == 52);
+        openings.insert(q.row);
+    }
+    assert(openings.size() == 15);
+    std::cout << "Varied files reached all eligible topics, 1208 rows, 58 lock pairs and 15 opening problems.\n";
+}
+
 int main()
 {
     using namespace reef::education;
+    randomized_questions();
     std::set<std::pair<int,int>> visited;
     std::set<const unsigned char*> locks;
     int cards = 0;

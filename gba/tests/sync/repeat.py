@@ -5,12 +5,16 @@ from hashlib import sha256
 from explanation_check import check_page, render
 from monitor_check import verify_panel
 from record import build_player, run_gba
-from scenarios import ROOT, ROM
+from scenarios import ROM, ROOT
 from transmission_check import check_text
 from voyage import controls
 from voyage_video import snapshot
+
+# The replay helpers above add the tests and tools directories to sys.path.
+# isort: split
 from dos_controls import answer_keys
-from explanations import explain, layout as guide_layout
+from explanations import explain
+from explanations import layout as guide_layout
 from inspect_dos import DOS, load_dos
 from instruments import indexed_panels
 from question_banks import decode, rows
@@ -35,9 +39,9 @@ def replay(out, name):
         (folder / filename).write_bytes(keys)
     commands = [f"{tick} 6 0 -\n", f"{tick} 2 1 -\n", f"{tick} 6 0 question\n"]
     for button in answer_keys({"answer": answer, "panel": ""}):
-        mask = {"L":32, "U":64, "D":128}[button]
+        mask = {"A":1, "L":32, "U":64, "D":128}[button]
         commands.extend([f"{tick} 3 {mask} -\n", f"{tick} 3 0 -\n"])
-    commands.extend([f"{tick} 4 1 -\n", f"{tick} 4 0 recorded\n"])
+    commands.extend([f"{tick} 4 8 -\n", f"{tick} 4 0 recorded\n"])
     run_gba(name, out, keys, "".join(commands), voyage=1)
     initial, recorded = [line.split() for line in (folder/"gba.events").read_text().splitlines()]
     assert int(initial[6]) == 16+int(name[1:])
@@ -58,11 +62,11 @@ def review(out, name, puzzles, messages, panels):
     # reaches the question with two oxygen bars, so stop before a rescue.
     # Each row gives the button, captured screen, expected state and total
     # oxygen spent. Opening either reader must leave the retry untouched.
-    presses = [(1, "question", 3, 0), (1, "hint", 16, 1), (1, "retry", 3, 1),
+    presses = [(1, "question", 3, 0), (8, "hint", 16, 1), (1, "retry", 3, 1),
                (512, "prompt", 15, 1), (1, "return", 3, 1), (256, "reread", 16, 1),
                (1, "back", 3, 1)]
     if name != "v06":
-        presses.extend([(1, "solution", 4, 2), (2, "diagram", 17, 2)])
+        presses.extend([(8, "solution", 4, 2), (2, "diagram", 17, 2)])
     script = f"{tick} 6 0 message\n" + "".join(
         f"{tick} 2 {mask} -\n{tick} 6 0 {tag}\n" for mask, tag, _, _ in presses
     )
@@ -79,13 +83,9 @@ def review(out, name, puzzles, messages, panels):
         check_text(pictures[tag], title, 35, (31, 26, 6), bold=True)
         check_text(pictures[tag], body, 56, (31, 31, 31))
     card, key = decode(bank, raw), (bank, row)
-    for tag in ("question", "diagram"):
+    for tag in ("question", "retry", "diagram"):
         if tag in pictures:
             verify_panel(pictures[tag], key, card, panels[key], tag == "diagram")
-    # The retry replaces the gold caption with the oxygen penalty and
-    # the R shortcut. The original numerical data stays on L.
-    area = (0, 0, 160, 144)
-    assert pictures["question"].crop(area).tobytes() == pictures["retry"].crop(area).tobytes()
     hint, solution = explain(messages, bank, raw)
     check_page(pictures["hint"], render(*guide_layout(hint, len(hint.splitlines())), True), name, "hint")
     assert pictures["reread"].tobytes() == pictures["hint"].tobytes()

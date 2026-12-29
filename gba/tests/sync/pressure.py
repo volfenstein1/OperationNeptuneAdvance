@@ -85,9 +85,9 @@ def panels():
     for _ in range(50):
         press(4, "calculator")
         press(2, "entry")
-    for key in (32, 32, 64, 1, 1, 32, 32, 64, 64):
+    for key in (32, 32, 64, 8, 1, 32, 32, 64, 64):
         press(key)
-    press(1, "solution")
+    press(8, "solution")
     for _ in range(50):
         press(2, "diagram")
         press(2, "solution")

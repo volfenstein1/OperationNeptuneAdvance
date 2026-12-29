@@ -18,6 +18,8 @@ struct Mission : Sub
 
     int oxygen = 4, reserves = 2, ink = 21;
     bool tank_taken = false;
+    // Stored beside the checkpoint. Zero keeps a pre-randomization voyage intact.
+    uint16_t question_seed = 0;
 
     void replenish()
     {

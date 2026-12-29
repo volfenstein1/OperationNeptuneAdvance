@@ -82,7 +82,7 @@ def verify(sounds):
             result, held = play(scene, "e15-deck",
                                 "3200 0 deck.rgb\n200 0 hold.rgb\n" + press(1, "done"))
             assert result == complete and held["deck"] == held["hold"] != held["done"]
-            # Only the caption changes from Skip to Continue at the hold.
+            # The closing hold replaces the Skip caption with the recovery result.
             strip = 240 * 144 * 3
             assert late["walking"][:strip] != held["deck"][:strip]
             assert late["walking"][strip:] == early["movie"][strip:] != held["deck"][strip:]

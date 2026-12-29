@@ -1,17 +1,34 @@
 # Operation Neptune Advance handoff
 
+**29 December 2026 · Release candidate 5** · [GitHub release](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.5) · [Software verification](verification/2026-12-29-rc5.md) · [Hardware checklist](verification/RC5-hardware.md)
+
+**Next step** — Test RC5 on a physical GBA and record the ROM hash on the checklist. Keep a backup of any existing save. Use a disposable copy for erase and recovery checks. The ROM has 16,152 bytes free on a 32 MiB cartridge.
+
+| RC5 file | SHA-256 | Bytes |
+| --- | --- | ---: |
+| [OperationNeptuneAdvance.gba in the release ZIP](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/download/v1.0.0-rc.5/Operation-Neptune-Advance-RC5.zip) | `c798829574910ac88570d01a971d289f1756e94e636e36d7d08a7641007316c9` | 33,538,280 |
+| Matching probe ELF, archived locally under `build/verified-rc5/` | `755cfa5d888c2ceeaeedfef2d7508b2ef4ace07dc39b3669236b06c36f9d9d00` | 42,451,036 |
+
+**Location** — The [HUD](../docs/screenshots/dragon-reef.png) now names the zone and sector. The [route guide](README.md#voyager-route-guide) uses the same labels. Both final missions show the current room. The [HUD checks](verification/ui-review/hud-location-tests.txt) cover all 376 rooms and the return from a ship alert.
+
+**Control hints** — A gold triangle marks messages waiting for A. The [first tip](../docs/screenshots/tip.png) introduces it. Settings and math entry rely on the highlighted row or digit. The [calculator](../docs/screenshots/calculator.png) shows Copy once, and the station briefing distinguishes starting a timed lock from resuming one. The [control hint checks](verification/ui-review/control-hints-tests.txt) cover the new layouts and replay timing.
+
+**Question variety** — Each new file draws from the original DOS topic pairs for its difficulty. The [question selection checks](verification/ui-review/question-variety-tests.txt) cover first dives, reloading, rescues and both steering modes. The retry screen keeps the operands visible next to the instrument. See the [player guide](README.md#supplies-and-puzzles) for the behavior on an older file.
+
+The [save code](src/save_slots.cpp) stores a nonzero 16-bit seed and its complement in the four unused bytes after each 12-byte record. Both copies use the original commit tag. Existing files keep their questions until **New voyage**. A new file samples the timer after the opening and tips prompt. Erasing a file clears both copies of its seed. Back up saves before testing on hardware.
+
+**Math controls** — Start submits answers. A changes signs and toggles ballast weights. Stop the timed dial with A or Start. In the calculator, Start copies and returns to the question for review. Submitting requires a fresh Start press. Scoring is unchanged. The [mGBA checks](verification/ui-review/math-controls-tests.txt) cover both campaigns, calculator transfers and simultaneous button presses.
+
 **28 December 2026 · Release candidate 4** · [GitHub release](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4) · [Software verification](verification/2026-12-28-readiness.md) · [Hardware checklist](verification/RC4-hardware.md)
 
-**Current status** — The [readiness and fidelity pass](#hardware-readiness-and-dos-fidelity) covers the 75 replays, extended play, the full Expert recovery and the story and math checks. Physical GBA validation and final sign-off remain open. The ROM uses the six-file save layout from RC2. Back up the player's save and use disposable SRAM for tests.
+**RC4 baseline** — The [readiness and fidelity pass](#hardware-readiness-and-dos-fidelity) covers the 75 replays, extended play, the full Expert recovery and the story and math checks. The ROM uses the six-file save layout from RC2.
 
-| Working file | SHA-256 | Bytes |
+| RC4 file | SHA-256 | Bytes |
 | --- | --- | ---: |
-| [OperationNeptuneAdvance.gba](OperationNeptuneAdvance.gba) | `66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372` | 33,536,092 |
-| [Matching probe ELF](OperationNeptuneAdvance.elf) | `5875996c43b56f2815ccb66aec572f8fa53465610884dec3f7c91f5661ad46a4` | 42,437,504 |
+| [OperationNeptuneAdvance.gba in the release ZIP](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/download/v1.0.0-rc.4/Operation-Neptune-Advance-RC4.zip) | `66fd59f0bd3718b03959f93ef733808fca607e442d657bea12cfacd0baf0c372` | 33,536,092 |
+| Matching probe ELF, archived locally under `build/verified-rc4/` | `5875996c43b56f2815ccb66aec572f8fa53465610884dec3f7c91f5661ad46a4` | 42,437,504 |
 
 The new filenames preserve the verified ROM and ELF contents, including cartridge header `DRAGON REEF` / `ONRE`. Older packages retain their original filenames. See [save migration](README.md#saves-and-rescue) before switching builds.
-
-**Next steps** — Use the RC4 ZIP and [hardware checklist](verification/RC4-hardware.md) for the physical GBA pass. Record findings against the ROM hash above. Keep the matching ELF locally. There are 18,340 bytes free on a 32 MiB cartridge. Keep personal saves out of test material and release packages.
 
 **Archived RC3** · [ZIP](releases/Operation-Neptune-Advance-RC3.zip) · [ZIP checksum](releases/Operation-Neptune-Advance-RC3.zip.sha256) · [Release notes](releases/RC3/RELEASE.md) · [RC3 software results](verification/2026-12-28-rc3-tests.txt). Its ROM starts with hash `0821fd2d` and predates the following changes.
 
@@ -48,7 +65,7 @@ The new filenames preserve the verified ROM and ELF contents, including cartridg
 | Incorrect entries | Nine paired hint and solution screens have matching oxygen counts. A question gets one retry. A wrong station stop sends the calculation directly to the ship. | [Penalty observations](verification/2026-12-27-m2-penalties.csv) |
 | Regression | Both campaigns pass in both steering modes. All 32,965 compared swimming frames match. | [Full dives and rescue](verification/2026-12-27-m2-education.csv) and [short comparisons](build/comparison/results.json) |
 
-**Scope.** The first voyage uses observed selections for recorded signals. Unrecorded and repeat draws use the DOS arithmetic with a stable GBA seed, so a continuous DOS game can select different questions. The host tests cover all stored rows. The paired tests cover the recorded cases. The milestone 2 menu comparisons covered outcomes. The presentation checks below add screen placement and timing.
+**Scope of the recorded comparisons.** The reference files use observed selections for recorded signals on the first voyage. The host tests cover all stored rows. The paired tests cover the recorded cases. New games after RC4 use the [seeded selector](src/education.h). The [campaign replay](tests/check_rom.py) reads the seed from each newly created checkpoint, then [computes the controller inputs](tests/varied.py) from the DOS records. The milestone 2 menu comparisons covered outcomes. The presentation checks below add screen placement and timing.
 
 Keep **DOS steering** as the default and preserve **Assisted steering**. Use DOS steering for direct comparisons and run both modes through the campaign tests.
 
@@ -194,7 +211,7 @@ The [storage test](tests/check_storage.py) reads the cartridge at the linked add
 
 - [x] **DOS arithmetic.** The [calculator](src/calculator.cpp) supports mixed numbers, signs, decimal entry and the DOS order of operations. Multiplication and division take precedence. Use Frac to preserve an exact third through multiplication by three. Entering 1 / 3 = first produces a nine-digit decimal. [Research notes](DOS_RESEARCH.md#calculator-behavior) cover rounding and input limits.
 - [x] **Memory and editing.** Store replaces the number in memory. Recall reuses it, including after Clear. One Clear removes the entry and two cancel pending operations. Reopening the calculator keeps the same work. A retry, new problem or new lock stage clears the calculator and its memory. The three DOS error messages, calculator tip and Pilot Guide pages come from the [reader builder](tools/readers.py).
-- [x] **Handheld controls.** Press Select to open the keypad. Start copies an exact result into the answer fields, including compatible fractions. A submits separately from the problem. B or Select returns without copying. The calculator remains available on ballast and timed locks for reference. The [control guide](README.md#calculator) covers the extra keys.
+- [x] **Handheld controls.** Press Select to open the keypad. Start copies an exact result into the answer fields, including compatible fractions. After returning to the problem, release Start and press it again to submit. B or Select returns without copying. The calculator remains available on ballast and timed locks for reference. The [control guide](README.md#calculator) covers the extra keys.
 - [x] **Timing.** Pre-render the 16 large numeric and operator legends in the [keypad background](tools/presentation.py). Drawing them all on each button press cost one frame. The Assisted Voyager script checks 5 + 5, the four-frame Start transfer and an identical screen after rereading the message.
 - [x] **Evidence.** The [paired replay](tests/sync/calculator_check.py) compares 342 keys across [29 calculations](verification/ui-review/calculator.csv) and checks memory on the next question. A second replay checks that a wrong answer clears stored memory on retry. The [host test](tests/education.cpp) copies the answers for all 1,139 numeric questions through the keypad. [Verification details](verification/ui-review/calculator-tests.txt) distinguish the live replays from the table checks.
 
@@ -241,7 +258,7 @@ The [earlier handheld screens](verification/ui-review/polish.png) use [HUD A](ve
 - [x] **Hints, option A.** [DOS templates](tools/explanations.py) supply full hints and solutions. The first mistake opens the hint. A returns to the instrument, R rereads the hint and L opens the original message. A second mistake opens the steps. B switches to the diagram when one is available. Zero oxygen still takes priority. A failed DOS lock sends the calculation straight to the ship. [ROM and screen checks](tests/sync/explanation_check.py) cover the compiled tables and selected rendered examples.
 - [x] **New player messages, option A.** A fresh cartridge asks once before the first dive. Existing progress in any file skips the question and leaves tips off. [The reader](src/player_guide.cpp) shows each of the seven tips when needed. The choice and acknowledged tips occupy SRAM bytes 35 and 36. Turning tips back on resets the seen flags. R from Pause opens the 21-page Pilot Guide regardless of preference. [The onboarding replay](tests/sync/guidance_check.py) checks both choices, a legacy checkpoint, a reset and the seven triggers.
 - [x] **Story continuity.** [The story check](tests/sync/story_check.py) accounts for all 45 packed pages, including all 30 station dispatches. The completion screen shows each dispatch automatically. A opens the station report. An incomplete delivery shows the DOS magnetometer warning and the room grid together. The Voyager closing pages restore the surface ship heading, with A in place of Enter. The rescue and Expert recovery sequences retain their existing staging.
-- [x] **Instruments.** The navy strip spans the bottom 16 lines. Eight 32 × 16 sprites leave the full 240 × 144 swimming area visible. [Hud](src/hud.cpp) caches the launch gauges and redraws changed fields. The strip shows the room or B MSG, four color-coded oxygen bars, reserve tanks, ink pellets and count, and cargo progress. A gold target marks a local pickup. A cyan arrow points to the next exit. DOCK appears when the hold is full.
+- [x] **Instruments.** The navy strip spans the bottom 16 lines. Eight 32 × 16 sprites leave the full 240 × 144 swimming area visible. [Hud](src/hud.cpp) caches the launch gauges and redraws changed fields. The left field shows the zone and sector during deliveries and the room number in both finales. B MSG temporarily replaces it. The other fields show oxygen bars, reserve tanks, ink pellets and count, and cargo progress. A gold target marks a local pickup. A cyan arrow points to the next exit. DOCK appears when the hold is full.
 - [x] **Cargo and Pause.** Select and the incomplete delivery screen show the same 12-room grid. Cyan marks the current room, gold marks missing pieces and red marks the canister. Pause keeps the gauges visible and shows the room even during an alert.
 - [x] **Saved checkpoints.** Files reads the selected slot with the same restore logic used on launch. It names the sector and checkpoint room or shows the delivery, rescue or completion state. The campaign test switches slots after a room 7 save, switches back and resets. All three file list captures must match. The title stays identical for saved and empty files.
 - [x] **Math feedback.** Answer entry, ballast and station locks show the same oxygen bars as the HUD. The existing ship acknowledgment shows the result and labels it Correct or Ship's answer according to who solved it. Release hidden plant tiles when opening the question so the answer fits in sprite memory. Voyager Sea Forest 1 and 2 exercise this transition at ticks 559 and 930 respectively.
@@ -291,7 +308,7 @@ The [capture script](tests/sync/audio_cues.py) runs six paired cases and four ad
 
 ## Hardware checklist
 
-**Milestone 8 is open.** The [RC4 worksheet](verification/RC4-hardware.md) covers cold boot, file selection, erasing test files, old saves, tips, steering, HUD and math readability, calculator controls, station locks, audio, opening and endings. Use the hash and priority locations for RC4. Leave untested items visible.
+**Milestone 8 is open.** The [RC5 worksheet](verification/RC5-hardware.md) covers cold boot, file selection, erasing test files, old saves, tips, steering, HUD and math readability, calculator controls, station locks, audio, opening and endings. The priority locations below come from RC4 timing measurements. Record results against the RC5 hash and leave untested items visible.
 
 | Priority location | Why it matters | What to watch |
 | --- | --- | --- |
@@ -476,3 +493,4 @@ After each verified change, update the checklist, milestone status and coverage.
 | 2026-12-28 | `0821fd2d` · RC3 | [Title and file selection](#title-and-file-selection) verified. [Package](releases/Operation-Neptune-Advance-RC3.zip) contains the tested ROM, checksums and hardware worksheet. The RC2 save layout is unchanged. | Run the [RC3 hardware checks](releases/RC3/HARDWARE.md) on a physical GBA. |
 | 2026-12-28 | `66fd59f0` | [Hardware readiness and DOS fidelity](verification/2026-12-28-readiness.md) completed in software. The full Expert recovery, all rendered guides and transfer timings are covered. | Prepare the hardware test material and the next candidate. |
 | 2026-12-28 | `66fd59f0` · RC4 | [Release candidate 4](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.4) uses the verified ROM under its new filename, `OperationNeptuneAdvance.gba`. | Record results on the [RC4 hardware checklist](verification/RC4-hardware.md). |
+| 2026-12-29 | `c7988295` · RC5 | [Release candidate 5](https://github.com/volfenstein1/OperationNeptuneAdvance/releases/tag/v1.0.0-rc.5) adds zone names, simpler prompts, revised math controls and question variety. [Software results](verification/2026-12-29-rc5.md) | Use the [RC5 hardware checklist](verification/RC5-hardware.md). |

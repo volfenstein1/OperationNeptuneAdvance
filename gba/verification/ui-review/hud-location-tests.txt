@@ -1,0 +1,29 @@
+Operation Neptune Advance · HUD location · 29 December 2026
+
+Local ROM SHA-256
+c798829574910ac88570d01a971d289f1756e94e636e36d7d08a7641007316c9
+33,538,280 bytes, with 16,152 bytes free on a 32 MiB cartridge.
+
+The five zone labels, Voyager ROOM 4, Expert ROOM 11 and B MSG matched
+the approved preview pixel for pixel. Of 1,346 mGBA captures compared
+with the previous working build (f814ebec), 671 changed. Every change
+was inside the 50 × 13 location field. The README uses fresh captures.
+
+check_rom.py completed both campaigns with DOS and Assisted steering.
+The location checks read the cockpit glyphs and colors in all 30 regular
+sectors, on pause, after a message, on restart and in both finales.
+Both local save files retained their original checksums.
+
+voyage.py --reuse-dos found no playfield or state differences in 28,592
+paired swimming frames, including the extra rescue run. settings.py
+checked the HUD on 28,101 regular dive frames and oxygen on 312 math
+screens. The test now samples the current numeric and ballast gauge
+positions. Cargo, Pause and Settings passed in all 360 regular rooms.
+Resumed playfields and actors matched the uninterrupted replays.
+
+Separate mGBA runs with NEPTUNE_HUD enabled checked every ROOM label
+against the cockpit font across 154 Voyager and 430 Expert finale frames.
+All 16 rooms were visited. Playfields and actors matched the archived
+RC4 finale captures byte for byte.
+
+Physical GBA testing remains open. The published RC4 is unchanged.

@@ -1,0 +1,37 @@
+Operation Neptune Advance · Math controls · 2026-12-29
+
+Local ROM SHA-256
+66088021b0d1326f8ff6582089d91e6ba9d8d784d99e886bdeea8c0d25a2d6de
+33,536,008 bytes, with 18,424 bytes free on a 32 MiB cartridge.
+
+Checks on the local ROM in mGBA
+
+  monitor_check.py exercised the retry and solution controls for 1,218
+  rows. All hints and worked solutions matched. The sweep also checked
+  that A leaves an unsigned 0000 alone and Start accepts it where zero
+  is correct. On a negative mixed fraction, Up and Start together edited
+  the denominator. A and Start together changed the sign. A separate
+  Start press submitted the result.
+
+  calculator_check.py matched 342 keystrokes across 29 DOS calculations.
+  Holding Start for 45 frames during a transfer left each of five
+  answers available for review. A fresh press submitted each one.
+  Five incompatible transfers preserved the answer and oxygen. Opening
+  the calculator and pressing Start preserved the selected ballast.
+
+  mistakes.py covered both stop buttons, both lock stages, timeout,
+  alternative ballast totals, equivalent fractions and last-bar rescue.
+  repeat.py checked four repeat voyages. guidance_check.py checked the
+  Pilot Guide and all seven tutorial triggers. Six documentation images
+  matched the local ROM's frames pixel for pixel.
+
+Clean build from the same source · ROM SHA-256
+908f1fefb30fce860ba0ef296c05eb204ac44e49daf6346ef4d6d4455efb304b
+
+  check_rom.py passed Voyager and Expert with DOS and assisted steering,
+  including 30 deliveries, 60 locks and both endings. Save recovery
+  passed 361 interrupted writes and 24 damaged images. All six files
+  passed creation, resume, erase and reuse with disposable SRAM.
+
+Physical GBA testing remains open. The published RC4 uses the earlier
+controls.

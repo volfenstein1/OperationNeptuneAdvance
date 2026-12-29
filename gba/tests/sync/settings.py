@@ -33,6 +33,11 @@ def check_strip(strip, row, name):
     assert shots == [(22, 10, 31)] * ink + [dark] * (21 - ink), (name, tick, ink, shots)
 
 
+def location(strip):
+    stride = 240 * 4
+    return b"".join(strip[y * stride : y * stride + 50 * 4] for y in range(16))
+
+
 def check_grid(frame, name, room, cargo):
     sector = int(name[1:])
     expert = name.startswith("e")
@@ -129,9 +134,9 @@ def check(name, work, digest):
                     if label.startswith("lock"):
                         x, y = 180, 80
                     elif 152 <= int(event[21]) < 160:
-                        x, y = 186, 129
+                        x, y = 191, 129
                     else:
-                        x, y = 191, 148
+                        x, y = 198, 148
                     check_oxygen(frame, x, y, int(event[7]), name, tick)
                     gauges += 1
         with (folder / "gba.hud").open("rb") as stream:
@@ -139,9 +144,16 @@ def check(name, work, digest):
                 strip = stream.read(240 * 16 * 4)
                 check_strip(strip, row, name)
                 tick = int(row[1])
+                # Only a gold B MSG button can replace the launch label
+                # during a regular dive, including after a room crossing.
+                if tick == 0:
+                    sector_label = location(strip)
+                if pixel(strip, 5, 3) != (31, 26, 6):
+                    assert location(strip) == sector_label, (name, tick, "sector")
                 if (tick, "pause") in screens:
-                    # Pause shows the room even while B MSG is flashing.
+                    # Pause restores the sector even while B MSG is flashing.
                     frozen = screens[tick, "pause"][-len(strip) :]
+                    assert location(frozen) == sector_label, (name, tick, "pause")
                     for y in range(16):
                         start, end = (240 * y + 50) * 4, (240 * y + 240) * 4
                         assert frozen[start:end] == strip[start:end], (name, tick, y)
@@ -184,7 +196,7 @@ def main():
     if not args.runs:
         assert sum(gauges) == 111 + 60 + 111 + 30
     print(
-        f"HUD oxygen and ink matched on {sum(ticks)} frames. Oxygen matched on {sum(gauges)} math screens."
+        f"HUD location, oxygen and ink matched on {sum(ticks)} frames. Oxygen matched on {sum(gauges)} math screens."
     )
     print(f"Cargo, Pause and Settings passed in {sum(rooms)} rooms.")
     print(f"All resumed playfields and actors match. ROM {digest}")

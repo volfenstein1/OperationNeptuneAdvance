@@ -15,12 +15,10 @@
 4 D
 6 -
 1 T
-12 -
-1 T
-2 -
+3 -
 # Duration in video frames, keys, optional capture name.
 # R L U D are directions. A B are face buttons. T Start, S Select, X reset, Q left shoulder, W right shoulder, - release.
-# Sector 1. Enter Voyager from the fresh cartridge title.
+# Sector 1. Resume an unseeded Voyager Room 1 checkpoint.
 1 RD opening
 40 RD start
 50 R
@@ -88,7 +86,7 @@
 8 - reread
 2 A
 6 - copiedAgain
-4 A recorded
+4 T recorded
 4 -
 1 A
 72 R fiveb
@@ -132,7 +130,7 @@
 2 A
 6 - question
 5 -
-4 A hint
+4 T hint
 4 -
 3 A
 5 -
@@ -148,7 +146,7 @@
 4 -
 4 U
 4 -
-4 A log
+4 T log
 6 -
 4 A
 # Recover the second item in room 10 and continue to the station.
@@ -174,7 +172,7 @@
 5 -
 4 A secondDial
 159 - dial2
-4 A
+4 T
 10 - docked
 
 # Sector 2. Reset at the station before launching. Use ink on the ascent.
@@ -260,7 +258,7 @@
 3 -
 3 U
 3 -
-4 A log2
+4 T log2
 4 -
 1 A
 40 LU room21
@@ -376,7 +374,7 @@
 3 -
 3 U
 3 -
-4 A log3
+4 T log3
 4 -
 1 A
 25 LD
@@ -546,7 +544,7 @@
 3 -
 3 U
 3 -
-4 A recorded4
+4 T recorded4
 4 -
 1 A
 5 R
@@ -763,7 +761,7 @@
 3 -
 3 U
 3 -
-4 A log4
+4 T log4
 4 -
 1 A
 20 LU
@@ -909,7 +907,7 @@
 3 -
 3 U
 3 -
-4 A recorded5
+4 T recorded5
 4 -
 1 A
 24 LU
@@ -1087,7 +1085,7 @@
 3 -
 3 U
 3 -
-4 A log5
+4 T log5
 4 -
 1 A
 83 RU room60
@@ -1128,7 +1126,7 @@
 2 A
 6 - message6
 4 -
-4 A sonarHint
+4 T sonarHint
 4 -
 3 A
 4 -
@@ -1150,7 +1148,7 @@
 3 -
 3 U
 3 -
-4 A recorded6
+4 T recorded6
 4 -
 1 A
 25 RD
@@ -1274,7 +1272,7 @@
 3 -
 3 U
 3 -
-4 A log6
+4 T log6
 4 -
 1 A
 109 R
@@ -1410,11 +1408,11 @@
 3 -
 3 U
 3 -
-4 A log7
+4 T log7
 4 -
 1 A
-# Restoring the plants after the canister log takes one display frame.
-24 LU
+# The smaller log footer returns to the dive one frame sooner.
+23 LU
 1 LUA
 10 L
 172 LD
@@ -1807,7 +1805,7 @@
 3 -
 3 U
 3 -
-4 A log8
+4 T log8
 4 -
 1 A
 5 RD
@@ -2206,7 +2204,7 @@
 3 -
 3 U
 3 -
-4 A log9
+4 T log9
 4 -
 1 A
 5 LU
@@ -2396,7 +2394,7 @@
 3 -
 3 U
 3 -
-4 A log10
+4 T log10
 4 -
 1 A
 153 RD room120v2
@@ -2546,10 +2544,10 @@
 3 -
 3 U
 3 -
-4 A log11
+4 T log11
 4 -
 1 A
-# Allow one display frame to restore the plants here too.
+# Allow one display frame to restore the plants in this room.
 26 RD
 24 RU
 45 RD
@@ -2695,7 +2693,7 @@
 3 -
 3 U
 3 -
-4 A log12
+4 T log12
 4 -
 1 A
 128 RD
@@ -2992,7 +2990,7 @@
 3 -
 3 U
 3 -
-4 A log13
+4 T log13
 4 -
 1 A
 8 RD
@@ -3384,7 +3382,7 @@
 3 -
 3 U
 3 -
-4 A log14
+4 T log14
 4 -
 1 A
 24 RD
@@ -3787,7 +3785,7 @@
 3 -
 3 U
 3 -
-4 A log15
+4 T log15
 4 -
 1 A
 64 LD

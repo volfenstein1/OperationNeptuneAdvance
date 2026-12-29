@@ -143,8 +143,8 @@ class Replay:
     def wait(self, frames, tag="-"):
         self.script.append(f"{self.tick} {frames} 0 {tag}")
 
-    def tap(self, mask, tag="-"):
-        self.script.append(f"{self.tick} 3 {mask} -")
+    def tap(self, mask, tag="-", *, hold=3):
+        self.script.append(f"{self.tick} {hold} {mask} -")
         self.wait(4, tag)
 
     def type(self, sequence, tag="-", every=False):
@@ -183,7 +183,7 @@ def record_gba():
     test.tap(1, "again")
     test.tap(4, "reopened")
     test.tap(8, "copied")
-    test.tap(1, "accepted")
+    test.tap(8, "accepted")
     # Follow the regular route to the next quiz. Both games reset memory.
     test.script.append("65 1 1 -")
     test.tick = 344
@@ -198,6 +198,15 @@ def record_gba():
     assert test.state["accepted"][:4] == (5, 4, 0, 19)
     assert test.state["entry"] == test.state["back"] == test.state["again"]
     assert test.image("reopened").tobytes() == test.image(f"k{len(TAPE)}").tobytes()
+    # Keep the copy shortcut in the footer only, below the result status.
+    result = test.image(f"k{len(TAPE) - 1}")
+    cue = "Result ready."
+    assert screen_pixels(result, (10, 126, 229, 139), (18, 24, 28)) == set(
+        glyphs(cue, 120 - ink_width(cue) // 2, 128, 1)
+    )
+    assert screen_pixels(result, (120, 145, 229, 158), (31, 31, 31)) == set(
+        glyphs("Copy", 152 + ink_width("START") + 10, 148, 1)
+    )
     return test
 
 
@@ -357,7 +366,7 @@ def compare(test, messages):
 
 
 def transfer_checks(messages):
-    # Start copies only. The exercise judges the answer when A is pressed.
+    # Hold Start across the return to the problem. Only a fresh press may submit.
     for name, tick, sequence, digits, accepted in (
         ("e00", 165, "15/100", 15, 6),
         ("e04", 54, "65.92", 6592, 5),
@@ -374,8 +383,8 @@ def transfer_checks(messages):
         test.tap(2, "cancelled")
         test.tap(4, "kept")
         test.type("CC" + sequence, "ready")
-        test.tap(8, "copied")
-        test.tap(1, "submitted")
+        test.tap(8, "copied", hold=45)
+        test.tap(8, "submitted")
         test.run()
         st = test.state
         oxygen = st["entry"][1]
@@ -392,7 +401,7 @@ def transfer_checks(messages):
     # There is no numeric answer field on the ballast console. Start must
     # leave both the highlighted switch and the actual weight selection alone.
     ballast = Replay("v02", 233, BASE / "copy")
-    ballast.tap(2)
+    ballast.tap(1)
     ballast.tap(128, "selected")
     ballast.tap(4)
     ballast.type("32", "result")
@@ -432,14 +441,14 @@ def retry_check():
     test.tap(4, "blank")
     test.type("400S", "stored")
     test.tap(8, "copy")
-    test.tap(1, "hint")
+    test.tap(8, "hint")
     test.tap(1, "retry")
     test.tap(4, "back")
     test.cursor = "0"
     test.type("R", "recall")
     test.type("500")
     test.tap(8, "correct")
-    test.tap(1, "accepted")
+    test.tap(8, "accepted")
     test.run()
     st = test.state
     assert st["copy"][:4] == (3, 3, 0, 400)

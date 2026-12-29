@@ -1,14 +1,17 @@
 """Run deterministic controller input on a fresh in-memory mGBA cartridge."""
-from concurrent.futures import ThreadPoolExecutor
-from hashlib import sha256
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from pathlib import Path
 
-from PIL import Image
-
-from dos_controls import route
+from check_files import FRESH
+from check_files import run as file_menu
+from check_saves import SIZE, question_seed
+from check_saves import build as build_replay
+from PIL import Image, ImageChops
+from varied import seeded_route
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "tests"
@@ -52,6 +55,57 @@ def dos_sprites(frames):
         assert count == expected
 
 
+def check_control_hints(frames):
+    # A routine reader gets just the five-column triangle, even after a
+    # full keypad or a different page has occupied the same sprite canvas.
+    gold = (31, 26, 6)
+    for name, x, y in (
+        ("briefing", 211, 131), ("epilogue1", 211, 131),
+        ("messageTransmission", 120, 131), ("recorded", 214, 132),
+        ("log", 214, 132), ("log2", 214, 132), ("expert_dispatch", 214, 132),
+    ):
+        screen = frames[name].load()
+        actual = {(i, j) for i in range(15, 224) for j in range(124, 141)
+                  if tuple(c >> 3 for c in screen[i, j]) == gold}
+        triangle = {(x-2+i, y+j) for i in range(5) for j in range(i-4, 5-i)}
+        assert actual == triangle, name
+    # Starting the timer needs an explicit A button instead. The navigation
+    # labels under the settings and numeric editor should be gone.
+    assert tuple(c >> 3 for c in frames["lock1Transmission"].getpixel((21, 125))) == gold
+    assert frames["settings"].crop((16, 140, 174, 156)).getbbox() is None
+    assert frames["message"].crop((80, 127, 110, 138)).getbbox() is None
+
+
+def check_hud_locations(frames):
+    sys.path.insert(0, str(TESTS / "sync"))
+    from guidance_check import pixels
+
+    def check(tag, label, number, left, digits):
+        # Check the entire field, including the margins where an old glyph
+        # or the edge of a message button might otherwise be left behind.
+        expected = dict.fromkeys(pixels(label, left, 149, len(label) < 6), (10, 30, 31))
+        expected.update(dict.fromkeys(pixels(str(number), digits, 149, True), (31, 31, 31)))
+        screen = frames[tag].load()
+        for y in range(146, 159):
+            for x in range(50):
+                actual = tuple(c >> 3 for c in screen[x, y])
+                assert actual == expected.get((x, y), (0, 2, 9)), (tag, label, number, x, y)
+
+    zones = (("REEF", 7, 37), ("TRENCH", 3, 41), ("RIDGE", 4, 39),
+             ("FOREST", 3, 41), ("HAMMER", 3, 41))
+    for sector in range(15):
+        label, left, digits = zones[sector // 3]
+        room = f"room{12 * sector + 3}"
+        for tag in (room if sector else "opening", "expert_" + room):
+            check(tag, label, sector % 3 + 1, left, digits)
+    assert tuple(c >> 3 for c in frames["five"].getpixel((5, 147))) == (31, 26, 6)
+    for tag in ("fiveb", "paused", "restart"):
+        check(tag, "REEF", 1, 7, 37)
+    check("source", "ROOM", 5, 7, 37)
+    check("final7", "ROOM", 4, 7, 37)
+    check("expert_beam", "ROOM", 11, 3, 33)
+
+
 def main():
     build = ROOT / "build"
     pictures = build / "playthrough"
@@ -85,7 +139,7 @@ def main():
 
         keys.update(Q=512, W=256)  # L and R shoulder buttons.
 
-        def play(script, expert=False, folder=None):
+        def play(script, expert=False, folder=None, initial=None):
             work = Path(tmp)
             if folder:
                 work = work / folder
@@ -104,7 +158,12 @@ def main():
                 mask = -1 if buttons == "Z" else sum(keys[b] for b in buttons)
                 filename = (("expert_" if expert else "")+name[0]+".rgb") if name else "-"
                 commands.append(f"{duration} {mask} {filename}\n")
-            subprocess.run([Path(tmp) / "play", ROOT / "OperationNeptuneAdvance.gba"], cwd=work, check=True,
+            args = [Path(tmp) / "play", ROOT / "OperationNeptuneAdvance.gba"]
+            if initial is not None:
+                assert len(initial) == 32
+                (work / "start.sav").write_bytes(initial)
+                args.append("start.sav")
+            subprocess.run(args, cwd=work, check=True,
                            input="".join(commands), text=True, stdout=subprocess.DEVNULL)
             saves = {}
             for line in (work / "saves.txt").read_text().splitlines():
@@ -207,12 +266,29 @@ def main():
 4 T
 6 - resumed
 """)
-        # The full DOS runs start with empty campaign slots. Use only controller
-        # input, including the two reserve tanks on the last Expert dive.
-        def native_run(mode):
-            start = "20 -\n2 T\n10 -\n" + ("3 R\n10 -\n" if mode else "")
-            return play(start + "".join(route(mode, n) for n in range(16)), mode, f"dos-{mode}")
+        # Start both games on erased SRAM, then use the actual seeds from
+        # their first checkpoints to plan the answers after a power cycle.
+        build_replay(Path(tmp))
+        created = {}
+        for mode in (False, True):
+            blank = bytearray([255]*SIZE)
+            blank[35] = 0xA0
+            _, image, _ = file_menu(Path(tmp), blank, "TRAT" if mode else "TAT")
+            seed = question_seed(image, 16*mode)
+            assert image[16*mode:16*mode+12] == FRESH
+            created[mode] = (image[:32], seed)
+        print("Fresh Voyager and Expert question seeds", created[False][1], created[True][1])
 
+        def native_run(mode):
+            cart, seed = created[mode]
+            start = "20 -\n2 T\n10 -\n" + ("3 R\n10 -\n" if mode else "")
+            script = "".join(seeded_route(mode, n, seed) for n in range(16))
+            return play(start + script, mode, f"dos-{mode}", cart)
+
+        # The fixed Assisted tapes also exercise compatibility with the
+        # unseeded Room 1 saves produced by RC4.
+        legacy = FRESH + bytes(4)
+        voyager = legacy + bytes([255])*16
         voyage = (TESTS / "voyage.txt").read_text()
         before_detour = voyage.split("# Recover the second item")[0]
         # Return from room 7, switch to the unused campaign and back, then reset.
@@ -231,7 +307,7 @@ def main():
 30 Z reloadTitle
 2 T
 10 - reloadFiles
-""")
+""", initial=voyager)
         assert partial["missing"] == partial["midresume"] == partial["backtrack"]
         assert partial["missing"][0] == 0xA800A3BF  # No docking bit, slot 6 still missing.
         assert (partial["fire"][1] >> 8) & 255 == 20
@@ -241,7 +317,8 @@ def main():
         first, second = voyage.split("# Sector 2.", 1)
         second = second.split("# Sector 3.")[0].split("\n", 1)[1]
         second = second.replace("RUA", "RU").replace("LDA", "LD").replace("RDA", "RD")
-        rescue = play(first + second + "\n6 - empty\n60 X emptyReload\n5 T\n20 - rescued\n4 S reserve\n")
+        rescue = play(first + second + "\n6 - empty\n60 X emptyReload\n5 T\n20 - rescued\n4 S reserve\n",
+                      initial=voyager)
         assert rescue["empty"] == rescue["emptyReload"]
         assert rescue["empty"][0] == rescue["rescued"][0] == 0xA8012FF9
         assert rescue["empty"][1] & 255 == 10  # 2 reserves and zero active units.
@@ -275,15 +352,15 @@ def main():
 5 - lockSteps
 2 A
 6 - lockAccepted
-""", False, "lock-help")
+""", False, "lock-help", voyager)
         for name, remaining in (("lockStart", 3), ("lockHint", 2), ("lockRetry", 2),
                                 ("lockSolution", 1), ("lockSteps", 1), ("lockAccepted", 1)):
             assert (lock[name][1] & 255) % 5 == remaining, (name, lock[name])
         # Each campaign owns its temporary save log, audio levels and screenshots.
         with ThreadPoolExecutor(max_workers=4) as pool:
             runs = [pool.submit(native_run, mode) for mode in (False, True)]
-            assisted = pool.submit(play, voyage, False, "voyager")
-            expert = play(first + "30 Z\n" + track, True, "expert")
+            assisted = pool.submit(play, voyage, False, "voyager", voyager)
+            expert = play(first + "30 Z\n" + track, True, "expert", legacy*2)
             saves = assisted.result()
             native = [run.result() for run in runs]
         frames = {}
@@ -292,6 +369,8 @@ def main():
             frame = Image.frombytes("RGB", (240, 160), file.read_bytes())
             frame.save(pictures / (file.stem + ".png"))
             frames[file.stem] = frame
+        check_control_hints(frames)
+        check_hud_locations(frames)
         assert frames["lockHint"] == frames["lockHintBack"] == frames["lockHintAgain"]
         assert frames["lockResumed"] == frames["lockRetry"]
         assert frames["lockSteps"] == frames["lockSolution"] != frames["lockReview"]
@@ -389,7 +468,10 @@ def main():
             assert data ^ supply ^ check == 0xFFFFFFFF
             assert supply & 255 >= 14 and (supply >> 8) & 255 == 21
         assert frames["logs"] == frames["log3"] and frames["oldest"] == frames["log2"]
-        assert frames["prior"].crop((0, 0, 240, 125)) == frames["log"].crop((0, 0, 240, 125))
+        # Revisiting the first log adds only the two header arrows.
+        changes = ImageChops.difference(frames["log"], frames["prior"])
+        assert changes.crop((0, 0, 120, 160)).getbbox() == (43, 12, 47, 19)
+        assert changes.crop((120, 0, 240, 160)).getbbox() == (74, 12, 78, 19)
         assert frames["empty"] == frames["emptyReload"]
         assert frames["restart"].crop((0, 144, 240, 160)) == frames["opening"].crop((0, 144, 240, 160))
         assert saves["restart"][:2] == (0xA8100000, 0x150E)
@@ -415,8 +497,8 @@ def main():
         assert saves["victory"][:2] == (0xA80FD800, 0x6150E)
         assert frames["finalLog"] == frames["log15"]
         for n, page in enumerate((4, 3, 7, 1, 11, 2, 5, 12, 6, 9, 10, 8, 15, 14, 13), 1):
-            title = "log" if n == 1 else f"log{n}"
-            assert frames[f"page{page}"].crop((0, 0, 240, 125)) == frames[title].crop((0, 0, 240, 125))
+            title = "prior" if n == 1 else f"log{n}"
+            assert frames[f"page{page}"] == frames[title]
         assert frames["logs6"] == frames["log6"]
         assert frames["firstPage"] == frames["log4"] and frames["lastPage"] == frames["log5"]
         assert saves["empty5"] == saves["emptyReload5"]

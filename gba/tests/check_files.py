@@ -1,12 +1,11 @@
 """Exercise the release ROM's file manager with controller input and disposable SRAM."""
 
-from hashlib import sha256
 import tempfile
+from hashlib import sha256
 from pathlib import Path
 
+from check_saves import ROM, ROOT, SIZE, build, question_seed, record, replay
 from PIL import Image
-
-from check_saves import ROM, ROOT, SIZE, build, record, replay
 
 OUT = ROOT / "build/files"
 MASK = dict(zip("ABSTRLUD-", (1, 2, 4, 8, 16, 32, 64, 128, 0), strict=True))
@@ -36,7 +35,14 @@ def run(tmp, initial, buttons, label=None):
 def install(image, mode, file, data):
     offset = 80 * file + 16 * mode
     for copy in (offset, offset + 48):
-        image[copy:copy + 12] = data
+        image[copy:copy + len(data)] = data
+
+
+def new_file(image, actual, mode, file, data=FRESH):
+    offset = 80 * file + 16 * mode
+    seed = question_seed(actual, offset)
+    install(image, mode, file, data + actual[offset+12:offset+16])
+    return seed
 
 
 def check_title(raw):
@@ -69,7 +75,7 @@ def opening(tmp):
     assert skip[1] == skip[2] == auto[1] != auto[0]
     assert skip[3] == skip[4] == auto[2] and skip[5] == auto[-1]
     pending[35:37] = bytes((0xA0, 0))
-    install(pending, 0, 0, FRESH)
+    new_file(pending, image, 0, 0)
     assert image == pending
     # A on the last alert must enter the ship animation even when held.
     fast, _, _ = run(tmp, blank, list("TAAAAAA") + [(78, "A"), (2, "-"), "A", "T"], "advance")
@@ -80,6 +86,7 @@ def opening(tmp):
 def all_files(tmp):
     image = bytearray([255] * SIZE)
     image[33:37] = bytes((3, 0, 0xA0, 0x45))
+    seeds = {}
     for file in range(3):
         for mode in range(2):
             # Select the next empty file in each campaign. Fire once to
@@ -92,7 +99,7 @@ def all_files(tmp):
             image[32] = mode
             if file:
                 image[37 + mode] = [None, 0x5A, 0x96][file]
-            install(image, mode, file, record(0xA8000000, 0x140E))
+            seeds[mode, file] = new_file(image, actual, mode, file, record(0xA8000000, 0x140E))
             assert image == actual, (mode, file, writes)
             # Cold boot, browse a different file and cancel. Resume the
             # original via A, then check Start returns to the same screen.
@@ -102,7 +109,8 @@ def all_files(tmp):
             assert launch[1] == launch[4] == quick[1]
             assert launch[-1] == quick[-1] != first_radar
             assert intact == same == image
-    print("Created, saved, power-cycled and resumed all six files with independent selections.")
+    assert len(set(seeds.values())) > 1
+    print("Created, saved, power-cycled and resumed all six files with independent selections and seeds.")
 
     for mode in range(2):
         image[32] = mode
@@ -115,7 +123,7 @@ def all_files(tmp):
             # All other files and all shared settings must remain byte-identical.
             frames, erased, writes = run(tmp, image, pick + "SRAS")
             expected = image.copy()
-            install(expected, mode, file, bytes(12))
+            install(expected, mode, file, bytes(16))
             if file == 2:
                 expected[37 + mode] = 0xA5
             assert erased == expected
@@ -123,7 +131,7 @@ def all_files(tmp):
             assert frames[-2] == frames[-1]  # Select is inert on an empty file.
             fresh, restored, _ = run(tmp, erased, ("T" + ("DD" if file == 2 else pick[1:])) + "AT")
             assert fresh[-2] == first_radar
-            install(expected, mode, file, FRESH)
+            new_file(expected, restored, mode, file)
             expected[37 + mode] = (0xA5, 0x5A, 0x96)[file]
             assert restored == expected, (mode, file)
     print("Cancel, B, confirmed erase, backup removal and reuse passed on each file.")
@@ -169,7 +177,7 @@ def legacy(tmp):
     shots, image, _ = run(tmp, old, "TDAT", "launch")
     assert shots[-1] != shots[-2]
     before = old.copy()
-    install(before, 0, 1, FRESH)
+    new_file(before, image, 0, 1)
     before[37] = 0x5A
     assert image == before
     # Change from a live dive to a saved station and back via Files. A
@@ -184,7 +192,7 @@ def legacy(tmp):
     assert back == image and dive[-1] == shots[-1]
     frames, erased, _ = run(tmp, image, "TSRABTR", "erase")
     assert frames[5] == original[0] and frames[6] == shots[1]
-    install(before, 0, 1, bytes(12))
+    install(before, 0, 1, bytes(16))
     before[37] = 0xA5
     assert erased == before
     # No tip preference, only an unselected backup in Expert File 3.
@@ -197,7 +205,7 @@ def legacy(tmp):
     started[32] = 1
     started[38] = 0x96
     frames, empty, _ = run(tmp, started, "TSRABT")
-    install(started, 1, 2, bytes(12))
+    install(started, 1, 2, bytes(16))
     started[38] = 0xA5
     assert empty == started
     reboot, _, _ = run(tmp, empty, "TA")

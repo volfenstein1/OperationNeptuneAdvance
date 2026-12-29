@@ -32,15 +32,19 @@ def readers(puzzles):
     # and replace only the instructions that refer to DOS input devices.
     tips = records(2, b"N\0")
     require(len(tips) == 7, "missing new player messages")
-    tips[0] = "Use the D-pad to move the sub. Press A to fire ink pellets."
-    tips[3] = (
-        tips[3].replace("type in your answer", "enter your answer with the D-pad").replace("\x17\x18", "A")
+    tips[0] = (
+        "Use the D-pad to move the sub. Press A to fire ink pellets. "
+        "In messages, press A at the gold triangle to continue."
     )
+    tips[3] = tips[3].replace(
+        "type in your answer",
+        "enter your answer. Left and Right select a digit. Up and Down change it",
+    ).replace("\x17\x18", "Start")
     tips[4] = (
         "Move with the D-pad and press A to use a key. Choose = to calculate. "
         "Use Frac to start a fraction and / between its numbers. "
         "B goes back. When Copy is shown, Start copies the answer. "
-        "Press A on the problem to submit it."
+        "Check it, then press Start again to submit."
     )
     tips[5] += " Press B to read the message early."
     tips[6] = tips[6].split("To enter")[0] + (
@@ -71,7 +75,7 @@ def readers(puzzles):
         (7, "Station locks"),
         (8, "Flight log"),
     ):
-        text = help_text[i].replace("\x17\x18", "B").replace("\x11\x12", "A")
+        text = help_text[i].replace("\x17\x18", "B").replace("\x11\x12", "A or Start" if i == 7 else "A")
         yield title, paginate(text, 10)
     for title, text in (
         (
@@ -92,7 +96,7 @@ def readers(puzzles):
             "Answer controls",
             (
                 "Change digits with Up and Down. Move between them with Left and Right. "
-                "Press B to change the sign when Sign is shown. For ballast, use B to select or remove a weight. Press A to submit."
+                "Press A to change the sign when Sign is shown, or to toggle a ballast weight. Press Start to submit."
             ),
         ),
         (
@@ -100,7 +104,8 @@ def readers(puzzles):
             (
                 "Press Select during a problem or lock. Use + to add, - to subtract, x to multiply "
                 "and / to divide. Choose = for the result. Multiplication and division come first. "
-                "Neg changes the sign. Del removes the last digit."
+                "Neg changes the sign. Del removes the last digit. "
+                "When Copy appears, press Start to copy. Press Start again on the problem to submit."
             ),
         ),
         (
